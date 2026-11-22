@@ -25,7 +25,7 @@ What a login can use (the proxy, transcoding, DVR, requests, AIOStreams) is deci
 | Section | Setting | What it does |
 |---|---|---|
 | **Language & Region** | **Language** | The app's language: **System language** (the default), English, German, Spanish, French, or Chinese (Simplified). |
-| **App** | Version | The installed version, and whether an update is available. **View release** opens the release page, or shows a QR code for your phone on a TV. |
+| **App** | Version | The installed version, and whether an update is available. On Android installs from the GitHub APK (or the Downloader code), **Install update** downloads and installs the new version in the app. |
 | | **Logs & Diagnostics** | Device details and this session's logs, with **Upload to server**. See [Logs and Diagnostics](logs-diagnostics). |
 | | **Show playback diagnostics** | *(v1.3.0+)* Off by default. Shows the active player and why it switched in the player's controls, for troubleshooting. See [Logs and Diagnostics](logs-diagnostics#playback-diagnostics). |
 | **Connection** | Status | The server you're connected to, its **Source**, **Server Timezone**, and the **Last error** if there was one. **Retry connection** and **Edit server settings** are here too. |
