@@ -23,6 +23,14 @@
       "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.3.1/m3u-tv-v1.3.1-tvos.ipa",
       "size": 30469599
     },
+    "web.json": {
+      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.3.1/m3u-tv-v1.3.1-web.json",
+      "size": 260
+    },
+    "web.zip": {
+      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.3.1/m3u-tv-v1.3.1-web.zip",
+      "size": 18502513
+    },
     "windows-setup.exe": {
       "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.3.1/m3u-tv-v1.3.1-windows-setup.exe",
       "size": 49084939
@@ -32,5 +40,5 @@
       "size": 67743688
     }
   },
-  "fetchedAt": "2026-11-19T20:47:21.486Z"
+  "fetchedAt": "2026-11-22T20:04:32.534Z"
 }
