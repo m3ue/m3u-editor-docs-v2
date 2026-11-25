@@ -1,40 +1,35 @@
 {
-  "tag": "v0.14.6",
-  "url": "https://github.com/m3ue/m3u-editor/releases/tag/v0.14.6",
-  "publishedAt": "2026-11-22T20:04:28Z",
+  "tag": "v0.14.7",
+  "url": "https://github.com/m3ue/m3u-editor/releases/tag/v0.14.7",
+  "publishedAt": "2026-11-25T19:20:00Z",
   "features": [
     {
-      "text": "Add M3U TV web app install UI",
-      "scope": null,
+      "text": "Add M3U stream URL template",
+      "scope": "playlist-alias",
       "pr": null
     },
     {
-      "text": "Serve the M3U TV web app cross-origin isolated",
-      "scope": null,
-      "pr": null
-    },
-    {
-      "text": "Allow catchup from another channel (#1661)",
-      "scope": null,
-      "pr": 1843
+      "text": "In-progress playback from beginning/live edge + per-recording resume",
+      "scope": "dvr",
+      "pr": 1845
     }
   ],
   "fixes": [
     {
-      "text": "Polling intervals and triggers for sync progress reporting",
-      "scope": null,
+      "text": "Record from the right stream when a channel is already playing",
+      "scope": "dvr",
       "pr": null
     },
     {
-      "text": "Device pairing showing credentials required when filled",
-      "scope": null,
+      "text": "Library item added/import date format and metadata fixes",
+      "scope": "media-server",
       "pr": null
     }
   ],
   "counts": {
-    "features": 3,
+    "features": 2,
     "fixes": 2,
-    "maintenance": 4
+    "maintenance": 5
   },
-  "fetchedAt": "2026-11-22T20:04:32.444Z"
+  "fetchedAt": "2026-11-25T20:34:52.776Z"
 }

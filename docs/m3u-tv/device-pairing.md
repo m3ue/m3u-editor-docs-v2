@@ -15,8 +15,8 @@ Typing a username and password with a TV remote is painful. With device pairing,
 ## Pair a TV
 
 1. In M3U TV, choose **Pair with code**. The TV shows a code like `XKQP-9F3T`, and a QR code that opens the right page. *(v1.2.3+)* On a desktop or phone, **Copy code** copies it so you can paste it into M3U Editor.
-2. In M3U Editor, go to **Administration → Devices → Device Pairing** (or scan the QR code), and enter the code.
-3. Under **Grant Access As**, choose which login the TV should use: a playlist's [default login](/docs/resources/playlist-auth#default-login) or a [Playlist Auth](/docs/resources/playlist-auth).
+2. In M3U Editor, go to **Administration → Devices → Device Pairing** (or scan the QR code), and enter the code. *(v0.14.7+)* If you're not an admin, it's under **Playlist → Device Pairing**. Earlier versions only let admins pair.
+3. Under **Grant Access As**, choose which of your [Playlist Auths](/docs/resources/playlist-auth) the TV should use. If the list is empty, **Manage Auth** takes you to create one. A playlist's [default login](/docs/resources/playlist-auth#default-login) can't be paired; type it in on the TV instead.
 
 The TV signs in within a few seconds. Pairing doesn't create a new login: the TV gets the one you chose, exactly as if you'd typed it in. To set the TV up as well, give that login a [Settings Profile](tv-profiles).
 
@@ -36,6 +36,6 @@ Pairing follows the same design ([OAuth device authorization](https://datatracke
 
 ## Turn it off
 
-Pairing is on by default. To turn it off, go to **Settings → TV App → Device Pairing** and turn off **Enable device pairing**. Pending pairing requests are rejected, and the **Device Pairing** tab is hidden.
+Pairing is on by default. To turn it off, go to **Settings → TV App → Device Pairing** and turn off **Enable device pairing**. Pending pairing requests are rejected, and the **Device Pairing** page is hidden for everyone.
 
 Pairing also needs **Enhanced output enabled** under **Settings → General**, like the rest of M3U TV.

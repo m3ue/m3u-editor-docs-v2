@@ -32,7 +32,7 @@ Go to **Playlist → Playlist Aliases**. The page has two tabs, **Aliases** and 
 | **Auth** | The alias's own login ([below](#its-own-login)) |
 | **Providers** | Provider credentials and URL replacement ([below](#provider-credentials-and-url-replacement)) |
 | **Channel Filter** | Which groups it exposes, and in what order ([below](#channel-filter)) |
-| **Output** | Output types, the proxy, connection limits, transcoding, and HTTP headers, as on a [playlist](playlists#output) |
+| **Output** | Output types, the [custom stream URL format](#custom-stream-url-format), the proxy, connection limits, transcoding, and HTTP headers, as on a [playlist](playlists#output) |
 
 **Duplicate** copies an alias with its settings and *(v0.13.2+)* its bouquets. The login isn't copied, so set a new one.
 
@@ -70,6 +70,40 @@ For an alias of a Merged Playlist, choices are tracked per source, so picking on
 To deliver live groups in your own order instead of the playlist's, turn on **Sort groups in custom order** under **Live channel groups** and drag the groups into place. The list includes groups from assigned bouquets, *(v0.13.2+)* with a **Bouquet** column showing where each came from.
 
 New groups are added to the end. **Reset to playlist order** starts over from the source playlist's order. VOD and series always follow the source playlist's order.
+
+## Custom stream URL format
+
+*(v0.14.7+)* **Custom stream URL format (M3U only)** in the **Output** tab adds text around every stream URL in the alias's M3U, including VOD and series episodes. Use it for players that need a wrapper around the URL, such as a Tvheadend `pipe://` script or an external proxy. The source playlist and other aliases keep their normal URLs.
+
+The format must be a single line containing at least one of these:
+
+| Placeholder | Replaced with |
+|---|---|
+| `{url}` | The stream URL the M3U would normally contain. Any `'` is encoded as `%27`. |
+| `{url_encoded}` | The same URL, percent-encoded, for use as a query parameter |
+
+For example:
+
+```text
+pipe:///config/wrapper_scripts/tvh-ts-ffmpeg.sh '{url}'
+http://proxy.example.com/?url={url_encoded}
+```
+
+Leave it empty for normal URLs. If you need a different wrapper per provider or player, create an alias for each.
+
+The format also applies to M3U playlists downloaded through `get.php` with `action=m3u_plus`. It doesn't change catchup URLs, the guide, HDHR, or Xtream API logins, where players build the stream URL themselves.
+
+:::note Catchup with raw provider URLs
+If the `DISABLE_M3U_XTREAM_FORMAT` environment variable is on and the proxy is off, channels whose catchup mode builds on the stream URL, such as `append` or `shift`, use the customized URL and catchup may not work.
+:::
+
+:::warning Quote the URL in shell commands
+Your player runs the command, so quoting is up to you. Put `{url}` in **single quotes**. Unquoted or double-quoted URLs aren't protected from special characters.
+:::
+
+:::note Sharing streams with the source playlist
+With the proxy on, a channel played through the alias and through the source playlist at the same time uses two provider connections, unless the source playlist uses provider profiles.
+:::
 
 ## Bouquets
 

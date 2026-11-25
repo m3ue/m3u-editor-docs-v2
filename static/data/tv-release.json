@@ -29,7 +29,7 @@
     },
     "web.zip": {
       "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.3.1/m3u-tv-v1.3.1-web.zip",
-      "size": 18502513
+      "size": 18510078
     },
     "windows-setup.exe": {
       "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.3.1/m3u-tv-v1.3.1-windows-setup.exe",
@@ -40,5 +40,5 @@
       "size": 67743688
     }
   },
-  "fetchedAt": "2026-11-22T20:04:32.534Z"
+  "fetchedAt": "2026-11-25T20:34:52.856Z"
 }
