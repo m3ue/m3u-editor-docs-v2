@@ -89,6 +89,7 @@ Your players reach catch-up through M3U Editor, not the provider, so it works wi
 |---|---|
 | Make replays line up with the guide | Set the playlist's **Provider Timezone** (**Output** tab). **Get from playlist status** fills it in. |
 | Change a channel's archive length | Edit its **Time Shift**, or use **Set Timeshift** on a selection. `0` turns catch-up off. |
+| Borrow catch-up from another channel | *(v0.14.6+)* Set **Catchup Channel** on the channel's edit form, for example to give an FHD channel without catch-up the replays of its HD version. Live playback still uses the channel's own stream; only catch-up comes from the linked channel. You can pick any of your live channels that has catch-up, and the link takes priority over the **Catchup Source** and catch-up failovers. If the channel has no archive length of its own, it uses the linked channel's. |
 | Hide catch-up from players | Turn on **Disable catch-up** in the playlist's **Output** tab, for providers whose catch-up doesn't work. |
 | Change the length reported when the provider gives none | Set `DEFAULT_EPG_CATCHUP_DAYS` (default `7`). See [Environment Variables](/docs/advanced/environment-variables). |
 

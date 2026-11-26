@@ -95,7 +95,11 @@ A series rule matches the show's title in the guide (not case-sensitive). If it 
 
 **DVR → Recordings** lists every recording with its status, size, and artwork. From a recording you can **Watch** it, **Download** the file, **Cancel** one that's scheduled or recording, **Reprocess Comskip**, or **Retry Post-Processing**. **Generate NFO files** works on a selection.
 
-Finished recordings are added to the playlist as VOD, in a **DVR Recordings** group, so they reach your players like any other movie or episode. While a show is still recording, players can watch it and seek back to the start.
+Finished recordings are added to the playlist as VOD, in a **DVR Recordings** group, so they reach your players like any other movie or episode. While a show is still recording, players can watch it and seek back to the start. *(v0.14.7+)* It stays watchable while the finished recording is being processed, so playback doesn't break between the end of the recording and its file being ready.
+
+*(v0.14.7+)* Watch progress is saved for each recording over the Xtream API, so players that support it can resume a recording where you left off. Recordings are kept out of the general recently watched list, since their IDs aren't movie IDs.
+
+*(v0.14.7+)* If the channel is already playing through the proxy, including through a custom, merged, or alias playlist, the recording shares that stream instead of opening a second provider connection. It never records from a catch-up stream, and prefers an untranscoded one. *(proxy v0.5.3+)* Pausing the viewer whose stream a recording shares no longer stalls the recording.
 
 ### In M3U TV
 
@@ -151,8 +155,8 @@ The DVR can be controlled over HTTP with endpoints that follow Dispatcharr's DVR
 | `POST` | `/recordings/{id}/refresh-artwork` | Fetch metadata again |
 | `POST` | `/recordings/{id}/comskip` | Queue commercial detection |
 | `POST` | `/recordings/bulk-delete-upcoming` | Cancel all upcoming recordings |
-| `GET` | `/recordings/{id}/file` | Stream the file, or the live HLS playlist while recording |
-| `GET` | `/recordings/{id}/hls/index.m3u8` | Live HLS playlist |
+| `GET` | `/recordings/{id}/file` | Stream the file, or the live HLS playlist while recording or processing |
+| `GET` | `/recordings/{id}/hls/index.m3u8` | Live HLS playlist, while recording or processing |
 | `GET`, `POST`, `DELETE` | `/series-rules` | List, create (or update the rule for the same show), or delete (`?title=` or `?tvg_id=`) series rules |
 | `POST` | `/series-rules/preview` | Airings a rule would match in the next 7 days |
 | `POST` | `/series-rules/evaluate` | Run the scheduler now |

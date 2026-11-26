@@ -54,7 +54,7 @@ Settings for [M3U Proxy](/docs/proxy/overview). The buttons at the top are **Tes
 
 ## TV App
 
-Settings for [M3U TV](/docs/m3u-tv/overview): **Get the app**, [push notifications](/docs/m3u-tv/push-notifications) (**Enable push relay**, **Send Notification**, **Notification Channels**), and [device pairing](/docs/m3u-tv/device-pairing) (**Enable device pairing**, **Pair a Device**).
+Settings for [M3U TV](/docs/m3u-tv/overview): **Get the app**, *(v0.14.6+)* **Web App** (**Install**, **Open**, **Check for updates**, **Update**, **Roll back**, and **Remove** for the [browser version](/docs/m3u-tv/overview#in-a-browser) served at `/m3u-tv/`), [push notifications](/docs/m3u-tv/push-notifications) (**Enable push relay**, **Send Notification**, **Notification Channels**), and [device pairing](/docs/m3u-tv/device-pairing) (**Enable device pairing**, **Pair a Device**).
 
 ## Sync Options
 

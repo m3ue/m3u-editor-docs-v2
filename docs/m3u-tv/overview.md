@@ -28,6 +28,10 @@ On Windows, M3U TV needs a graphics card with DirectX 11 support. On older cards
 
 The [M3U TV page](/tv#download) has direct download links and screenshots. In M3U Editor, **Settings → TV App → Get the app** links there too.
 
+### In a browser
+
+*(M3U Editor v0.14.6+)* M3U Editor can serve M3U TV as a web app at `/m3u-tv/` on your server, for example `http://192.168.1.10:36400/m3u-tv/`. An admin installs it from **Settings → TV App → Web App** with **Install**, and **Open** launches it. It installs and updates from M3U TV releases, separately from M3U Editor: **Check for updates** and **Update** get a newer build, and **Roll back** returns to the one before. It works over plain `http://`, and needs a recent version of Chrome, Edge, Firefox, or Safari. Some extras, such as Multiview, are only in the TV apps for now. See [M3U TV, now in your browser](/blog/m3u-tv-in-your-browser) for how it plays each format.
+
 ## Connect it
 
 <Steps>

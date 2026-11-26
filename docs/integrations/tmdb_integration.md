@@ -45,7 +45,7 @@ Turn on **Auto-enrichment on request**. A VOD title or series is enriched the fi
 ### Manually
 
 - **Fetch TMDB Metadata** is available on single VOD channels and series, as a bulk action, on groups and categories, and from the playlist's action menu. Turn on **Overwrite Existing Metadata** to replace data that's already there.
-- **Manual TMDB Search** lets you pick the right match yourself when the automatic match is wrong.
+- **Manual TMDB Search** lets you pick the right match yourself when the automatic match is wrong. *(v0.14.6+)* Besides a title, you can enter a TMDB ID like `tmdb:603` or paste a themoviedb.org link to go straight to that title. A plain number like `603` shows the title with that ID along with title matches, since some titles are numbers ("1917").
 
 :::info TMDB data is kept
 TMDB-enriched metadata is no longer overwritten by the provider's own metadata fetch or by media server syncs. Use **Fetch Provider Metadata** if you want the provider's data instead.
