@@ -64,6 +64,18 @@ You can leave `SQLITE_MIGRATE=true` set: once the migration succeeds, it writes 
 
 The migration runs only when `SQLITE_MIGRATE=true`, `DB_CONNECTION=pgsql`, and `./data/database/database.sqlite` exists and isn't empty. Your SQLite database is copied to `./data/database/backups/` first. To go back, copy it to `./data/database/database.sqlite` and set `DB_CONNECTION=sqlite` again.
 
+## Migrated before v0.14.8?
+
+Before v0.14.8, the migration copied your data but left out most of the database's indexes, which makes large playlists slower. *(v0.14.8+)* New migrations keep them. If you migrated earlier, and `./data/database/database.sqlite` is still there, restore the missing ones with:
+
+```bash
+docker exec -it m3u-editor python3 /var/www/html/docker/8.4/migrate-sqlite-to-postgres.py --indexes-only
+```
+
+It only adds indexes that are missing, changes no data, and is safe to run while M3U Editor is running. Warnings about tables or columns that later updates renamed or removed are expected.
+
+Earlier migrations also stopped guests from [requesting](/docs/integrations/arrs_integration#guest-requests) a title again after their earlier request for it was rejected or completed. Updating to v0.14.8 fixes this on its own.
+
 ## Troubleshooting
 
 | Problem | What to do |

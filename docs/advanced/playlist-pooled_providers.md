@@ -21,7 +21,7 @@ Profiles are for several accounts with **one** provider. Their stream addresses 
 
 ## Set it up
 
-Profiles work with Xtream playlists, and *(v0.14.3+)* M3U/M3U8 playlists, streamed through the [proxy](/docs/proxy/overview), which tracks how many streams each account is using. Turning them on turns on the playlist's proxy.
+Profiles work with Xtream playlists, and *(v0.14.3+)* M3U/M3U8 playlists, streamed through the [proxy](/docs/proxy/overview), which tracks how many streams each account is using. Turning them on turns on the playlist's proxy. *(v0.14.8+)* To send players straight to the provider instead, use [Redirect mode](#redirect-mode).
 
 1. Edit the playlist, open its **Type** tab, and expand **Provider Profiles**.
 2. Turn on **Enable Provider Profiles**. The playlist's own login becomes the **Primary Profile**. **Test Primary** checks it and fills in its connection limit.
@@ -56,6 +56,32 @@ Profiles work with Xtream playlists, and *(v0.14.3+)* M3U/M3U8 playlists, stream
 
 The playlist's **Available Streams** (in **Output → Streaming Output**) is still the overall limit across all accounts. `0` means no limit beyond the accounts' own.
 
+## Redirect mode
+
+*(v0.14.8+)* Normally every pooled stream passes through the proxy. With **Redirect Players to Provider** turned on (it appears once **Enable Provider Profiles** is on), M3U Editor picks an account with a free slot when a player asks for a stream, then redirects the player to the provider with that account's login. The video goes straight from the provider to the player, so it uses none of your server's bandwidth.
+
+Turning it on turns off the playlist's proxy. Your players keep using M3U Editor's stream links; only the playback itself moves to the provider.
+
+Since it doesn't need the proxy, Provider Profiles also show for users without the **Use Proxy** permission, and when the proxy integration is turned off. For them, Redirect mode is always on.
+
+:::warning What players and the provider see
+Each player gets the provider account's username and password in the stream address, and the provider sees each account used from your viewers' own IP addresses. Some providers ban accounts that are shared this way.
+:::
+
+Without the proxy, these don't work for the playlist: transcoding, sharing one connection between viewers of the same channel, **Stop oldest stream when limit reached**, and [failover](/docs/proxy/failover). Streams M3U Editor starts itself, like [DVR](/docs/integrations/dvr_integration) recordings and the in-app player, still go through the proxy and count against the same accounts.
+
+### How busy accounts are counted
+
+Since the streams don't pass through M3U Editor, it can't see when one ends. It counts them in one of two ways:
+
+| Setting | What it does |
+|---|---|
+| **Poll Provider for Active Connections** | *(Xtream only, on by default)* Ask each account how many streams it's using before picking one. Most accurate, as long as the provider reports its connections correctly. |
+| **Provider Count Cache (seconds)** | How long a provider's count is reused before asking again. Default `10`. |
+| **Connection Hold (seconds)** | Used when polling is off, and for M3U playlists. Each redirect counts as a busy stream for this long. Default `3600` (an hour). |
+
+Either way, each player (its IP address and login) holds one slot at a time: a new stream from the same player replaces its previous one, so changing channels doesn't use up the pool. When every account is full, the player gets an error instead of a stream.
+
 ## Get the most out of your connections
 
 - Viewers watching the same channel share one connection, so ten people watching one game use one account slot.
@@ -70,3 +96,4 @@ The playlist's **Available Streams** (in **Output → Streaming Output**) is sti
 | New streams won't start | Every enabled account is at its limit. Check the counts on the playlist's page, wait for a stream to end, or add an account. |
 | The primary account stays off after renewing | *(v0.14.4+)* An account the provider reports as expired is turned off automatically. The primary account turns back on once the provider reports it as active again, or as soon as you change the playlist's login. Before v0.14.4 it stayed off. |
 | Streams play on one account but not another | Each account must have the same channels. Some providers give different accounts different packages. |
+| Redirect mode says accounts are full when they aren't | With polling on, check that the provider reports its connections correctly (the playlist page shows the counts). With polling off, lower **Connection Hold** so finished streams free their slot sooner. |

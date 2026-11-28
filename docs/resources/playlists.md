@@ -30,6 +30,8 @@ Go to **Playlist → Playlists** and choose **New playlist**. Pick the **Playlis
 
 **Input Stream Format** chooses whether streams are imported as MPEG-TS (`.ts`, the default) or HLS (`.m3u8`).
 
+If the provider blocks the default client, set a **User agent**. **Disable SSL verification** is there for providers with broken certificates. *(v0.14.8+)* Both apply to every request M3U Editor makes to the provider, including **Test connection**, testing [Provider Profiles](/docs/advanced/playlist-pooled_providers), loading categories in forms, and the account status and health checks. Before, some of these used the default client.
+
 </TabItem>
 <TabItem value="m3u" label="M3U URL or file">
 
@@ -115,7 +117,7 @@ Open a playlist and choose **Edit Playlist**. Settings are grouped in tabs:
 
 | Section | Use it to |
 |---|---|
-| **Playlist Output** | Turn off outputs you don't use (**Enabled output types**: HDHR, M3U, Xtream API, XMLTV), number channels automatically, [keep the provider's order](#keep-the-providers-order), *(v0.13.1+)* **Sort by channel number** instead of by group, strip catch-up, and add `tvg-type` tags. |
+| **Playlist Output** | Turn off outputs you don't use (**Enabled output types**: HDHR, M3U, Xtream API, XMLTV), number channels automatically, [keep the provider's order](#keep-the-providers-order), *(v0.13.1+)* **Sort by channel number** instead of by group, strip catch-up, and add `tvg-type` tags (*(v0.14.8+)* using each channel's [stream type](channels-vod-series#stream-type)). |
 | **Streaming Output** | **Enable Stream Proxy** to send streams through [M3U Proxy](/docs/proxy/overview), proxy and cache logos, set connection limits, and choose [transcoding profiles](/docs/proxy/transcoding) and custom HTTP headers. |
 | **Cache** | Share [cached downloads](/docs/advanced/cached-content) with your other playlists, and override the retention mode. |
 | **EPG Output** | Generate a placeholder guide for channels without one (**Enable dummy EPG**), and choose which ID channels use in the guide. See [EPGs](epg-setup#placeholder-guides). |

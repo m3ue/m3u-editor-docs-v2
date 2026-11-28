@@ -53,6 +53,7 @@ Open a channel to change it. Leave a field empty to keep the provider's value.
 | **Time Shift** | How many hours of [catch-up](#catch-up) the channel has. `0` turns catch-up off for it. |
 | **EPG Shift** | Move the channel's guide earlier or later by a number of hours, when the provider's guide times are off. *(v0.13.5+)* It applies to the Xtream API guide too, not only the XMLTV file. |
 | **Failover Channels** | Other channels to try, in order, when this one fails. Failover needs the [proxy](/docs/proxy/failover). |
+| **TVG Type** | Override the channel's stream type. See [Stream type](#stream-type). |
 
 The **Play** button on each row opens the in-app player, which is handy for checking a stream before your players see it.
 
@@ -66,13 +67,26 @@ Select rows, then open **Bulk channel actions** (or **Bulk VOD actions**, **Bulk
 |---|---|
 | **Playlist & Groups** | **Add to Custom Playlist**, **Move to Group**, **Renumber Channels** |
 | **Logo** | Choose channel or EPG logos, set a logo override, refresh cached logos |
-| **EPG** | **Map EPG to selected**, **Undo EPG Map**, turn EPG mapping on or off, set an [AED profile](/docs/advanced/advanced-epg-dummies), **Set Timeshift**, **Set EPG shift** |
+| **EPG** | **Map EPG to selected**, **Undo EPG Map**, turn EPG mapping on or off, set an [AED profile](/docs/advanced/advanced-epg-dummies), **Set Timeshift**, **Set EPG shift**, *(v0.14.8+)* **Set TVG ID** |
 | **Find & Replace** | Rename with plain text or regex, and **Undo Find & Replace** |
-| **Streaming** | **Set Stream Profile** for transcoding, turn merging on or off, **Add as failover** |
+| **Streaming** | **Set Stream Profile** for transcoding, *(v0.14.8+)* **Set TVG Type**, turn merging on or off, **Add as failover** |
 | **Probing** | Turn [stream probing](/docs/advanced/stream-probing) on or off, or **Probe Streams** now |
 | **Enable / Disable** | **Enable selected**, **Disable selected** |
 
+**Set TVG ID** and **Set TVG Type** set the override on every selected channel. Leave the value empty to clear it and go back to the provider's. *(v0.14.8+)* Bulk actions run on just the selected IDs, so selecting every channel in a very large playlist no longer slows the page down or runs out of memory.
+
 To make the same change after every sync, set it up in the playlist instead: **Find & Replace Rules**, **Auto Enable/Disable Rules**, and **Sort Alpha Configs** under its [Processing tab](playlists#processing).
+
+## Stream type
+
+*(v0.14.8+)* Each sync saves the stream type your provider sends: `tvg-type` in an M3U playlist, or `stream_type` from an Xtream provider (for example `live`, `created_live`, or `radio_streams`). Your **TVG Type** override, if you set one, takes priority over it.
+
+| Output | What players get |
+|---|---|
+| **Xtream API** | The type as `stream_type` for live channels, when it's `live`, `created_live`, or `radio_streams`. Anything else is sent as `live`, since players can use `stream_type` to build the stream address. |
+| **M3U** | The type as `tvg-type`, when the playlist's **Enable TVG Type Output** is on. Xtream values are changed to their M3U names (`movie` to `movies`, `series` to `tvshows`, `created_live` to `live`). With no type, live channels get `live` and VOD gets `movies`. |
+
+The type is empty until the playlist's first sync after updating, so players get `live` (or `movies`) until then.
 
 ## Catch-up
 
@@ -98,6 +112,8 @@ In [M3U TV](/docs/m3u-tv/guide-and-playback#catchup-replay), past programmes on 
 ## Groups and categories
 
 Groups can be sorted (**Sort Alpha**), renumbered (**Renumber This Group**), given a transcoding profile (**Set Stream Profile**), or given an [AED profile](/docs/advanced/advanced-epg-dummies) for placeholder guide data.
+
+To put a group's channels in your own order, open the group and choose **Sort**, then drag the rows. *(v0.14.8+)* Large groups stay split into pages while you sort, and each page keeps its place: dragging rows on one page swaps their positions without moving channels on other pages.
 
 A **merged group** combines several groups into one, for example three regional sports groups into "Sports". The channels stay in their own groups in M3U Editor, but players see them under the merged name. Choose **New Merged Group** on the Groups list, then **Manage Groups** on its row to pick the groups it combines. Series categories work the same way with **New Merged Category**. A merged group can only combine groups from one playlist.
 
