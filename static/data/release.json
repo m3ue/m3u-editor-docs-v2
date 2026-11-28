@@ -1,35 +1,50 @@
 {
-  "tag": "v0.14.7",
-  "url": "https://github.com/m3ue/m3u-editor/releases/tag/v0.14.7",
-  "publishedAt": "2026-11-25T19:20:00Z",
+  "tag": "v0.14.8",
+  "url": "https://github.com/m3ue/m3u-editor/releases/tag/v0.14.8",
+  "publishedAt": "2026-11-28T17:16:10Z",
   "features": [
     {
-      "text": "Add M3U stream URL template",
-      "scope": "playlist-alias",
+      "text": "Add stream type bulk action",
+      "scope": null,
       "pr": null
     },
     {
-      "text": "In-progress playback from beginning/live edge + per-recording resume",
-      "scope": "dvr",
-      "pr": 1845
+      "text": "Provider Profiles Redirect mode (send players to a pooled account instead of proxying)",
+      "scope": null,
+      "pr": 1853
     }
   ],
   "fixes": [
     {
-      "text": "Record from the right stream when a channel is already playing",
-      "scope": "dvr",
+      "text": "Media library tests after package update",
+      "scope": null,
       "pr": null
     },
     {
-      "text": "Library item added/import date format and metadata fixes",
-      "scope": "media-server",
+      "text": "Use numeric model IDs when stopping floating players",
+      "scope": null,
+      "pr": 1856
+    },
+    {
+      "text": "Ensure custom TVG/Stream type values returned via XAPI",
+      "scope": null,
+      "pr": null
+    },
+    {
+      "text": "Recreate regular indexes when converting SQLite to Postgres",
+      "scope": "sqlite-migrate",
+      "pr": 1850
+    },
+    {
+      "text": "Use playlist User-Agent and SSL settings for all Xtream API checks",
+      "scope": null,
       "pr": null
     }
   ],
   "counts": {
     "features": 2,
-    "fixes": 2,
-    "maintenance": 5
+    "fixes": 5,
+    "maintenance": 6
   },
-  "fetchedAt": "2026-11-28T16:08:36.357Z"
+  "fetchedAt": "2026-11-28T17:16:19.476Z"
 }
