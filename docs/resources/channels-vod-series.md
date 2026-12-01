@@ -57,6 +57,8 @@ Open a channel to change it. Leave a field empty to keep the provider's value.
 
 The **Play** button on each row opens the in-app player, which is handy for checking a stream before your players see it.
 
+*(v0.14.9+)* To keep large tables fast, the **Live Channels** and **VOD Channels** tables hide some rarely used editable columns by default, such as **ID**, **Title**, **URL**, **Time Shift**, **EPG Shift**, **Preferred Icon**, and the merge, probe, and EPG mapping toggles. Turn them back on from the table's column toggle. Column choices you saved before keep working.
+
 To add a stream your provider doesn't have, choose **Create Custom Channel** on a Custom Playlist's **Channels** tab, or create one in **Live Channels → Channels** and assign it to a playlist.
 
 ## Change many at once

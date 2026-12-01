@@ -83,6 +83,25 @@ Caching runs whenever the group's members refresh (daily, and on each playlist s
 
 Files cached by a rule show **Auto** in the **Source** column on Cached Downloads. Files you cached yourself with Cache Now show **Manual**. Dynamic group cleanup only ever removes Auto files, and it runs whatever the playlist's [retention mode](#retention) is. To hold on to an Auto file, use **Keep** (or **Keep selected** for several). It then shows as Manual and is never removed by group cleanup.
 
+## Prefetch Next Episodes
+
+*(v0.14.9+)* A playlist can download the next few episodes of a series in the background while you watch, so the following episodes play from the local copy. It is off by default. Turn it on in the playlist's **Cache** section:
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Prefetch next episodes** | `0` | When an episode starts playing, queue this many of the episodes after it (up to `10`). `0` turns prefetch off. |
+| **Prefetch keep days** | `3` | Prefetched episodes are removed after this many days without playback. Shown once prefetch is on. |
+
+How it works:
+
+- It starts when an episode plays from the playlist's own episode URLs, the ones the Xtream API and the M3U output give your players (M3U TV included). It only works on standard playlists, not Custom, Merged, or Alias playlists.
+- The next episodes follow playback order: the rest of the current season, then the next seasons. Disabled episodes are skipped.
+- Episodes already cached, already queued, or with a match on your media server ([Prefer media server sources](../resources/playlists.md#media-server-sources)) are skipped. Prefetch always downloads from the provider, never through Radarr or Sonarr.
+- Downloads use the same queue as Cache Now, so each playlist still downloads one file at a time.
+- Playing the same episode again within 10 minutes doesn't queue anything new.
+
+Prefetched files show **Auto** in the **Source** column, and their details show when they were **Last played**. The daily cleanup removes a prefetched file once it has gone the playlist's **Prefetch keep days** without being played, counting from when it finished downloading if it was never played. To hold on to one, use **Keep**. If a dynamic group caching rule wants the same episode, the group takes the file over and its own keep settings apply.
+
 ## Caching Through Radarr or Sonarr
 
 *(v0.13.2+)* Instead of downloading from your provider, Cache Now and dynamic group caching can send new titles to Radarr (movies) or Sonarr (series). The arr downloads the title into your media server library, and playback then uses the media server copy.
@@ -120,13 +139,13 @@ How titles are handled:
 
 *(v0.13.2+)* A header shows totals for **Cached** (movies and episodes), **Storage Used**, **In Progress**, and **Failed**. The totals follow the table's filters and refresh every 10 seconds.
 
-Click a row to open its details: type, playlist, TMDB/TVDB IDs, quality, dynamic groups, format, size, whether the file is on disk, speed and ETA while downloading, and the last error. Admins also see the full file path on disk.
+Click a row to open its details: type, playlist, TMDB/TVDB IDs, quality, dynamic groups, *(v0.14.9+)* when it was last played, format, size, whether the file is on disk, speed and ETA while downloading, and the last error. Admins also see the full file path on disk.
 
 From here you can:
 
 - **Retry download** for a failed item
 - **Cancel download** for an item that is queued or in progress
-- **Keep** a file cached by a dynamic group, so group cleanup leaves it alone
+- **Keep** a file cached by a dynamic group or by [prefetch](#prefetch-next-episodes), so automatic cleanup leaves it alone
 - **Delete cache** to remove a completed file
 - **View error** to see why a download failed
 - Keep, retry, cancel, or delete several items at once with the bulk actions
@@ -137,6 +156,7 @@ Each playlist has a **Cache** section on its edit page (only shown when caching 
 
 - **Share cache across playlists**: lets your other playlists play this playlist's cached files for the same movie or episode instead of downloading their own copy. It only applies to playlists you own. Cached files are never shared between users.
 - **Cache retention mode**: overrides the global retention mode for this playlist.
+- *(v0.14.9+)* **Prefetch next episodes** and **Prefetch keep days**: download upcoming episodes while you watch. See [Prefetch Next Episodes](#prefetch-next-episodes).
 
 ## Retention
 
@@ -146,13 +166,13 @@ Each playlist has a **Cache** section on its edit page (only shown when caching 
 | **Never expire** | Files are kept until you delete them from the Cached Downloads page. |
 | **Manual** | Same as Never expire: nothing is cleaned up automatically. |
 
-A playlist's own setting wins; otherwise the global default from **Settings → Cache** applies. Downloads in progress are never removed by cleanup. Files cached by a dynamic group follow their rule's own keep settings instead (see [Dynamic Group Caching](#dynamic-group-caching)).
+A playlist's own setting wins; otherwise the global default from **Settings → Cache** applies. Downloads in progress are never removed by cleanup. Files cached by a dynamic group follow their rule's own keep settings instead (see [Dynamic Group Caching](#dynamic-group-caching)), and prefetched files follow the playlist's **Prefetch keep days** (see [Prefetch Next Episodes](#prefetch-next-episodes)).
 
 Two scheduled tasks handle cleanup:
 
 | Command | Schedule | What it does |
 |---|---|---|
-| `cache:cleanup` | Daily at 03:00 | Deletes cached files whose movie or episode is no longer in its playlist (Automatic mode only), releases dynamic group files past their keep period, and runs [Radarr cleanup](#radarr-cleanup) |
+| `cache:cleanup` | Daily at 03:00 | Deletes cached files whose movie or episode is no longer in its playlist (Automatic mode only), releases dynamic group files past their keep period and prefetched files past their keep days, and runs [Radarr cleanup](#radarr-cleanup) |
 | `cache:cleanup-orphans` | Daily at 03:30 | Removes download records that never produced a file and haven't been touched for a while |
 
 ## Performance

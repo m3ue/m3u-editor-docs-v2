@@ -119,7 +119,7 @@ Open a playlist and choose **Edit Playlist**. Settings are grouped in tabs:
 |---|---|
 | **Playlist Output** | Turn off outputs you don't use (**Enabled output types**: HDHR, M3U, Xtream API, XMLTV), number channels automatically, [keep the provider's order](#keep-the-providers-order), *(v0.13.1+)* **Sort by channel number** instead of by group, strip catch-up, and add `tvg-type` tags (*(v0.14.8+)* using each channel's [stream type](channels-vod-series#stream-type)). |
 | **Streaming Output** | **Enable Stream Proxy** to send streams through [M3U Proxy](/docs/proxy/overview), proxy and cache logos, set connection limits, and choose [transcoding profiles](/docs/proxy/transcoding) and custom HTTP headers. |
-| **Cache** | Share [cached downloads](/docs/advanced/cached-content) with your other playlists, and override the retention mode. |
+| **Cache** | Share [cached downloads](/docs/advanced/cached-content) with your other playlists, override the retention mode, and *(v0.14.9+)* [prefetch the next episodes](/docs/advanced/cached-content#prefetch-next-episodes) while you watch. |
 | **EPG Output** | Generate a placeholder guide for channels without one (**Enable dummy EPG**), and choose which ID channels use in the guide. See [EPGs](epg-setup#placeholder-guides). |
 
 A few output settings are worth knowing:

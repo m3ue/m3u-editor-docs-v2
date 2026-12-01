@@ -43,6 +43,7 @@ What a login can use (the proxy, transcoding, DVR, requests, AIOStreams) is deci
 | **EPG starts at** | Current time | All | Where the guide scrolls to when it opens: now, or **Prime time** (8 PM). |
 | **Guide preview playback** | Off | TV, desktop (not web) | Play the selected channel in the guide's preview panel. **Play after pausing** starts it once you rest on a live programme. **Press OK to preview** starts it on the first OK, and a second OK opens the full-screen player. **Off** shows artwork only. |
 | **Preview delay** | 5 seconds | With **Play after pausing** | How long to rest on a programme before the preview starts: 2, 3, 5, 8, or 10 seconds. |
+| **Guide sync progress** | Compact | All | How the app shows the program guide loading in the background on Xtream playlists. **Compact** shows a thin bar along the top on phones and tablets, or a small pill in the corner on TV and desktop. **Full notification** shows a toast until it finishes (swipe or tap it to shrink it). **Off** shows nothing; the guide still loads. |
 
 ### Navigation & Home
 

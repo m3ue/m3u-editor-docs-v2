@@ -100,6 +100,8 @@ The embedded proxy also reads these, which a separate proxy container sets for i
 | `AUTO_RETRY_503_MAX`, `AUTO_RETRY_503_COOLDOWN_MINUTES` | `3`, `10` | How many times, and the cooldown before the count resets. |
 | `AUTO_RETRY_503_DELAY_MIN_SECONDS`, `AUTO_RETRY_503_DELAY_MAX_SECONDS` | `300`, `900` | The wait before each retry is picked between these. |
 | `PLAYLIST_DOWNLOAD_TIMEOUT`, `EPG_DOWNLOAD_TIMEOUT` | `900` | Seconds allowed to download a playlist or guide. Raise for very large files on slow connections. |
+| `MEDIA_SERVER_SYNC_TIMEOUT` | `7200` | Seconds a media server sync can run before it is stopped. The most allowed is `7500`. |
+| `MEDIA_SERVER_REQUEST_TIMEOUT` | `30` | Seconds each request to a media server can take during a sync. Raise for slow or remote servers. |
 | `NGINX_READ_TIMEOUT` | `900` | Seconds the web server waits for large playlist and guide responses. |
 | `MAX_CHANNELS` | `50000` | The most channels a playlist can import. |
 | `DISABLE_SYNC_LOGS` | `false` | Turn off sync logs everywhere, for speed. |

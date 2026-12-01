@@ -32,11 +32,13 @@ All Copilot settings are in **Settings → AI Copilot**. Save and refresh the pa
 | xAI (Grok) | `grok-3` | `XAI_API_KEY` |
 | MiniMax | `MiniMax-M2.7` | `MINIMAX_API_KEY` |
 | OpenRouter | `openai/gpt-5.4` | `OPENROUTER_API_KEY` |
-| OpenCode Zen, OpenCode Go | `gpt-5.4-mini`, `deepseek-v4-flash` | `OPENCODE_ZEN_API_KEY`, `OPENCODE_GO_API_KEY` |
+| OpenCode Zen, OpenCode Go | `gpt-5.4-mini`, `deepseek-v4.1-flash` | `OPENCODE_ZEN_API_KEY`, `OPENCODE_GO_API_KEY` |
 | Ollama (Local) | `llama3` | None. Set the address with `OLLAMA_BASE_URL` (default `http://localhost:11434`). |
 | Unsloth Studio (Local) | Whichever model is loaded | Optional `UNSLOTH_STUDIO_API_KEY`. Set the address with `UNSLOTH_STUDIO_URL` (default `http://localhost:8888/v1`). |
 
 You can set the key in the settings page or as an environment variable on the editor container. A key entered in the settings page is used when both are set. `COPILOT_PROVIDER` and `COPILOT_MODEL` preselect a provider and model.
+
+*(v0.14.9+)* OpenCode Go uses its own gateway, `https://opencode.ai/inference/go/openai/v1`, separate from OpenCode Zen. Leave **Base URL** empty to use it. Entering the shorter `https://opencode.ai/inference/go` from OpenCode's docs also works. If you set the Zen address for Go before, clear it, or set `OPENCODE_GO_URL` to the Go address.
 
 :::tip Running Ollama on the same machine
 Inside the container, `localhost` is the container itself. Point **Base URL** at your machine's LAN IP, like `http://192.168.1.50:11434`, or at the Ollama container's name if it's on the same Docker network.

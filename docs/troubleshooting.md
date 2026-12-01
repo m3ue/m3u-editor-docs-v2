@@ -30,6 +30,8 @@ Find your problem below. Most pages in these docs also end with their own troubl
 | `cURL error 56: Recv failure: Connection reset by peer` | Your provider closed the connection. Open the playlist URL in a browser on the same network. If that works, copy your browser's user agent into the playlist's **User agent** field. |
 | `Invalid EXTINF format` | A line in the M3U file is malformed. A normal line looks like `#EXTINF:-1 tvg-id="id" tvg-name="Name" tvg-logo="https://example.com/logo.png" group-title="Group",Title`. |
 | Large syncs time out | Turn on **Fetch by category** in the playlist's **Processing** tab, or raise `PLAYLIST_DOWNLOAD_TIMEOUT`. |
+| A media server sync times out | Raise `MEDIA_SERVER_REQUEST_TIMEOUT` for a slow or remote server, and `MEDIA_SERVER_SYNC_TIMEOUT` for a very large library. See [Environment variables](/docs/advanced/environment-variables). |
+| Titles removed from my media server are still listed | *(v0.14.9+)* If any movie or series failed during a sync, that sync keeps the existing movies or series instead of removing ones it didn't see, so a partial sync can't wipe your library. Fix whatever made those items fail (often a timeout, see the row above) and they are removed on the next clean sync. |
 | A sync removed most of my channels | Your provider probably returned a partial list. Turn on [sync invalidation](/docs/resources/playlists#protect-against-bad-syncs) to stop this happening again. |
 | A playlist shows a spinner that never stops | Choose **Reset Processing State** on the playlist, then sync again. |
 | Syncs are queued but nothing runs | Check **Tools → Job Monitor**. If nothing has run for a long time, use **Reset Queue** in **Settings → Sync Options**. See [Job Monitor](/docs/advanced/job-monitoring). |
