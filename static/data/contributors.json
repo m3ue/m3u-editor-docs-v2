@@ -4,7 +4,7 @@
       "login": "sparkison",
       "avatar_url": "https://avatars.githubusercontent.com/u/4400104?v=4",
       "html_url": "https://github.com/sparkison",
-      "contributions": 10630
+      "contributions": 10657
     },
     {
       "login": "Grimothy",
@@ -46,7 +46,7 @@
       "login": "djrarky",
       "avatar_url": "https://avatars.githubusercontent.com/u/10834935?v=4",
       "html_url": "https://github.com/djrarky",
-      "contributions": 53
+      "contributions": 55
     },
     {
       "login": "pozzuoli",
@@ -148,6 +148,12 @@
       "login": "gemini-it",
       "avatar_url": "https://avatars.githubusercontent.com/u/75832049?v=4",
       "html_url": "https://github.com/gemini-it",
+      "contributions": 2
+    },
+    {
+      "login": "SilentAxis",
+      "avatar_url": "https://avatars.githubusercontent.com/u/215337103?v=4",
+      "html_url": "https://github.com/SilentAxis",
       "contributions": 2
     },
     {
@@ -253,7 +259,7 @@
         "login": "sparkison",
         "avatar_url": "https://avatars.githubusercontent.com/u/4400104?v=4",
         "html_url": "https://github.com/sparkison",
-        "contributions": 8939
+        "contributions": 8965
       },
       {
         "login": "Grimothy",
@@ -295,7 +301,7 @@
         "login": "djrarky",
         "avatar_url": "https://avatars.githubusercontent.com/u/10834935?v=4",
         "html_url": "https://github.com/djrarky",
-        "contributions": 53
+        "contributions": 55
       },
       {
         "login": "pozzuoli",
@@ -391,6 +397,12 @@
         "login": "gemini-it",
         "avatar_url": "https://avatars.githubusercontent.com/u/75832049?v=4",
         "html_url": "https://github.com/gemini-it",
+        "contributions": 2
+      },
+      {
+        "login": "SilentAxis",
+        "avatar_url": "https://avatars.githubusercontent.com/u/215337103?v=4",
+        "html_url": "https://github.com/SilentAxis",
         "contributions": 2
       },
       {
@@ -545,7 +557,7 @@
         "login": "sparkison",
         "avatar_url": "https://avatars.githubusercontent.com/u/4400104?v=4",
         "html_url": "https://github.com/sparkison",
-        "contributions": 285
+        "contributions": 286
       },
       {
         "login": "Grimothy",
@@ -593,5 +605,5 @@
       }
     ]
   },
-  "fetchedAt": "2026-11-28T17:16:20.136Z"
+  "fetchedAt": "2026-12-01T20:51:36.609Z"
 }

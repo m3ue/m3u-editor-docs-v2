@@ -1,50 +1,50 @@
 {
-  "tag": "v0.14.8",
-  "url": "https://github.com/m3ue/m3u-editor/releases/tag/v0.14.8",
-  "publishedAt": "2026-11-28T17:16:10Z",
+  "tag": "v0.14.9",
+  "url": "https://github.com/m3ue/m3u-editor/releases/tag/v0.14.9",
+  "publishedAt": "2026-12-01T20:51:27Z",
   "features": [
     {
-      "text": "Add stream type bulk action",
+      "text": "Prefetch upcoming episodes on playback",
       "scope": null,
-      "pr": null
-    },
-    {
-      "text": "Provider Profiles Redirect mode (send players to a pooled account instead of proxying)",
-      "scope": null,
-      "pr": 1853
+      "pr": 1862
     }
   ],
   "fixes": [
     {
-      "text": "Media library tests after package update",
+      "text": "Static analyzer CI setup",
       "scope": null,
       "pr": null
     },
     {
-      "text": "Use numeric model IDs when stopping floating players",
-      "scope": null,
-      "pr": 1856
-    },
-    {
-      "text": "Ensure custom TVG/Stream type values returned via XAPI",
+      "text": "Find and replace ignoring empty and 0 replacements",
       "scope": null,
       "pr": null
     },
     {
-      "text": "Recreate regular indexes when converting SQLite to Postgres",
-      "scope": "sqlite-migrate",
-      "pr": 1850
+      "text": "OpenCode GO missing session ID",
+      "scope": "copilot",
+      "pr": null
     },
     {
-      "text": "Use playlist User-Agent and SSL settings for all Xtream API checks",
+      "text": "Remove deprecated ->type('number') call after framework upgrade",
       "scope": null,
+      "pr": null
+    },
+    {
+      "text": "Prevent TMDB series lookup timeouts and group batch failure alerts",
+      "scope": null,
+      "pr": 1859
+    },
+    {
+      "text": "Stop syncing when the integration is deleted mid-sync",
+      "scope": "media-server",
       "pr": null
     }
   ],
   "counts": {
-    "features": 2,
-    "fixes": 5,
+    "features": 1,
+    "fixes": 6,
     "maintenance": 6
   },
-  "fetchedAt": "2026-11-28T17:16:19.476Z"
+  "fetchedAt": "2026-12-01T20:51:35.462Z"
 }
