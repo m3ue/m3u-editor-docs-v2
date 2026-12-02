@@ -25,7 +25,7 @@ What a login can use (the proxy, transcoding, DVR, requests, AIOStreams) is deci
 | Section | Setting | What it does |
 |---|---|---|
 | **Language & Region** | **Language** | The app's language: **System language** (the default), English, German, Spanish, French, or Chinese (Simplified). |
-| **App** | Version | The installed version, and whether an update is available. On Android installs from the GitHub APK (or the Downloader code), **Install update** downloads and installs the new version in the app. |
+| **App** | Version | The installed version, and whether an update is available. *(v1.4.0+)* On Android installs from the GitHub APK (or the Downloader code), **Install update** downloads and installs the new version in the app. See [Get it](overview#get-it). |
 | | **Logs & Diagnostics** | Device details and this session's logs, with **Upload to server**. See [Logs and Diagnostics](logs-diagnostics). |
 | | **Show playback diagnostics** | *(v1.3.0+)* Off by default. Shows the active player and why it switched in the player's controls, for troubleshooting. See [Logs and Diagnostics](logs-diagnostics#playback-diagnostics). |
 | **Connection** | Status | The server you're connected to, its **Source**, **Server Timezone**, and the **Last error** if there was one. **Retry connection** and **Edit server settings** are here too. |
@@ -37,13 +37,14 @@ What a login can use (the proxy, transcoding, DVR, requests, AIOStreams) is deci
 | Setting | Default | Shown on | What it does |
 |---|---|---|---|
 | **Default start page** | Home | All | The screen the app opens on: Home, Search, Live TV, Movies, or Series. *(v1.2.5+)* Also [Sports](sports). If the screen you pick isn't available for this login, the app opens on Home. |
-| **Home screen** | Simplified (*v1.3.0+* Spotlight) | TV, desktop | **Spotlight** adds a large hero above the Home rows. It shows the backdrop, title, and details of whatever you're focused on, and the rows dock beneath it as you move. For a live channel, the hero uses the current programme's artwork from the guide. Phones and tablets always use the simplified Home. |
+| **Home screen** | Simplified (*v1.3.0+* Spotlight) | TV, desktop | **Spotlight** adds a large hero above the Home rows. It shows the backdrop, title, and details of whatever you're focused on, and the rows dock beneath it as you move. For a live channel, the hero uses the current programme's artwork from the guide. Phones and tablets have **Home spotlight** instead. |
+| **Home spotlight** | Off | Phones, tablets | *(v1.4.0+)* A carousel at the top of Home: up to three titles from Continue Watching, then your newest movies and series. It moves on every 8 seconds, or swipe. **Resume** or **More info** opens the title. |
 | **Live TV layout** | List | All | How Live TV opens: **List**, **Grid**, or **Timeline** (the programme guide). |
 | **Live TV channels column** | Logo Only | All | What the guide's channel column shows: **Logo + Title**, **Logo Only**, or **Title Only**. |
 | **EPG starts at** | Current time | All | Where the guide scrolls to when it opens: now, or **Prime time** (8 PM). |
 | **Guide preview playback** | Off | TV, desktop (not web) | Play the selected channel in the guide's preview panel. **Play after pausing** starts it once you rest on a live programme. **Press OK to preview** starts it on the first OK, and a second OK opens the full-screen player. **Off** shows artwork only. |
 | **Preview delay** | 5 seconds | With **Play after pausing** | How long to rest on a programme before the preview starts: 2, 3, 5, 8, or 10 seconds. |
-| **Guide sync progress** | Compact | All | How the app shows the program guide loading in the background on Xtream playlists. **Compact** shows a thin bar along the top on phones and tablets, or a small pill in the corner on TV and desktop. **Full notification** shows a toast until it finishes (swipe or tap it to shrink it). **Off** shows nothing; the guide still loads. |
+| **Guide sync progress** | Compact | All | *(v1.4.0+)* How the app shows the program guide loading in the background on Xtream playlists. **Compact** shows a thin bar along the top on phones and tablets, or a small pill in the corner on TV and desktop. **Full notification** shows a toast until it finishes (swipe or tap it to shrink it). **Off** shows nothing; the guide still loads. |
 
 ### Navigation & Home
 
@@ -65,6 +66,32 @@ Home and Search stay at the top, Notifications and Settings stay at the bottom, 
 | **Navigation sound** | On | TV, desktop | A click sound when you move focus with the remote or keyboard. |
 | **Optimize for** | Quality | All | **Quality** loads sharper images and uses more memory. **Speed** loads faster with lower-quality images, which helps on low-memory TV boxes. |
 | **Display size** | Very Large on TV, Normal elsewhere | All | Text and layout size: **Very Small**, **Small**, **Normal**, **Large**, or **Very Large**. |
+| **Color theme** | M3U TV | All | *(v1.4.0+)* The app's colors and icon style. See [Color theme](#color-theme). |
+
+#### Color theme
+
+*(v1.4.0+)* **Color theme** opens a preview of the app beside a set of presets. Selecting one applies it right away, so you can compare them before leaving the page.
+
+| Preset | Look |
+|---|---|
+| **M3U TV** (default) | The original indigo and rose |
+| **M3U Editor** | M3U Editor's indigo-to-rose gradient, with outlined icons |
+| **M3U Proxy** | M3U Proxy's green, with rounded icons |
+| **OLED Black** | The M3U TV colors on a pure black background |
+| **Dracula** | The Dracula palette's purple and pink, with rounded icons |
+| **Cyberpunk** | Yellow and turquoise on a neon background, with sharp icons |
+
+### Android TV home screen
+
+*(v1.4.0+ on Android TV)* M3U TV can add rows to the Android TV home screen. Each one is on by default, and the rows stay up to date while the app is closed.
+
+| Setting | What it does |
+|---|---|
+| **Continue Watching** | Your [Continue Watching](continue-watching), Up Next episodes included, as an M3U TV row and in the home screen's **Watch Next** row, with progress bars. |
+| **On Now channel** | Your Live TV channels and what's on them, in your Live TV sort order. |
+| **Sports channel** | Today's games that your channels carry, as Home's [Sports](sports) row lists them. |
+
+Picking a card opens M3U TV and plays it: a channel starts, and a movie or episode resumes where you left off. Some launchers only show a new app row after you allow it, usually under **Customize channels** at the bottom of the home screen.
 
 ### Filters
 
@@ -81,6 +108,7 @@ Home and Search stay at the top, Notifications and Settings stay at the bottom, 
 | **Match display refresh rate** | Off (on for Apple TV) | Android TV and Android, Apple TV, Windows | Switch the display to the video's frame rate when playback starts, so 24p films and 50 Hz broadcasts play without judder. The screen can briefly flash or go blank while it switches. See [Guide and Playback](guide-and-playback#refresh-rate-matching). |
 | **Deinterlace video** | Off | Everything except Android | Smooth out comb lines on interlaced channels (such as 1080i and 576i). Uses more CPU. |
 | **Hide player overlay on start** | Off | All | *(v1.3.1+)* Open streams on just the picture, without the controls and channel info. Press any button or tap the screen to show them. |
+| **Back minimizes the player** | Off | TV, desktop, web | *(v1.4.0+)* Back shrinks playback to the [floating player](guide-and-playback#floating-player) so you can keep browsing, instead of stopping it. Close the floating player to stop. |
 | **Background audio** | On | iPhone, iPad, Android phones and tablets | *(v1.3.0+)* Keep the sound playing when you leave the app or lock the screen, with controls on the lock screen and in notifications. Off, leaving the player pauses it. See [Picture-in-picture and background audio](guide-and-playback#picture-in-picture-and-background-audio). |
 
 ### Streaming and DVR

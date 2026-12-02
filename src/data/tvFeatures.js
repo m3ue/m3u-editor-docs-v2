@@ -202,7 +202,10 @@ export const DIRECT_DOWNLOADS = [
   { icon: 'laptop_mac', platform: 'macOS', format: 'DMG (Universal)', asset: 'macos.dmg' },
   { icon: 'desktop_windows', platform: 'Windows', format: 'Installer', asset: 'windows-setup.exe' },
   { icon: 'folder_zip', platform: 'Windows', format: 'Portable ZIP', asset: 'windows.zip' },
-  { icon: 'terminal', platform: 'Linux', format: 'Portable ZIP', asset: 'linux.zip' },
+  { icon: 'terminal', platform: 'Linux', format: 'AppImage', asset: 'linux-x86_64.AppImage' },
+  { icon: 'terminal', platform: 'Linux', format: '.deb (Debian, Ubuntu)', asset: 'linux-amd64.deb' },
+  { icon: 'terminal', platform: 'Linux', format: 'Flatpak', asset: 'linux-x86_64.flatpak' },
+  { icon: 'folder_zip', platform: 'Linux', format: 'Portable ZIP', asset: 'linux.zip' },
 ];
 
 // Permanent link to the newest APK. The release workflow uploads a

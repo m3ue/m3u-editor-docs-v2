@@ -4,7 +4,7 @@
       "login": "sparkison",
       "avatar_url": "https://avatars.githubusercontent.com/u/4400104?v=4",
       "html_url": "https://github.com/sparkison",
-      "contributions": 10657
+      "contributions": 10708
     },
     {
       "login": "Grimothy",
@@ -46,7 +46,7 @@
       "login": "djrarky",
       "avatar_url": "https://avatars.githubusercontent.com/u/10834935?v=4",
       "html_url": "https://github.com/djrarky",
-      "contributions": 55
+      "contributions": 56
     },
     {
       "login": "pozzuoli",
@@ -181,6 +181,12 @@
       "contributions": 2
     },
     {
+      "login": "cladkins",
+      "avatar_url": "https://avatars.githubusercontent.com/u/4375452?v=4",
+      "html_url": "https://github.com/cladkins",
+      "contributions": 2
+    },
+    {
       "login": "avehlies",
       "avatar_url": "https://avatars.githubusercontent.com/u/503806?v=4",
       "html_url": "https://github.com/avehlies",
@@ -244,12 +250,6 @@
       "login": "Ry3nlNaToR",
       "avatar_url": "https://avatars.githubusercontent.com/u/49639150?v=4",
       "html_url": "https://github.com/Ry3nlNaToR",
-      "contributions": 1
-    },
-    {
-      "login": "cladkins",
-      "avatar_url": "https://avatars.githubusercontent.com/u/4375452?v=4",
-      "html_url": "https://github.com/cladkins",
       "contributions": 1
     }
   ],
@@ -557,7 +557,7 @@
         "login": "sparkison",
         "avatar_url": "https://avatars.githubusercontent.com/u/4400104?v=4",
         "html_url": "https://github.com/sparkison",
-        "contributions": 286
+        "contributions": 288
       },
       {
         "login": "Grimothy",
@@ -583,7 +583,7 @@
         "login": "sparkison",
         "avatar_url": "https://avatars.githubusercontent.com/u/4400104?v=4",
         "html_url": "https://github.com/sparkison",
-        "contributions": 901
+        "contributions": 950
       },
       {
         "login": "Serph91P",
@@ -602,8 +602,20 @@
         "avatar_url": "https://avatars.githubusercontent.com/u/183572395?v=4",
         "html_url": "https://github.com/banshee2005",
         "contributions": 1
+      },
+      {
+        "login": "cladkins",
+        "avatar_url": "https://avatars.githubusercontent.com/u/4375452?v=4",
+        "html_url": "https://github.com/cladkins",
+        "contributions": 1
+      },
+      {
+        "login": "djrarky",
+        "avatar_url": "https://avatars.githubusercontent.com/u/10834935?v=4",
+        "html_url": "https://github.com/djrarky",
+        "contributions": 1
       }
     ]
   },
-  "fetchedAt": "2026-12-01T20:51:36.609Z"
+  "fetchedAt": "2026-12-02T16:05:20.409Z"
 }

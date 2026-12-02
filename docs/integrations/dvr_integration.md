@@ -111,6 +111,8 @@ Finished recordings are added to the playlist as VOD, in a **DVR Recordings** gr
 
 Delete is offered only to logins with DVR access, and only for recordings they can see: a guest's own recordings, or every recording for the playlist's owner.
 
+*(M3U TV v1.4.0+ with M3U Editor v0.14.7+)* Recordings resume where you stopped, and one that's still recording can be watched from the start, from the live end, or from where you left off. When it finishes, playback carries on in the finished file. See [DVR recordings](/docs/m3u-tv/guide-and-playback#dvr-recordings).
+
 ### Recording through outages
 
 *(v0.13.3+ with proxy v0.4.33+)* A recording survives short problems:

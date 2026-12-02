@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: Guide and Playback
-description: The M3U TV programme guide and its preview player, catchup replay, Multiview, the player and its remote buttons, background audio, CarPlay and Android Auto, trailers, refresh-rate matching, sorting, and cache clearing
+description: The M3U TV programme guide and its preview player, catchup replay, Multiview, the player and its remote buttons, the floating player, background audio, DVR recordings, favorites, CarPlay and Android Auto, trailers, refresh-rate matching, sorting, and cache clearing
 tags:
   - M3U TV
   - EPG
@@ -27,7 +27,9 @@ This page covers the parts of M3U TV you use every day: the programme guide, cat
 
 On a TV or desktop screen, a preview panel above the grid shows the selected programme's artwork, a **LIVE** or **REPLAY** tag, the time range and time left (or when it starts), the episode, category, rating and year chips (**NEW**, **PREMIERE**, **REPEAT**), the recording state, and the description. Phones and tablets get their own layout.
 
-*(v1.2.2+)* On desktop, the arrow keys work in the guide too.
+*(v1.2.2+)* On desktop, the arrow keys work in the guide too. *(v1.4.0+)* A scrollbar on the right of the guide can be dragged to move through the channels with a mouse.
+
+*(v1.4.0+)* When a channel's guide data only covers part of the day, the gaps show as **No EPG data** blocks, split on the hour, so the cursor can still move across the whole row. Selecting one plays the channel live.
 
 ### Preview playback
 
@@ -65,6 +67,8 @@ Watch up to nine live channels at once. In Live TV, hold OK on a channel and cho
 - Only one tile plays sound. Moving between tiles moves the sound with you, and OK makes a tile the sound source.
 - Hold OK on a tile for its menu: **Move** it, **Make Featured** (shown larger, with three channels or fewer), **Picture-in-Picture** (with exactly two), **Open Fullscreen** in the normal player, or **Remove from Multiview**.
 - **Manage Multiview** removes channels or clears them all.
+- *(v1.4.0+)* The title bar and channel names fade out after 5 seconds, so the tiles get the whole screen. Any button press, tap, or mouse movement brings them back.
+- *(v1.4.0+)* The screen stays awake while Multiview is open, so the screensaver no longer starts over it (this mostly affected Apple TV).
 
 Multiview works everywhere except the web app. Each tile is a separate stream, so keep within your provider's connection limit.
 
@@ -93,6 +97,19 @@ Multiview works everywhere except the web app. Each tile is a separate stream, s
 - *(v1.2.3+)* Movies and series played with a [transcoding profile](/docs/proxy/transcoding) can't be seeked, so the player hides the seek bar and shows **Seeking isn't available while transcoding**. The direct proxy, catchup, and live TV are not affected. To seek, choose **Direct (no transcoding)** under **Settings → Playback**.
 - *(v1.3.1+)* To open streams on just the picture, turn on **Settings → Playback → Hide player overlay on start**. Any button press or tap still brings the controls up.
 
+### Floating player
+
+*(v1.4.0+ on TV, desktop, and the web app)* **Minimize** (the picture-in-picture icon at the end of the player's controls) shrinks the video to a small window in the bottom-right corner. It keeps playing while you browse the rest of the app. To make Back do this instead of stopping playback, turn on **Settings → Playback → Back minimizes the player**.
+
+| To | On a TV | With a mouse or touch |
+|---|---|---|
+| Go back to full screen | Select **Now Playing** in the sidebar, or press Back until there's nothing left to go back through | Click or tap the window, then **Expand** |
+| Stop | Hold OK on **Now Playing**, then **Close**, or press the remote's **Stop** button | Click or tap the window, then **Close** |
+
+Holding on the window (or right-clicking it) opens the same **Expand** and **Close** menu. Playing something else brings the player back to full screen with the new title.
+
+While the player floats, the guide's preview player is turned off, Up Next isn't offered (an episode that ends just closes), and opening Multiview stops it. iPhones, iPads, and Android phones and tablets use the system's picture-in-picture instead (see below).
+
 ### Audio and subtitle sync
 
 *(v1.3.0+)* When the sound or subtitles are out of step with the picture, open **Audio** or **Subtitles** in the player and choose **Audio sync** or **Subtitle sync** at the bottom of the list. Holding OK on the button opens it directly.
@@ -116,6 +133,20 @@ On phones and tablets, leaving the app doesn't have to stop what you're watching
 - **Background audio** *(v1.3.0+)*: close the floating window or lock the screen and the sound keeps playing, with controls on the lock screen and in the notification shade (Control Center on iPhone and iPad). On live TV, next and previous change channel. It's on by default, under **Settings → Playback → Background audio**. Off, leaving the player pauses it, and playback picks up again when you come back.
 
 Pause live TV for more than 30 seconds and **Play** picks up at the live point instead of where you paused. After 5 minutes paused, the stream is stopped so it doesn't hold one of your provider's connections, and **Play** starts it again.
+
+## DVR recordings
+
+*(v1.4.0+ with M3U Editor v0.14.7+)* [DVR](/docs/integrations/dvr_integration) recordings remember where you stopped, on the editor, and offer to pick up there. A recording that's still in progress can be watched while it records:
+
+- Opening it asks where to start: **Start from Beginning**, **Watch Live** (the newest part recorded), or **Resume** from where you left off.
+- The scrub bar grows as the recording does. Seeking stops just short of the live end, where the newest part may not be ready yet.
+- When the recording finishes, the player waits while it's processed (**Finishing recording…**), then carries on from the same spot in the finished file.
+
+Recordings don't appear in Continue Watching. Resume them from the **Recordings** screen.
+
+## Favorites
+
+Long-press (or hold OK on) a channel, movie, or series to add it to your favorites. *(v1.4.0+)* Movie and series pages also have a **Favorite** button (**Remove favorite** once added), and search results can be favorited the same way, showing the same favorite badge as everywhere else.
 
 ## In the car
 

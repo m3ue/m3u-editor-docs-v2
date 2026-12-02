@@ -22,9 +22,24 @@ M3U Editor works with any player, so M3U TV is optional. What it adds is tighter
 | iPhone, iPad, Apple TV | [App Store](https://apps.apple.com/us/app/m3u-tv/id6782398050) |
 | Android phones, tablets, Android TV | [Google Play](https://play.google.com/store/apps/details?id=dev.sparkison.tv) |
 | Windows 10 and 11 | [Microsoft Store](https://apps.microsoft.com/detail/9P2PBHQ4XZ1L) |
-| Mac, Linux, and sideloading | [GitHub releases](https://github.com/m3ue/m3u-tv/releases): APK, IPA, macOS DMG, Windows installer and ZIP, Linux ZIP |
+| Mac, Linux, and sideloading | [GitHub releases](https://github.com/m3ue/m3u-tv/releases): APK, IPA, macOS DMG, Windows installer and ZIP, and for Linux an AppImage, .deb, Flatpak, or portable ZIP |
 
 On Windows, M3U TV needs a graphics card with DirectX 11 support. On older cards the window stays black.
+
+*(v1.4.0+)* The Android APK from GitHub (or the Downloader code) updates itself: when a new version is out, **Settings → General** and Notifications offer **Install update**, which downloads it, checks it against the published checksum, and hands it to Android to install. The first time, Android asks you to let M3U TV install apps. Installs from Google Play update through Play as usual.
+
+### Linux
+
+*(v1.4.0+)* Every Linux package includes its own mpv, so there's nothing else to install. They need a 64-bit (x86_64) system with glibc 2.39 or newer, such as Ubuntu 24.04 or Debian 13.
+
+| Package | How to use it |
+|---|---|
+| **AppImage** | Make it executable and run it. Gear Lever and AppImageUpdate can update it from GitHub. |
+| **.deb** | Install it with your package manager, then launch **M3U TV** from your app menu. Debian 13+ and Ubuntu 24.04+. |
+| **Flatpak** | `flatpak install --user m3u-tv-v<version>-linux-x86_64.flatpak`. Uses the Freedesktop runtime from Flathub. |
+| **ZIP** | Unzip it anywhere and run `./m3u-tv.sh`. |
+
+Before v1.4.0, the Linux ZIP used the mpv installed on your system.
 
 The [M3U TV page](/tv#download) has direct download links and screenshots. In M3U Editor, **Settings → TV App → Get the app** links there too.
 
