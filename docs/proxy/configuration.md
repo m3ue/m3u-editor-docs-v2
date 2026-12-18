@@ -112,8 +112,8 @@ See [Strict Live TS](strict-live-ts).
 | `STRICT_LIVE_TS_CIRCUIT_BREAKER_COOLDOWN` | `60` | Seconds a bad source is avoided. |
 | `STRICT_LIVE_TS_OVERLAP_TRIM` | `true` | *(v0.4.31+)* Trim the replay after a reconnect. |
 | `STRICT_LIVE_TS_OVERLAP_SIGNATURE_SIZE` | `16384` | Bytes already sent that are used to find where to resume. |
-| `STRICT_LIVE_TS_OVERLAP_MAX_SEARCH_SIZE` | `8388608` | Most bytes held from the new connection while searching (8 MB). |
-| `STRICT_LIVE_TS_OVERLAP_MAX_WAIT` | `0.5` | Most seconds to search before sending the data unchanged. |
+| `STRICT_LIVE_TS_OVERLAP_MAX_SEARCH_SIZE` | `67108864` | Most bytes held from the new connection while searching (64 MB). *(v0.5.4+; was 8 MB)* Some providers resend 30 to 40 seconds (20 MB or more) after a reconnect. The memory is only used while a search runs. |
+| `STRICT_LIVE_TS_OVERLAP_MAX_WAIT` | `10` | Most seconds to search before sending the data unchanged. *(v0.5.4+; was 0.5)* The proxy stops sooner when it can tell the resent part can't be matched in time. |
 
 ## Sticky sessions
 

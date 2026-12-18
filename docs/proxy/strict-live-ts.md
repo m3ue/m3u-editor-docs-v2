@@ -27,7 +27,7 @@ Turn it on for a playlist with **Enable Strict Live TS Handling**, in its **Outp
 | **Pre-buffers** about 256 KB (half a second to a second) before sending anything. | A smoother start, without the first-byte stall. |
 | **Fails over faster.** If no data arrives for 2 seconds, the source is marked bad for 60 seconds and the proxy [fails over](failover). | Stops the player reconnecting over and over to a stalled source. |
 | **Answers `HEAD` requests itself**, without contacting the provider. | Avoids extra provider connections. |
-| **Trims the replay after a reconnect.** *(Proxy v0.4.31+)* | When a provider drops the connection, it usually resumes a few seconds back. The proxy finds where the player left off and continues from there, so nothing replays. |
+| **Trims the replay after a reconnect.** *(Proxy v0.4.31+)* | When a provider drops the connection, it usually resumes from a few seconds to 40 seconds back. The proxy finds where the player left off and continues from there, so nothing replays or loops in recordings. *(v0.5.4+ handles the longer replays.)* |
 
 It adds a short delay when tuning (the pre-buffer) and uses a little memory per stream, and no extra CPU.
 

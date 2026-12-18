@@ -190,6 +190,19 @@ Where the editor writes large files can be changed too, which is useful for putt
 - [DVR](/docs/integrations/dvr_integration) recordings: [`DVR_STORAGE_PATH`](/docs/advanced/environment-variables#storage)
 - [Cached content downloads](/docs/advanced/cached-content): [`CACHE_STORAGE_PATH`](/docs/advanced/environment-variables#storage)
 
+To keep HLS segments in memory, mount the host's `/dev/shm` at a path of its own and point `HLS_TEMP_DIR` there. Setting `HLS_TEMP_DIR=/dev/shm` alone points at the container's own `/dev/shm`, which Docker limits to 64 MB, and the startup log warns that space is low.
+
+```yaml
+services:
+  m3u-editor:
+    volumes:
+      - /dev/shm:/hls-segments
+    environment:
+      - HLS_TEMP_DIR=/hls-segments
+```
+
+A [separate proxy container](/docs/deployment/m3u-proxy-integration) writes the segments itself, so set `HLS_TEMP_DIR`, `HLS_BROADCAST_DIR` and the cleanup variables on the `m3u-proxy` service (with the volume), not on the editor.
+
 ## Next steps
 
 <LinkCards
