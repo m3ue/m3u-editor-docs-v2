@@ -32,7 +32,7 @@ In Jellyfin, open the **Dashboard**, find **API Keys** (under **Advanced** in mo
 
 ## Add the server
 
-Go to **Integrations → Media Servers** and choose **Add Media Server**:
+Go to **Providers → Media Servers** and choose **Add Media Server**:
 
 | Field | Enter |
 |---|---|

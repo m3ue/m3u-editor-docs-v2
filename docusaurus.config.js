@@ -153,6 +153,19 @@ const config = {
           breadcrumbs: true,
           showLastUpdateTime: true,
           editUrl: 'https://github.com/m3ue/m3u-editor-docs-v2/tree/master',
+          // 0.x (PHP) stays the default at /docs until 1.x (Rust) is stable; then make
+          // `current` the lastVersion and give 0.x its own path.
+          lastVersion: '0.x',
+          versions: {
+            current: {
+              label: '1.x',
+              path: 'next',
+              banner: 'unreleased',
+            },
+            '0.x': {
+              label: '0.x',
+            },
+          },
         },
         blog: {
           routeBasePath: 'blog',
@@ -224,6 +237,10 @@ const config = {
             to: '/compose-wizard',
             label: 'Compose Wizard',
             position: 'left',
+          },
+          {
+            type: 'docsVersionDropdown',
+            position: 'right',
           },
           {
             to: '/blog',

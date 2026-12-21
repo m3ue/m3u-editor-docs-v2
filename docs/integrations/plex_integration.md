@@ -36,7 +36,7 @@ The token gives full access to your Plex server.
 
 ## Add the server
 
-Go to **Integrations → Media Servers** and choose **Add Media Server**. Set **Server Type** to **Plex**, enter the server's **Host / IP Address** and **Port** (`32400` by default), and paste the token into **API Key/Token**. Choose **Test Connection & Discover Libraries**, pick the libraries to import, and save.
+Go to **Providers → Media Servers** and choose **Add Media Server**. Set **Server Type** to **Plex**, enter the server's **Host / IP Address** and **Port** (`32400` by default), and paste the token into **API Key/Token**. Choose **Test Connection & Discover Libraries**, pick the libraries to import, and save.
 
 ## Plex Management
 
@@ -77,4 +77,4 @@ After registering:
 | Plex can't reach the tuner | The **HDHR Base URL** uses an address Plex can reach. If Plex runs in Docker, that may be a different address than you use in your browser. |
 | The guide doesn't match the channels | **Preferred TVG ID output** is **Channel Number**, then **Force Sync Channels**. |
 | Server details show "Connection failed" | The token is still valid, and the host and port in the **Connection** tab are right. |
-| Movies and episodes won't play, but syncing works | If M3U Editor runs behind a VPN on the same machine, Plex may treat it as remote. See [Modular + VPN](/docs/deployment/docker-compose#modular--vpn). |
+| Movies and episodes won't play, but syncing works | If M3U Editor runs behind a VPN on the same machine, Plex may treat it as remote. See [Modular + VPN](../deployment/docker-compose.md#modular--vpn). |

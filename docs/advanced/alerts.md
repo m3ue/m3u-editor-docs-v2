@@ -64,7 +64,7 @@ Every error M3U Editor logs is sent, such as a provider that can't be reached or
 |---|---|
 | **Notify on queued job failures** | A background job (a sync, probe, download, and so on) fails for good, after its retries. |
 | **Notify on playlist import failures** | A playlist sync fails completely, for example because every provider address was unreachable. |
-| **Notify on invalidated playlist syncs** *(v0.13.1+)* | A sync is cancelled because it would have [removed too much](/docs/resources/playlists#protect-against-bad-syncs). |
+| **Notify on invalidated playlist syncs** *(v0.13.1+)* | A sync is cancelled because it would have [removed too much](../resources/playlists.md#protect-against-bad-syncs). |
 | **Notify on expiring subscriptions** *(v0.14.4+)* | An Xtream playlist's provider subscription is about to expire, or has expired. See below. |
 
 ### Expiring subscriptions
@@ -73,4 +73,4 @@ Every error M3U Editor logs is sent, such as a provider that can't be reached or
 
 For a playlist with [Provider Profiles](playlist-pooled_providers), each profile's account is checked on its own, and the notification names the playlist and the profile. Providers that don't report an expiry date are skipped.
 
-M3U TV users can also get notifications on their phones. See [Push Notifications](/docs/m3u-tv/push-notifications).
+M3U TV users can also get notifications on their phones. See [Push Notifications](../m3u-tv/push-notifications.md).

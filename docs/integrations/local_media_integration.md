@@ -30,7 +30,7 @@ volumes:
 </Step>
 <Step title="Add the integration">
 
-Go to **Integrations → Media Servers**, choose **Add Media Server**, and set **Server Type** to **Local Media**. Under **Media Library Paths**, add a library for each folder:
+Go to **Providers → Media Servers**, choose **Add Media Server**, and set **Server Type** to **Local Media**. Under **Media Library Paths**, add a library for each folder:
 
 - **Library Name**, like `Movies`
 - **Container Path**, the path inside the container, like `/media/movies`

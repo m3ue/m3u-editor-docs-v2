@@ -22,7 +22,7 @@ An alias can point at a regular playlist, a [Custom Playlist](custom-playlist), 
 
 ## Create one
 
-Go to **Playlist → Playlist Aliases**. The page has two tabs, **Aliases** and **[Bouquets](#bouquets)**. On **Aliases**, choose **New playlist alias**, then in the **General** tab pick the **Playlist type** and the **Playlist**.
+Go to **Publish → Playlist Aliases**. The page has two tabs, **Aliases** and **[Bouquets](#bouquets)**. On **Aliases**, choose **New playlist alias**, then in the **General** tab pick the **Playlist type** and the **Playlist**.
 
 *(v0.13.3+)* Aliases open as a full page with these tabs:
 
@@ -32,7 +32,7 @@ Go to **Playlist → Playlist Aliases**. The page has two tabs, **Aliases** and 
 | **Auth** | The alias's own login ([below](#its-own-login)) |
 | **Providers** | Provider credentials and URL replacement ([below](#provider-credentials-and-url-replacement)) |
 | **Channel Filter** | Which groups it exposes, and in what order ([below](#channel-filter)) |
-| **Output** | Output types, the [custom stream URL format](#custom-stream-url-format), the proxy, connection limits, transcoding, and HTTP headers, as on a [playlist](playlists#output) |
+| **Output** | Output types, the [custom stream URL format](#custom-stream-url-format), the proxy, connection limits, transcoding, and HTTP headers, as on a [source](playlists#output) |
 
 **Duplicate** copies an alias with its settings and *(v0.13.2+)* its bouquets. The login isn't copied, so set a new one.
 
@@ -63,7 +63,7 @@ The **Channel Filter** tab limits which live groups, VOD groups, and series cate
 
 For an alias of a Merged Playlist, choices are tracked per source, so picking one provider's "Sports" group doesn't include another provider's. The picker shows a **Source Playlist** column when that matters.
 
-*(v0.13.7+)* For a regular playlist, [groups and categories](channels-vod-series#groups-and-categories) you created yourself, like genre categories from [TMDB](/docs/integrations/tmdb_integration#reclassify-to-tmdb-genres), are picked separately under **Custom groups** and **Custom categories**. They match every channel or series sitting in them, wherever it came from. A custom group with the same name as a provider group isn't listed; rename it to pick it.
+*(v0.13.7+)* For a regular playlist, [groups and categories](channels-vod-series#groups-and-categories) you created yourself, like genre categories from [TMDB](../integrations/tmdb_integration.md#reclassify-to-tmdb-genres), are picked separately under **Custom groups** and **Custom categories**. They match every channel or series sitting in them, wherever it came from. A custom group with the same name as a provider group isn't listed; rename it to pick it.
 
 ### Custom group order
 

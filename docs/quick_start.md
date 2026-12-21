@@ -11,7 +11,7 @@ import LinkCards from '@site/src/components/LinkCards';
 
 # Quick Start
 
-This gets M3U Editor running with the recommended setup: the editor, [M3U Proxy](/docs/proxy/overview) for streaming, and Redis, each in its own container. It takes a few minutes.
+This gets M3U Editor running with the recommended setup: the editor, [M3U Proxy](./proxy/overview.md) for streaming, and Redis, each in its own container. It takes a few minutes.
 
 You need a machine with [Docker](https://docs.docker.com/get-docker/) and Docker Compose, and at least one source: an Xtream login, or an M3U URL or file. Guide data is optional.
 
@@ -27,7 +27,7 @@ mkdir m3u-editor && cd m3u-editor
 curl -o docker-compose.yml https://raw.githubusercontent.com/m3ue/m3u-editor/master/docker-compose.proxy.yml
 ```
 
-Want a different setup, like a single container, a VPN, or your own database? Build a file with the [Compose Wizard](/compose-wizard), or pick one from [Compose Examples](/docs/installation).
+Want a different setup, like a single container, a VPN, or your own database? Build a file with the [Compose Wizard](/compose-wizard), or pick one from [Compose Examples](./installation.md).
 
 </Step>
 <Step title="Set your secrets">
@@ -43,7 +43,7 @@ REDIS_PASSWORD=$(openssl rand -hex 24)
 EOF
 ```
 
-Set `APP_URL` to the address you'll open the editor at, without the port: your server's LAN IP, or your domain if it sits behind a reverse proxy. See [Editor Configuration](/docs/configuration#application) for details.
+Set `APP_URL` to the address you'll open the editor at, without the port: your server's LAN IP, or your domain if it sits behind a reverse proxy. See [Editor Configuration](./configuration.md#application) for details.
 
 </Step>
 <Step title="Start it">
@@ -60,9 +60,9 @@ The first start takes a minute or two while the database is set up. `docker comp
 Open `http://<your-server>:36400` and sign in with the username **admin** and password **admin**. You'll be asked to choose a new password straight away.
 
 </Step>
-<Step title="Add a playlist and connect a player">
+<Step title="Add a source and connect a player">
 
-Add your provider under **Playlists**, optionally attach guide data, then point your player at M3U Editor. The guides below walk through each part.
+Add your provider under **Providers → Sources**, optionally attach guide data, then point your player at M3U Editor. The guides below walk through each part.
 
 </Step>
 </Steps>
@@ -93,13 +93,13 @@ docker compose pull
 docker compose up -d
 ```
 
-To follow the `dev` or `experimental` builds instead of stable releases, add `IMAGE_TAG=dev` (or `experimental`) to your `.env`. See [Image tags](/docs/installation#image-tags) for what each one means.
+To follow the `dev` or `experimental` builds instead of stable releases, add `IMAGE_TAG=dev` (or `experimental`) to your `.env`. See [Image tags](./installation.md#image-tags) for what each one means.
 
 ## Next steps
 
 <LinkCards
   items={[
-    { to: '/docs/resources/playlists', icon: 'playlist_play', title: 'Add a playlist', text: 'Import an Xtream login, M3U URL, or file, then organize its channels.' },
+    { to: '/docs/resources/playlists', icon: 'playlist_play', title: 'Add a source', text: 'Import an Xtream login, M3U URL, or file, then organize its channels.' },
     { to: '/docs/resources/epg-setup', icon: 'tv_guide', title: 'Set up the guide', text: 'Attach XMLTV or Schedules Direct and map it to your channels.' },
     { to: '/docs/client_configuration', icon: 'devices', title: 'Connect your players', text: 'Set up TiviMate, Kodi, Plex, Emby, Jellyfin, M3U TV, and more.' },
     { to: '/docs/configuration', icon: 'tune', title: 'Editor configuration', text: 'The environment variables for URLs, database, Redis, and the proxy.' },

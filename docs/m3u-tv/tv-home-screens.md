@@ -15,7 +15,7 @@ tags:
 
 Go to **Administration → Devices → Home Screens** and choose **New Home Screen**.
 
-1. Pick the **Playlist** it's for: a Playlist, Custom Playlist, Merged Playlist, or Playlist Alias. Each can have one Home Screen. Every login to that playlist gets it, including your own and the [Playlist Auths](/docs/resources/playlist-auth) assigned to it. The playlist can't be changed later. To use the layout for another playlist, [copy it](#copy-a-home-screen).
+1. Pick the **Playlist** it's for: a Playlist, Custom Playlist, Merged Playlist, or Playlist Alias. Each can have one Home Screen. Every login to that playlist gets it, including your own and the [Playlist Auths](../resources/playlist-auth.md) assigned to it. The playlist can't be changed later. To use the layout for another playlist, [copy it](#copy-a-home-screen).
 2. Choose the **Layout**:
    - **Default (user can change)**: the TV starts with your layout, and people can still rearrange it in **Navigation & Home**. Anyone who already arranged their own keeps it.
    - **Enforced (locked)**: the TV always uses your layout, and **Navigation & Home** is locked.

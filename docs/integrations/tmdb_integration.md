@@ -28,7 +28,7 @@ M3U Editor uses [The Movie Database (TMDB)](https://www.themoviedb.org/) to fill
 3. Paste the key into **TMDB API Key** and click **Test Connection**.
 4. Choose a **Search Language**, adjust the options below, and save.
 
-**Rate Limit (requests/second)** keeps lookups under TMDB's limits on big libraries. See the [Settings Reference](/docs/advanced/settings-reference#tmdb) for every field.
+**Rate Limit (requests/second)** keeps lookups under TMDB's limits on big libraries. See the [Settings Reference](../advanced/settings-reference.md#tmdb) for every field.
 
 ## Getting Metadata
 
@@ -99,7 +99,7 @@ Only titles that exist in your playlist are included.
 
 You can create them in two places:
 
-- **VOD Channels → Dynamic Groups** or **Series → Dynamic Groups**, using **Create VOD Dynamic Group** or **Create Series Dynamic Group**. The rule is saved right away and its members are fetched from TMDB in the background, so they appear shortly after.
+- **Library → Movies → Dynamic Groups** or **Library → Series → Dynamic Groups**, using **Create VOD Dynamic Group** or **Create Series Dynamic Group**. The rule is saved right away and its members are fetched from TMDB in the background, so they appear shortly after.
 - On the playlist: **Edit Playlist → Processing → Dynamic Groups (TMDB)**, under **Dynamic Groups Configuration**. Use the **Preview** button on a rule to see what it matches before saving.
 
 For each rule, set:
@@ -151,7 +151,7 @@ If TMDB isn't configured or its genre list can't be loaded, reclassify does noth
 
 ## Sorting by TMDB Data
 
-TMDB ratings and air dates also power extra sort options: **Rating** for VOD and series, and **Most Recent Activity** (the latest aired episode) for series. Use them in a playlist's **Sort Alpha Configs** (see [Processing](/docs/resources/playlists#processing)) or with **Sort by Date** on the Series list.
+TMDB ratings and air dates also power extra sort options: **Rating** for VOD and series, and **Most Recent Activity** (the latest aired episode) for series. Use them in a playlist's **Sort Alpha Configs** (see [Processing](../resources/playlists.md#processing)) or with **Sort by Date** on the Series list.
 
 ## AIOStreams
 

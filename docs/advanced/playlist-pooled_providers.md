@@ -21,7 +21,7 @@ Profiles are for several accounts with **one** provider. Their stream addresses 
 
 ## Set it up
 
-Profiles work with Xtream playlists, and *(v0.14.3+)* M3U/M3U8 playlists, streamed through the [proxy](/docs/proxy/overview), which tracks how many streams each account is using. Turning them on turns on the playlist's proxy. *(v0.14.8+)* To send players straight to the provider instead, use [Redirect mode](#redirect-mode).
+Profiles work with Xtream playlists, and *(v0.14.3+)* M3U/M3U8 playlists, streamed through the [proxy](../proxy/overview.md), which tracks how many streams each account is using. Turning them on turns on the playlist's proxy. *(v0.14.8+)* To send players straight to the provider instead, use [Redirect mode](#redirect-mode).
 
 1. Edit the playlist, open its **Type** tab, and expand **Provider Profiles**.
 2. Turn on **Enable Provider Profiles**. The playlist's own login becomes the **Primary Profile**. **Test Primary** checks it and fills in its connection limit.
@@ -68,7 +68,7 @@ Since it doesn't need the proxy, Provider Profiles also show for users without t
 Each player gets the provider account's username and password in the stream address, and the provider sees each account used from your viewers' own IP addresses. Some providers ban accounts that are shared this way.
 :::
 
-Without the proxy, these don't work for the playlist: transcoding, sharing one connection between viewers of the same channel, **Stop oldest stream when limit reached**, and [failover](/docs/proxy/failover). Streams M3U Editor starts itself, like [DVR](/docs/integrations/dvr_integration) recordings and the in-app player, still go through the proxy and count against the same accounts.
+Without the proxy, these don't work for the playlist: transcoding, sharing one connection between viewers of the same channel, **Stop oldest stream when limit reached**, and [failover](../proxy/failover.md). Streams M3U Editor starts itself, like [DVR](../integrations/dvr_integration.md) recordings and the in-app player, still go through the proxy and count against the same accounts.
 
 ### How busy accounts are counted
 
@@ -86,7 +86,7 @@ Either way, each player (its IP address and login) holds one slot at a time: a n
 
 - Viewers watching the same channel share one connection, so ten people watching one game use one account slot.
 - **Stop oldest stream when limit reached** in **Settings → Proxy** frees a slot for a new stream when every account is full.
-- Set the proxy's **Resolver URL** in **Settings → Proxy**. Pooled accounts use it to keep their stream counts accurate. See [M3U Proxy Setup](/docs/deployment/m3u-proxy-integration#settings-that-affect-the-connection).
+- Set the proxy's **Resolver URL** in **Settings → Proxy**. Pooled accounts use it to keep their stream counts accurate. See [M3U Proxy Setup](../deployment/m3u-proxy-integration.md#settings-that-affect-the-connection).
 
 ## Troubleshooting
 

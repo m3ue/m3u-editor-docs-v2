@@ -10,7 +10,7 @@ title: Docker Compose Setups
 
 # Docker Compose Setups
 
-This page goes one level deeper than [Compose Examples](/docs/installation): what runs in each shipped compose file, the parts you might change, and the commands for running it day to day. If you haven't picked a setup yet, start there.
+This page goes one level deeper than [Compose Examples](../installation.md): what runs in each shipped compose file, the parts you might change, and the commands for running it day to day. If you haven't picked a setup yet, start there.
 
 ## Everyday commands
 
@@ -25,7 +25,7 @@ Run these from the folder that holds your `docker-compose.yml`:
 | Restart everything | `docker compose restart` |
 | Stop and remove the containers (your data is kept) | `docker compose down` |
 
-Your data lives in volumes, so recreating or updating the containers never touches it. [Keeping your data](/docs/installation#keeping-your-data) lists what each volume holds.
+Your data lives in volumes, so recreating or updating the containers never touches it. [Keeping your data](../installation.md#keeping-your-data) lists what each volume holds.
 
 ## Modular
 
@@ -34,16 +34,16 @@ Your data lives in volumes, so recreating or updating the containers never touch
 | Container | Runs | Reachable from |
 |---|---|---|
 | `m3u-editor` | The web app, playlist outputs, and an embedded PostgreSQL database | Port `36400` on your server |
-| `m3u-proxy` | [M3U Proxy](/docs/proxy/overview), which streams to your players | The Docker network only |
+| `m3u-proxy` | [M3U Proxy](../proxy/overview.md), which streams to your players | The Docker network only |
 | `m3u-redis` | Redis, shared by the editor and proxy | The Docker network only |
 
-Players never connect to the proxy directly. Stream URLs point at the editor (`http://your-server:36400/m3u-proxy/...`), and the editor's web server passes them on. See [M3U Proxy Setup](/docs/deployment/m3u-proxy-integration) for how the two connect.
+Players never connect to the proxy directly. Stream URLs point at the editor (`http://your-server:36400/m3u-proxy/...`), and the editor's web server passes them on. See [M3U Proxy Setup](./m3u-proxy-integration.md) for how the two connect.
 
 Redis runs as a cache only: nothing is written to disk, and it's capped at 256 MB. The proxy uses Redis database `6` so it doesn't collide with the editor.
 
 Optional parts of the file are already there, commented out:
 
-- **Hardware acceleration:** uncomment `devices: - /dev/dri:/dev/dri` under `m3u-proxy`. See [Hardware Acceleration](/docs/proxy/hardware-acceleration), including NVIDIA.
+- **Hardware acceleration:** uncomment `devices: - /dev/dri:/dev/dri` under `m3u-proxy`. See [Hardware Acceleration](../proxy/hardware-acceleration.md), including NVIDIA.
 - **Resource limits:** uncomment a `deploy.resources` block to cap a container's CPU and memory.
 - **Database access from the host:** uncomment the PostgreSQL port under `m3u-editor` to reach the database with your own tools.
 
@@ -56,7 +56,7 @@ It's the quickest way to try M3U Editor, with two trade-offs:
 - Hardware acceleration isn't supported.
 - The editor and proxy are updated and restarted together.
 
-You can move to the modular setup later without losing anything. See [Move to a separate proxy container](/docs/deployment/m3u-proxy-integration#move-to-a-separate-proxy-container).
+You can move to the modular setup later without losing anything. See [Move to a separate proxy container](./m3u-proxy-integration.md#move-to-a-separate-proxy-container).
 
 ## Modular + VPN
 
@@ -93,7 +93,7 @@ Find the subnet with `docker network inspect <network-name>` on the host.
 
 ## Fully external
 
-`docker-compose.external-all.yml` (Nginx) and `docker-compose.external-all-caddy.yml` (Caddy) run every service in its own container: PostgreSQL, Redis, the proxy, the editor (PHP only), and a web server in front.
+`docker-compose.external-all.yml` (Nginx) and `docker-compose.external-all-caddy.yml` (Caddy) run every service in its own container: PostgreSQL, Redis, the proxy, the editor, and a web server in front.
 
 Each needs its web server config file next to the compose file:
 
@@ -109,7 +109,7 @@ curl -O https://raw.githubusercontent.com/m3ue/m3u-editor/master/Caddyfile
 
 In `.env`, set `APP_URL`, `APP_PORT`, `M3U_PROXY_TOKEN`, `PG_PASSWORD`, and `REDIS_PASSWORD`. Set `APP_PORT` even if you keep the default: the web server publishes `36400` when it's unset, but the editor builds its links with `8080`.
 
-The bundled config files route `/m3u-proxy/` to the proxy and websockets to the editor, the same as the editor's own web server does. To add HTTPS to them, see [The bundled Nginx and Caddy](/docs/deployment/caddy-vs-nginx#the-bundled-nginx-and-caddy).
+The bundled config files route `/m3u-proxy/` to the proxy and websockets to the editor, the same as the editor's own web server does. To add HTTPS to them, see [The bundled Nginx and Caddy](./caddy-vs-nginx.md#the-bundled-nginx-and-caddy).
 
 ## Ports
 
@@ -123,4 +123,4 @@ Only the editor's port is published to your network. Everything else is reached 
 | PostgreSQL | `5432` | `PG_PORT` |
 | Redis (embedded) | `36790` | `REDIS_SERVER_PORT` |
 
-The optional Xtream-only port serves just the Xtream API, so you can expose it to the internet without exposing the rest of the app. Add it to the editor's `ports:` list to publish it. See [Editor Configuration](/docs/configuration#application).
+The optional Xtream-only port serves just the Xtream API, so you can expose it to the internet without exposing the rest of the app. Add it to the editor's `ports:` list to publish it. See [Editor Configuration](../configuration.md#application).

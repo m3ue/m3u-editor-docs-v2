@@ -27,12 +27,12 @@ Turn these on under **Enabled Tools** in **Settings → AI Copilot**:
 |---|---|
 | **Search Documentation** | Answer questions from these docs. |
 | **EPG Mapper: Mapping State** | Show how many channels in each playlist and group have guide data. Turning it on also adds a **Map EPG Channels** quick action. |
-| **EPG Mapper: Channel Matcher** | Find guide channels for unmapped channels, cleaning up prefixes like `US:` and labels like `HD` first. It uses the same settings as your [EPG maps](/docs/resources/epg-setup#improve-the-matches). |
+| **EPG Mapper: Channel Matcher** | Find guide channels for unmapped channels, cleaning up prefixes like `US:` and labels like `HD` first. It uses the same settings as your [EPG maps](../resources/epg-setup.md#improve-the-matches). |
 | **EPG Mapper: Apply Mappings** | Apply the matches you've agreed to. |
 | **DVR: Overview** | Report what's recording, what's coming up, your rules, recent failures, and disk use. |
-| **DVR: Schedule** | Look up what's on (now, tonight, this week, or around a show) and schedule [recordings](/docs/integrations/dvr_integration). |
+| **DVR: Schedule** | Look up what's on (now, tonight, this week, or around a show) and schedule [recordings](../integrations/dvr_integration.md). |
 | **Content: VOD Search** | Find movies by genre, year, rating, or keyword. |
-| **Content: Network Bulk Add** | Add movies it found to a [Network](/docs/integrations/media_networks_integration). |
+| **Content: Network Bulk Add** | Add movies it found to a [Network](../integrations/media_networks_integration.md). |
 | **Content: Pin to Timeslot** | Schedule something on a Network at a set time, like "every Friday at 8pm". |
 | **Database: Get Schema** | See the database's tables and columns. |
 | **Database: Execute Query** | Read, update, or delete database records directly. |

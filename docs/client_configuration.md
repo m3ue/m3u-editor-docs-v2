@@ -17,17 +17,17 @@ M3U Editor serves every playlist in four formats, so almost any player or media 
 
 ## Find your connection details
 
-Open your playlist under **Playlists**:
+Open your playlist under **Providers → Sources**:
 
 - The **Xtream API** tab shows the server URL, username, and password.
 - The **Links** tab has the M3U, guide, and HDHomeRun URLs, ready to copy.
 
-The same applies to [Custom Playlists](/docs/resources/custom-playlist), [Merged Playlists](/docs/resources/merged-playlist), and [Playlist Aliases](/docs/resources/playlist-alias), each of which has its own outputs.
+The same applies to [Custom Playlists](./resources/custom-playlist.md), [Merged Playlists](./resources/merged-playlist.md), and [Playlist Aliases](./resources/playlist-alias.md), each of which has its own outputs.
 
-The Xtream password depends on the playlist's [default login](/docs/resources/playlist-auth#default-login): the playlist's UUID unless you've set a custom password. To give each person or device its own login, use [Playlist Auths](/docs/resources/playlist-auth).
+The Xtream password depends on the playlist's [default login](./resources/playlist-auth.md#default-login): the playlist's UUID unless you've set a custom password. To give each person or device its own login, use [Playlist Auths](./resources/playlist-auth.md).
 
 :::tip Use an address your player can reach
-The URLs use `APP_URL` from your [configuration](/docs/configuration#application). If they show `localhost`, players on other devices can't reach them. Set `APP_URL` to your server's LAN IP or domain.
+The URLs use `APP_URL` from your [configuration](./configuration.md#application). If they show `localhost`, players on other devices can't reach them. Set `APP_URL` to your server's LAN IP or domain.
 :::
 
 ## Pick an output
@@ -41,9 +41,9 @@ The URLs use `APP_URL` from your [configuration](/docs/configuration#application
 
 Prefer Xtream when your player supports it: it carries the most metadata and needs no separate guide URL.
 
-**Logins in URLs.** When a login is needed (a [Playlist Auth](/docs/resources/playlist-auth), or the Custom Password login mode), add it to the M3U URL as `?username=...&password=...`. For HDHomeRun, it goes in the path: `/{uuid}/hdhr/{username}/{password}`. The URLs in the **Links** tab already include it when your login mode needs it.
+**Logins in URLs.** When a login is needed (a [Playlist Auth](./resources/playlist-auth.md), or the Custom Password login mode), add it to the M3U URL as `?username=...&password=...`. For HDHomeRun, it goes in the path: `/{uuid}/hdhr/{username}/{password}`. The URLs in the **Links** tab already include it when your login mode needs it.
 
-**Proxy per URL.** Add `?proxy=true` (or `&proxy=true`) to an M3U URL to send its streams through [M3U Proxy](/docs/proxy/overview), or `proxy=false` to skip it, whatever the playlist's own setting.
+**Proxy per URL.** Add `?proxy=true` (or `&proxy=true`) to an M3U URL to send its streams through [M3U Proxy](./proxy/overview.md), or `proxy=false` to skip it, whatever the playlist's own setting.
 
 Each output can be turned off per playlist under **Output → Playlist Output → Enabled output types**. A disabled output answers with "Output disabled".
 
@@ -81,7 +81,7 @@ Use the **PVR IPTV Simple Client** add-on (in **Add-ons → My add-ons → PVR c
 </TabItem>
 <TabItem value="plex" label="Plex">
 
-The easiest way is the [Plex integration](/docs/integrations/plex_integration#live-tv--dvr-tuners): it registers the playlist as a tuner in Plex for you, guide included.
+The easiest way is the [Plex integration](./integrations/plex_integration.md#live-tv--dvr-tuners): it registers the playlist as a tuner in Plex for you, guide included.
 
 To add it by hand, go to **Settings → Live TV & DVR → Set up Plex DVR**. If the tuner isn't found automatically, enter its address manually as `your-server:36400/{uuid}/hdhr`. When asked for guide data, choose the XMLTV option and enter the guide URL.
 
@@ -93,12 +93,12 @@ In the server's **Live TV** settings:
 1. Add a **tuner device** of type **HDHomeRun** with the URL `http://your-server:36400/{uuid}/hdhr`. An **M3U tuner** with the playlist URL works too.
 2. Add a **TV guide data provider** of type **XMLTV** with the guide URL, and map it to the tuner.
 
-For Emby, M3U Editor can also sync your Emby libraries and publish content into them. See [Emby Integration](/docs/integrations/emby_integration).
+For Emby, M3U Editor can also sync your Emby libraries and publish content into them. See [Emby Integration](./integrations/emby_integration.md).
 
 </TabItem>
 <TabItem value="m3utv" label="M3U TV">
 
-[M3U TV](/docs/m3u-tv/overview) is built for M3U Editor. On a TV, choose **Pair with code** and enter the code in M3U Editor from your phone or computer; no typing passwords on the remote (see [Device Pairing](/docs/m3u-tv/device-pairing)). On other devices you can also sign in with the Xtream server URL, username, and password.
+[M3U TV](./m3u-tv/overview.md) is built for M3U Editor. On a TV, choose **Pair with code** and enter the code in M3U Editor from your phone or computer; no typing passwords on the remote (see [Device Pairing](./m3u-tv/device-pairing.md)). On other devices you can also sign in with the Xtream server URL, username, and password.
 
 M3U TV needs **Enhanced output enabled**, under **Settings → General**, which is on by default.
 
@@ -115,10 +115,10 @@ Choose **Media → Open Network Stream** and enter the M3U playlist URL. VLC loa
 | Problem | What to check |
 |---|---|
 | The player can't connect | Use your server's LAN IP or domain, not `localhost`. Make sure port `36400` is reachable from the player's network, then try opening the URL in a browser on the same device. |
-| The login is rejected | The playlist's [default login](/docs/resources/playlist-auth#default-login) mode, and whether the Playlist Auth is enabled and not expired. |
+| The login is rejected | The playlist's [default login](./resources/playlist-auth.md#default-login) mode, and whether the Playlist Auth is enabled and not expired. |
 | "Output disabled" | That output type is turned off for the playlist under **Output → Playlist Output**. |
-| Channels load but don't play | Try the stream with `?proxy=true` on the M3U URL, and check your provider's connection limit. See [Troubleshooting](/docs/troubleshooting). |
-| No guide data | Map guide data to your channels ([EPG Setup](/docs/resources/epg-setup)), and give M3U and HDHomeRun clients the XMLTV URL. Xtream clients get the guide automatically. |
+| Channels load but don't play | Try the stream with `?proxy=true` on the M3U URL, and check your provider's connection limit. See [Troubleshooting](./troubleshooting.md). |
+| No guide data | Map guide data to your channels ([EPG Setup](./resources/epg-setup.md)), and give M3U and HDHomeRun clients the XMLTV URL. Xtream clients get the guide automatically. |
 
 ## Next steps
 

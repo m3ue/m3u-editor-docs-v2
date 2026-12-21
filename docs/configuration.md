@@ -13,7 +13,7 @@ import LinkCards from '@site/src/components/LinkCards';
 
 # Editor Configuration
 
-Most of M3U Editor is configured in the app, under **Settings**: syncing, the proxy's behavior, EPG, integrations, alerts, and more (see the [Settings Reference](/docs/advanced/settings-reference)).
+Most of M3U Editor is configured in the app, under **Settings**: syncing, the proxy's behavior, EPG, integrations, alerts, and more (see the [Settings Reference](./advanced/settings-reference.md)).
 
 A few things have to be known before the app starts, so they're set as environment variables, either in your compose file's `environment:` section or in the `.env` file next to it:
 
@@ -23,7 +23,7 @@ A few things have to be known before the app starts, so they're set as environme
 - **M3U Proxy:** how it reaches the proxy
 - **Web server:** the server in front of it
 
-This page covers each of these. Every variable is listed in the [Environment Variables reference](/docs/advanced/environment-variables).
+This page covers each of these. Every variable is listed in the [Environment Variables reference](./advanced/environment-variables.md).
 
 After changing any of them, run `docker compose up -d` to recreate the container with the new values.
 
@@ -42,12 +42,9 @@ If playlist or stream URLs in the app show `localhost`, `APP_URL` is still the d
 
 ## Database
 
+*(v1.0.0+)* M3U Editor runs on PostgreSQL, either inside the editor container or on a server of your own. SQLite isn't supported: an install still on SQLite moves over with the [SQLite to PostgreSQL migration](./advanced/sqlite-to-postgres.md).
+
 <Tabs groupId="database" queryString>
-<TabItem value="sqlite" label="SQLite">
-
-The default when nothing else is set. The database is a file in `/var/www/config`, so there's nothing to configure. It suits small setups; for large playlists or many users, use PostgreSQL. You can move an existing install over later with the [SQLite to PostgreSQL migration](/docs/advanced/sqlite-to-postgres).
-
-</TabItem>
 <TabItem value="embedded" label="Embedded PostgreSQL" default>
 
 PostgreSQL running inside the editor container, which is what the shipped compose files use. Mount `/var/lib/postgresql/data` to a volume so the database survives updates.
@@ -132,7 +129,7 @@ To test the connection to a Redis container, run `docker exec -it m3u-redis redi
 
 ## M3U Proxy
 
-[M3U Proxy](/docs/proxy/overview) streams channels to your players, shares provider connections, and transcodes. The editor and proxy authenticate each other with a shared token, so generate one with `openssl rand -hex 32`.
+[M3U Proxy](./proxy/overview.md) streams channels to your players, shares provider connections, and transcodes. The editor and proxy authenticate each other with a shared token, so generate one with `openssl rand -hex 32`.
 
 <Tabs groupId="proxy" queryString>
 <TabItem value="container" label="Separate container" default>
@@ -158,37 +155,32 @@ M3U_PROXY_ENABLED=true
 </TabItem>
 </Tabs>
 
-See [M3U Proxy Setup](/docs/deployment/m3u-proxy-integration) for how the two connect and how to check it's working.
+See [M3U Proxy Setup](./deployment/m3u-proxy-integration.md) for how the two connect and how to check it's working.
 
 ## Web server
 
 <Tabs groupId="webserver" queryString>
-<TabItem value="embedded" label="Embedded Nginx" default>
+<TabItem value="embedded" label="Built in" default>
 
-The container serves the app with its own Nginx. Nothing to set. Put a reverse proxy such as Caddy, Nginx Proxy Manager, or Traefik in front of it if you want HTTPS.
+The container serves the app on `APP_PORT` with its own web server (Caddy). Nothing to set. Put a reverse proxy such as Caddy, Nginx Proxy Manager, or Traefik in front of it if you want HTTPS.
 
 </TabItem>
 <TabItem value="own" label="Your own web server">
 
-Turn off the embedded Nginx and serve the app's PHP-FPM from your own Nginx or Caddy container, as in the fully external compose files.
-
-```bash
-NGINX_ENABLED=false
-FPMPORT=9000
-```
+Proxy your own Nginx or Caddy container to the editor's `APP_PORT`, as in the fully external compose files. Nothing to change in the editor: its built-in web server keeps serving the app behind yours.
 
 </TabItem>
 </Tabs>
 
-[Reverse Proxy and HTTPS](/docs/deployment/caddy-vs-nginx) covers both, including how to serve the app at your own domain.
+[Reverse Proxy and HTTPS](./deployment/caddy-vs-nginx.md) covers both, including how to serve the app at your own domain.
 
 ## Storage paths
 
 Where the editor writes large files can be changed too, which is useful for putting them on a separate disk:
 
-- HLS segments for live streaming: [`HLS_TEMP_DIR`](/docs/advanced/environment-variables#m3u-proxy). Mounting the host's `/dev/shm` keeps them in memory.
-- [DVR](/docs/integrations/dvr_integration) recordings: [`DVR_STORAGE_PATH`](/docs/advanced/environment-variables#storage)
-- [Cached content downloads](/docs/advanced/cached-content): [`CACHE_STORAGE_PATH`](/docs/advanced/environment-variables#storage)
+- HLS segments for live streaming: [`HLS_TEMP_DIR`](./advanced/environment-variables.md#m3u-proxy). Mounting the host's `/dev/shm` keeps them in memory.
+- [DVR](./integrations/dvr_integration.md) recordings: [`DVR_STORAGE_PATH`](./advanced/environment-variables.md#storage)
+- [Cached content downloads](./advanced/cached-content.md): [`CACHE_STORAGE_PATH`](./advanced/environment-variables.md#storage)
 
 To keep HLS segments in memory, mount the host's `/dev/shm` at a path of its own and point `HLS_TEMP_DIR` there. Setting `HLS_TEMP_DIR=/dev/shm` alone points at the container's own `/dev/shm`, which Docker limits to 64 MB, and the startup log warns that space is low.
 
@@ -201,7 +193,7 @@ services:
       - HLS_TEMP_DIR=/hls-segments
 ```
 
-A [separate proxy container](/docs/deployment/m3u-proxy-integration) writes the segments itself, so set `HLS_TEMP_DIR`, `HLS_BROADCAST_DIR` and the cleanup variables on the `m3u-proxy` service (with the volume), not on the editor.
+A [separate proxy container](./deployment/m3u-proxy-integration.md) writes the segments itself, so set `HLS_TEMP_DIR`, `HLS_BROADCAST_DIR` and the cleanup variables on the `m3u-proxy` service (with the volume), not on the editor.
 
 ## Next steps
 

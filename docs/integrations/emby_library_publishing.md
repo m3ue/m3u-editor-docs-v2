@@ -47,7 +47,7 @@ sequenceDiagram
 
 The quickest way to publish content is the **Publish to Emby** action:
 
-1. Navigate to **Integrations → Media Servers** → open your Emby integration.
+1. Navigate to **Providers → Media Servers** → open your Emby integration.
 2. Go to the **Managed Libraries** tab and click **Publish to Emby**.
 3. **What do you want to publish?** Choose **Movies** or **TV shows**.
 4. Select one or more **Movie groups** or **Series categories**. Sources that are already published aren't offered again. Matching Custom Playlist groups are included.
@@ -62,7 +62,7 @@ Each selected group or category gets its own mapping and subfolder, all publishe
 
 For finer control (for example a Dynamic Group source), create a single mapping:
 
-1. Navigate to **Integrations → Media Servers** → open your Emby integration.
+1. Navigate to **Providers → Media Servers** → open your Emby integration.
 2. Go to the **Managed Libraries** tab.
 3. Create a mapping and configure:
 
@@ -112,7 +112,7 @@ Each row in the **Managed Libraries** table has:
 
 ## Granting access to Playlist Auth credentials
 
-By default, the plugin signs in with the playlist owner's login. To let it use a [Playlist Auth](/docs/resources/playlist-auth) instead, open that Playlist Auth and turn on **Library Publishing Access → Enable Library Publishing**. It's off by default, and only shown to users with the **Use Integrations** permission.
+By default, the plugin signs in with the playlist owner's login. To let it use a [Playlist Auth](../resources/playlist-auth.md) instead, open that Playlist Auth and turn on **Library Publishing Access → Enable Library Publishing**. It's off by default, and only shown to users with the **Use Integrations** permission.
 
 ## Troubleshooting Managed Setup
 

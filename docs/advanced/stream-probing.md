@@ -13,7 +13,7 @@ title: Stream Probing
 Probing opens a stream for a moment with ffprobe and records what's in it: resolution, video and audio codecs, frame rate, HDR, bitrate, and audio channels. M3U Editor then knows each stream's details without opening it again, which it uses for:
 
 - **Faster channel switching** in players that read stream details from the Xtream API, like Emby with the [emby-xtream](https://github.com/firestaerter3/emby-xtream) plugin (v1.4.69.0 or later)
-- **[Rule-based transcoding](/docs/proxy/transcoding#adaptive-profiles)**, which picks a profile from a channel's codec and resolution
+- **[Rule-based transcoding](../proxy/transcoding.md#adaptive-profiles)**, which picks a profile from a channel's codec and resolution
 - **[Choosing merge masters](auto-merge-channels#choosing-the-master)** by codec or resolution
 - **Quality details in [`.strm` file names](strm-files)** and NFO files
 - the stream details shown on each channel

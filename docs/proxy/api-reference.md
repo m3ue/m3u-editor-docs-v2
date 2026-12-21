@@ -116,4 +116,4 @@ Each call is a JSON `POST`:
 }
 ```
 
-M3U Editor registers its own webhook on the proxy to keep its stream counts current. Running `php artisan m3u-proxy:register-webhook` in the editor container registers it again if needed.
+M3U Editor registers its own webhook on the proxy to keep its stream counts current. Running `docker exec m3u-editor m3ue m3u-proxy:register-webhook` registers it again if needed.

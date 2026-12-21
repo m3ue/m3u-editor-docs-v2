@@ -35,53 +35,6 @@
     #0b1020;
 }
 
-.gridBackground {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 50px 50px;
-  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
-  animation: gridMove 20s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes gridMove {
-  from { transform: translate(0, 0); }
-  to { transform: translate(50px, 50px); }
-}
-
-.floatingPixels {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.pixel {
-  position: absolute;
-  bottom: 0;
-  width: 3px;
-  height: 3px;
-  background: #fff;
-  border-radius: 50%;
-  opacity: 0;
-  animation: floatPixel 10s ease-in-out infinite;
-  box-shadow:
-    0 0 4px rgba(255, 255, 255, 0.8),
-    0 0 8px rgba(244, 63, 94, 0.6),
-    0 0 12px rgba(99, 102, 241, 0.4);
-}
-
-@keyframes floatPixel {
-  0% { transform: translateY(20vh) scale(0); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateY(-80vh) scale(1); opacity: 0; }
-}
-
 .heroInner {
   position: relative;
   z-index: 1;
@@ -716,14 +669,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gridBackground,
-  .pixel,
   .heroShot,
   .flowArrow > span {
     animation: none;
-  }
-
-  .pixel {
-    display: none;
   }
 }

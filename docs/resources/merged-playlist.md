@@ -14,12 +14,12 @@ A Merged Playlist serves several playlists as one. Your players get a single log
 It always reflects its sources: whatever is enabled in a source playlist appears in the Merged Playlist, and updates as the source syncs. To hand-pick content instead, use a [Custom Playlist](custom-playlist).
 
 :::note Duplicates aren't combined
-A channel that two sources both carry appears twice. To link duplicates as failovers of each other, use [Auto-Merge Channels](/docs/advanced/auto-merge-channels) on the source playlists.
+A channel that two sources both carry appears twice. To link duplicates as failovers of each other, use [Auto-Merge Channels](../advanced/auto-merge-channels.md) on the source playlists.
 :::
 
 ## Create one
 
-1. Go to **Playlist → Merged Playlists** and choose **New merged playlist**. Give it a name and save.
+1. Go to **Publish → Merged Playlists** and choose **New merged playlist**. Give it a name and save.
 2. Open it and, on the **Playlists** tab, attach the source playlists.
 
 ## Choose what each source adds
@@ -30,7 +30,7 @@ For example, attach a movies-only provider with only **Include VOD** on, while y
 
 The **Playlists** tab counts what each source contributes. A content type you've turned off shows `0` and "Excluded from merge".
 
-Any playlist can be a source, including a [media server](/docs/integrations/overview) playlist and *(v0.13.5+)* the output playlist of your [Networks](/docs/integrations/media_networks_integration).
+Any playlist can be a source, including a [media server](../integrations/overview.md) playlist and *(v0.13.5+)* the output playlist of your [Networks](../integrations/media_networks_integration.md).
 
 ## Add your local media to a provider playlist
 
@@ -45,8 +45,8 @@ Any playlist can be a source, including a [media server](/docs/integrations/over
 |---|---|
 | **General** | Name, user agent, short URLs, and the unique identifier used in its URLs |
 | **Auth** | [Playlist Auths](playlist-auth) and the [default login](playlist-auth#default-login) |
-| **Output** | Output types, numbering, placeholder guides, the proxy, connection limits, and transcoding. See [Playlists](playlists#output). |
-| **DVR**, **Requests**, **AIOStreams** | The [DVR](/docs/integrations/dvr_integration), [content requests](/docs/integrations/arrs_integration), and [AIOStreams](/docs/integrations/aiostreams_integration), for the merged lineup as a whole |
+| **Output** | Output types, numbering, placeholder guides, the proxy, connection limits, and transcoding. See [Sources](playlists#output). |
+| **DVR**, **Requests**, **AIOStreams** | The [DVR](../integrations/dvr_integration.md), [content requests](../integrations/arrs_integration.md), and [AIOStreams](../integrations/aiostreams_integration.md), for the merged lineup as a whole |
 
 For guide data, map an EPG to each source playlist as usual. The Merged Playlist's guide includes them all.
 

@@ -10,7 +10,7 @@ tags:
 
 # Job Monitor
 
-Syncs, guide imports, stream probes, downloads, recordings, and backups all run in the background as jobs. **Tools → Job Monitor** shows them as they run, and keeps a record of what finished and what failed.
+Syncs, guide imports, stream probes, downloads, recordings, and backups all run in the background as jobs. **System → Logs → Job Monitor** shows them as they run, and keeps a record of what finished and what failed.
 
 The top of the page shows how many jobs are running, how many succeeded and failed in the last 7 days, and the average time a job takes. Large operations that run as many jobs at once, like a sync, also show a progress card while they run. The page updates every 10 seconds.
 

@@ -16,7 +16,7 @@ Live streams that aren't transcoded already share one provider connection per ch
 
 ## Turn it on
 
-The [modular compose files](/docs/deployment/docker-compose#modular) already set it up. To set it up yourself, point the proxy at a Redis server:
+The [modular compose files](../deployment/docker-compose.md#modular) already set it up. To set it up yourself, point the proxy at a Redis server:
 
 ```bash
 REDIS_ENABLED=true

@@ -10,7 +10,7 @@ tags:
 
 # Configuration Reference
 
-M3U Proxy is configured with environment variables, set in the `m3u-proxy` service's `environment:` section or in a `.env` file. Most people only set the few the [compose files](/docs/deployment/docker-compose#modular) already include: `API_TOKEN`, `PORT`, the `REDIS_*` variables, and `LOG_LEVEL`.
+M3U Proxy is configured with environment variables, set in the `m3u-proxy` service's `environment:` section or in a `.env` file. Most people only set the few the [compose files](../deployment/docker-compose.md#modular) already include: `API_TOKEN`, `PORT`, the `REDIS_*` variables, and `LOG_LEVEL`.
 
 Many behaviors can also be set per playlist in M3U Editor (like Strict Live TS and Sticky Sessions) or in **Settings → Proxy** (like silence detection). Those override the proxy's own defaults for streams M3U Editor starts.
 
@@ -39,7 +39,7 @@ Many behaviors can also be set per playlist in M3U Editor (like Strict Live TS a
 | `CLEANUP_INTERVAL` | `30` | Seconds between cleanups of finished streams and viewers. |
 | `SHARED_STREAM_GRACE` | `3` | Seconds a shared transcoding process keeps running after the last viewer leaves. |
 | `PRIMARY_HANDOFF_WAIT_SECONDS` | `2.0` | *(v0.4.31+)* When the viewer holding a shared live connection leaves, how long the next viewer waits to take it over before opening a new one. A new connection uses another provider slot and usually replays the last 10 to 20 seconds. |
-| `PRIMARY_STALL_SECONDS` | `2.0` | *(v0.5.3+)* When the viewer holding a shared live connection stops reading (for example, it's paused) while others share it, how long before the proxy keeps reading for the others without it. The paused viewer resumes from the most recent data the proxy kept (about 16 MB). This keeps a paused viewer from stalling other viewers and [DVR recordings](/docs/integrations/dvr_integration). `0` turns it off. A stream with only one viewer is unaffected. |
+| `PRIMARY_STALL_SECONDS` | `2.0` | *(v0.5.3+)* When the viewer holding a shared live connection stops reading (for example, it's paused) while others share it, how long before the proxy keeps reading for the others without it. The paused viewer resumes from the most recent data the proxy kept (about 16 MB). This keeps a paused viewer from stalling other viewers and [DVR recordings](../integrations/dvr_integration.md). `0` turns it off. A stream with only one viewer is unaffected. |
 | `VOD_READ_TIMEOUT`, `VOD_WRITE_TIMEOUT` | `3600.0` | Seconds a movie or episode connection can sit idle, so viewers can pause. |
 | `LIVE_TV_WRITE_TIMEOUT` | `1800.0` | Seconds a live connection can wait on a slow viewer. |
 | `ENABLE_CONNECTION_IDLE_MONITORING` | `true` | Log connections that stay idle for a long time. |
@@ -151,7 +151,7 @@ See [Redis Pooling](redis-pooling).
 
 ## Networks and DVR
 
-Used by [Networks](/docs/integrations/media_networks_integration) and the [DVR](/docs/integrations/dvr_integration).
+Used by [Networks](../integrations/media_networks_integration.md) and the [DVR](../integrations/dvr_integration.md).
 
 | Variable | Default | What it does |
 |---|---|---|

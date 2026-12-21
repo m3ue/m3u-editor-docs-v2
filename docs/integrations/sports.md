@@ -19,7 +19,7 @@ You can use it in three places:
 | Where | What you get |
 |---|---|
 | [The Sports page](#the-sports-page) in M3U Editor | A day's games with live scores and stats, and the channels showing each one, ready to play. |
-| [M3U TV](/docs/m3u-tv/sports) *(v1.2.5+)* | A Sports screen and a Home row, where pressing a game starts it. You can also follow your teams. |
+| [M3U TV](../m3u-tv/sports.md) *(v1.2.5+)* | A Sports screen and a Home row, where pressing a game starts it. You can also follow your teams. |
 | [Guide entries](#better-guide-entries-for-event-channels) | Channels like `NHL 04: Rangers at Bruins` get proper guide entries, at the game's real time. |
 
 Sports doesn't add any streams. You can only watch a game if your provider carries it.
@@ -90,11 +90,11 @@ M3U Editor looks through the playlist's enabled live channels for a game's teams
 
 The strongest matches come first in the list, starting with channels whose guide title names the game. Matching runs when someone asks for a day's games, not in the background, and the result is kept for a few minutes so several TVs can share it. If you don't use Sports, it costs nothing.
 
-So the better your [guide data](/docs/resources/epg-setup), the more games get a channel. A channel with no guide mapped can only be found by its name.
+So the better your [guide data](../resources/epg-setup.md), the more games get a channel. A channel with no guide mapped can only be found by its name.
 
 ## Better guide entries for event channels
 
-Providers often put the event in the channel's name and leave the guide empty. An [AED profile](/docs/advanced/advanced-epg-dummies) turns those names into guide entries, and with **Match real games** on, it recognizes the game from the team names, in any title format, and uses the real start time and teams. See [Match real games](/docs/advanced/advanced-epg-dummies#match-real-games).
+Providers often put the event in the channel's name and leave the guide empty. An [AED profile](../advanced/advanced-epg-dummies.md) turns those names into guide entries, and with **Match real games** on, it recognizes the game from the team names, in any title format, and uses the real start time and teams. See [Match real games](../advanced/advanced-epg-dummies.md#match-real-games).
 
 The **Generate EPG data for your channels** note at the top of the settings tab links straight to your AED profiles.
 
@@ -111,6 +111,6 @@ The **Generate EPG data for your channels** note at the top of the settings tab 
 
 ## Related
 
-- [Sports in M3U TV](/docs/m3u-tv/sports)
-- [Advanced EPG Dummies](/docs/advanced/advanced-epg-dummies)
-- [EPG Setup](/docs/resources/epg-setup)
+- [Sports in M3U TV](../m3u-tv/sports.md)
+- [Advanced EPG Dummies](../advanced/advanced-epg-dummies.md)
+- [EPG Setup](../resources/epg-setup.md)

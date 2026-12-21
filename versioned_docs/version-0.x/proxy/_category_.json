@@ -1,0 +1,12 @@
+{
+  "label": "M3U Proxy",
+  "position": 7,
+  "description": "Shared connections, failover, transcoding, and hardware acceleration.",
+  "customProps": {
+    "icon": "router"
+  },
+  "link": {
+    "type": "generated-index",
+    "description": "How M3U Proxy streams to your players, and how to set up transcoding, failover, and monitoring."
+  }
+}

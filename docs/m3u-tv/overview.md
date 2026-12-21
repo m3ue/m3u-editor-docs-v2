@@ -13,7 +13,7 @@ import { Steps, Step } from '@site/src/components/Steps';
 
 M3U TV is a free, open-source player app made for M3U Editor. It has live TV with a guide, movies, series, search, favorites, sports, and Continue Watching that follows you between devices. It runs on TVs, phones, tablets, and computers.
 
-M3U Editor works with any player, so M3U TV is optional. What it adds is tighter integration: [pairing a TV without typing a password](device-pairing), [push notifications](push-notifications), [Continue Watching](continue-watching) across devices, DVR and request access, a [Sports](sports) screen that finds the channel showing a game, and [AIOStreams](/docs/integrations/aiostreams_integration).
+M3U Editor works with any player, so M3U TV is optional. What it adds is tighter integration: [pairing a TV without typing a password](device-pairing), [push notifications](push-notifications), [Continue Watching](continue-watching) across devices, DVR and request access, a [Sports](sports) screen that finds the channel showing a game, and [AIOStreams](../integrations/aiostreams_integration.md).
 
 ## Get it
 
@@ -59,12 +59,12 @@ M3U TV needs **Enhanced output enabled**, under **Settings → General** in M3U 
 
 On a TV, choose **Pair with code** and enter the code it shows in M3U Editor from your phone or computer. See [Device Pairing](device-pairing).
 
-On other devices you can also sign in with your server's address and a username and password: your playlist's [default login](/docs/resources/playlist-auth#default-login) or a [Playlist Auth](/docs/resources/playlist-auth).
+On other devices you can also sign in with your server's address and a username and password: your playlist's [default login](../resources/playlist-auth.md#default-login) or a [Playlist Auth](../resources/playlist-auth.md).
 
 </Step>
 <Step title="Choose what each login can use">
 
-M3U TV respects the same limits as any other player. A Playlist Auth's settings decide whether its user can use [proxied playback and transcoding](/docs/resources/playlist-auth#what-a-login-can-use), the DVR, content requests, and AIOStreams.
+M3U TV respects the same limits as any other player. A Playlist Auth's settings decide whether its user can use [proxied playback and transcoding](../resources/playlist-auth.md#what-a-login-can-use), the DVR, content requests, and AIOStreams.
 
 </Step>
 </Steps>

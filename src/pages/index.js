@@ -10,6 +10,7 @@ import DownloadBadge from '../components/DownloadBadge';
 import GitHubMark from '../components/GitHubMark';
 import MaterialIcon from '../components/MaterialIcon';
 import WhatsNew from '../components/WhatsNew';
+import SignalFlow from '../components/SignalFlow';
 import { features, ecosystem, flow } from '../data/homeFeatures';
 import styles from './index.module.css';
 
@@ -17,13 +18,6 @@ const INSTALL_COMMAND = [
   'curl -O https://raw.githubusercontent.com/m3ue/m3u-editor/master/docker-compose.proxy.yml',
   'docker compose -f docker-compose.proxy.yml up -d',
 ].join('\n');
-
-// Deterministic "random" pixel positions so server and client renders match
-const PIXELS = Array.from({ length: 20 }, (_, i) => ({
-  left: `${(i * 37 + 11) % 100}%`,
-  animationDelay: `${(i * 1.7) % 5}s`,
-  animationDuration: `${8 + ((i * 7) % 5)}s`,
-}));
 
 function SectionHeader({ eyebrow, title, subtitle }) {
   return (
@@ -42,12 +36,7 @@ function Hero() {
 
   return (
     <header className={styles.hero} data-navbar-over-hero>
-      <div className={styles.gridBackground} />
-      <div className={styles.floatingPixels}>
-        {PIXELS.map((style, i) => (
-          <div key={i} className={styles.pixel} style={style} />
-        ))}
-      </div>
+      <SignalFlow />
       <div className={clsx('container', styles.heroInner)}>
         <div className={styles.heroCopy}>
           <div className={styles.heroBrand}>

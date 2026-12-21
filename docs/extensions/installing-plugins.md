@@ -1,6 +1,6 @@
 ---
 sidebar_position: 2
-description: How to install, activate, and manage plugins in M3U Editor, from the UI or the command line.
+description: How to install, trust, enable, and update plugins in M3U Editor.
 tags:
   - Plugins
   - Installation
@@ -9,158 +9,57 @@ title: Installing Plugins
 
 # Installing Plugins
 
-Every plugin goes through the same review flow regardless of where it comes from: **stage → scan → approve → trust → enable**. This ensures no plugin code runs before an administrator has explicitly reviewed and trusted it.
+A plugin runs only once an admin has trusted it, and only while its files are unchanged since. There are two ways to get one onto your install.
 
-## Install sources
+## Install an official plugin
 
-| Source | Best for |
-|---|---|
-| **Browser upload** | Most users. Upload a `.zip` or `.tar.gz` directly from the admin UI. Works in all Docker setups. |
-| **Local directory** | Plugin developers staging a plugin folder already on the server. |
-| **Local archive** | Staging a `.zip` or `.tar.gz` already on the server filesystem. |
-| **GitHub release asset** | Installing plugins distributed as GitHub release assets, verified by checksum. |
+1. Open **System → Plugins**.
+2. Find the plugin in the list and click **Install**.
 
----
+M3U Editor downloads the newest release from the plugin's GitHub repository that targets this version of the plugin API, checks it against its published checksum, and unpacks it into your plugins folder. Official plugins from the M3U Editor team are trusted as they install (set [`PLUGIN_AUTO_TRUST_OFFICIAL=false`](../advanced/environment-variables.md#other-features) to trust them yourself).
 
-## Installing via browser upload (recommended)
+3. Open the plugin, fill in its settings, and click **Enable**.
 
-This is the recommended path for most users.
+## Install a plugin by hand
 
-1. Go to **Plugins → Installs** in the admin navigation.
-2. Click **Upload Extension Archive**.
-3. Select your `.zip` or `.tar.gz` plugin archive.
-4. The system extracts the archive, validates the manifest, and creates an install review record.
+For a plugin of your own, or one shared outside the official list:
 
-The new install review appears in the **Plugins → Installs** list with status `staged`.
+1. Copy the plugin's folder (the one holding its `plugin.json`) into `./data/plugins/` on the host, next to your compose file. Inside the container that's `/var/www/html/plugins`.
+2. Open **System → Plugins** and click **Discover plugins**. The plugin appears, untrusted.
+3. Open it and review what it asks for: its permissions, hooks, and schedules.
+4. Click **Trust**. This records a fingerprint of its files.
+5. Fill in its settings and click **Enable**.
 
-:::tip Private plugins don't need GitHub
-If your plugin is private, the browser upload path is all you need. There is no requirement to publish it to GitHub.
-:::
-
----
-
-## The install review flow
-
-After staging, every install goes through the same steps in **Plugins → Installs**:
-
-### 1. Scan
-
-Click **Scan** on the install review to run a malware scan.
-
-:::info ClamAV is not included in the default image
-ClamAV is intentionally excluded from the default Docker image to keep the build size small. To use real malware scanning you must build the image yourself with the `INSTALL_CLAMAV=true` build argument:
-
-```bash
-docker build --build-arg INSTALL_CLAMAV=true -t my-m3u-editor .
-```
-
-You can also set `CLAMAV_UPDATE_DEFINITIONS=true` to refresh signatures at build time. In development, set `PLUGIN_SCAN_DRIVER=fake` in your `.env` to skip scanning.
-:::
-
-A clean scan moves the review to `scanned`. An infected result automatically rejects it.
-
-### 2. Approve
-
-Click **Approve** on the install review. This marks the review as approved and makes the plugin available for trust.
-
-### 3. Trust
-
-Click **Trust** (either on the install review or on the plugin edit page after it has been registered). Trusting pins a SHA-256 snapshot of every file in the plugin directory. These hashes are stored and used for future integrity checks.
-
-### 4. Enable
-
-After trust, the plugin appears in the **Plugins** list. Open the plugin and click **Enable**. The plugin will now run when its hooks fire or when you trigger actions manually.
-
-:::note Enable prerequisites
-The Enable button is only active when the plugin is installed, validated, trusted, and has verified integrity. If any check is failing, use the **Validate** or **Verify Integrity** buttons to diagnose the issue.
-:::
-
----
+A folder built for another plugin API (like a 0.x PHP plugin) isn't listed. Plugins have to be ported to JavaScript to run on 1.x.
 
 ## Managing installed plugins
 
 ### Enable and disable
 
-Use the **Enable** / **Disable** buttons on the plugin edit page to toggle execution without changing the trust state or settings.
+**Enable** and **Disable** on the plugin's page turn it on and off without changing its trust or settings.
 
-### Verify integrity
+### Check for file changes
 
-Click **Verify Integrity** to re-hash all plugin files and compare against the stored trusted hashes. If any files have changed since trust was granted the integrity status becomes `changed` and the plugin is automatically disabled. Review the changes, then re-trust the plugin to re-enable it.
+**Check for File Changes** hashes the plugin's files and compares them with the fingerprint taken when it was trusted. If anything changed, the plugin stops until you review the change and trust it again. The same check runs before every run.
 
-### Plugin settings
+### Block
 
-Each plugin may expose a settings form on its edit page. Fill in the settings and save; they take effect on the next plugin run. Settings are preserved across updates and reinstalls.
+**Block** (under **Security** on the plugin's page) stops a plugin from running until you trust it again.
 
-### Update a plugin
+### Settings
 
-To update a plugin to a new version:
+Each plugin can have a settings form on its page. Settings take effect on its next run, and are kept when the plugin updates. See [Plugin Settings](./plugin-settings.md).
 
-1. Go to **Plugins → Installs** and upload the new archive (or use the **Stage Current Files For Review** button on the plugin edit page for locally-managed plugins).
-2. The system detects the matching plugin ID and treats the staged install as an **update** rather than a fresh install.
-3. Scan, approve, and trust the new version. The old files are replaced, settings are preserved, and trust is re-established with the new file hashes.
+### Runs
 
-*(v0.13.7+)* A background worker that already ran the plugin may keep using the old version until it restarts. The same applies after re-trusting changed files. To switch over right away, use **Reset Queue** on **Tools → [Job Monitor](/docs/advanced/job-monitoring)** (the notice links there). It also stops any running syncs, so pick a quiet moment.
+Each action, hook, and schedule run is recorded on the plugin's page, with its log and result. Open a run to follow it live, or **Cancel** it. Runs older than [`PLUGIN_RUN_RETENTION_DAYS`](../advanced/environment-variables.md#other-features) (7 by default) are cleaned up.
 
-### Reinstall
+## Updating
 
-If a plugin has been uninstalled but its registry record still exists, click **Reinstall** on the plugin edit page to mark it as installed again. Saved settings are preserved.
+M3U Editor checks official plugins for new releases every few hours ([`PLUGIN_UPDATE_CHECK_FREQUENCY`](../advanced/environment-variables.md#other-features)), and **Check for updates** on a plugin's page checks it right away. When there's a newer release, the plugin's page offers **Update to** that version. Its settings are kept.
 
-### Uninstall
-
-Click **Uninstall Plugin** (in the **Manage** dropdown on the plugin edit page). You will be asked to choose a cleanup mode:
-
-| Mode | What happens |
-|---|---|
-| **Preserve** | The plugin is disabled and marked uninstalled, but any plugin-owned database tables and storage files are kept. Use this if you plan to reinstall later. |
-| **Purge** | The plugin is disabled and all plugin-owned tables, files, and report directories declared in the manifest are deleted permanently. |
-
-:::warning Active runs
-If the plugin has an active run in progress, you must wait for it to finish (or request cancellation) before uninstalling with the purge mode.
-:::
-
-### Forget registry record
-
-**Forget Registry Record** (in the **Manage** dropdown) removes the database row, all saved settings, and all run history. It does **not** delete the plugin files from disk and does **not** clean plugin-owned data. If the plugin folder still exists on disk, the next discovery pass will re-register it.
-
----
-
-## Bundled plugins
-
-Some plugins ship as **bundled** plugins inside the application installation. These are trusted by default and do not go through the install review flow; they are discovered and registered automatically on startup.
-
----
+For a hand-placed plugin, replace its folder's files, then **Check for File Changes** and **Trust** it again.
 
 ## Docker and persistence
 
-The `plugins/` directory is symlinked to the persistent config volume, so **custom plugins survive image rebuilds and container restarts** automatically.
-
-- **Plugin files**: persisted via the config volume symlink.
-- **Plugin settings and run history**: stored in the database, persisted via your database volume.
-- **Staged upload archives**: stored in `storage/app/plugin-staging/`, persisted via the storage volume.
-
-If you are self-hosting outside of the standard Docker Compose setup and managing volumes manually, ensure that the path the `plugins/` symlink resolves to is on a persistent volume.
-
----
-
-## Advanced: Artisan commands
-
-For plugin developers and advanced users, the install review flow can also be driven from the command line:
-
-```bash
-# Stage from a local directory
-php artisan plugins:stage-directory /path/to/my-plugin
-
-# Stage from a local archive
-php artisan plugins:stage-archive /path/to/my-plugin.zip
-
-# Stage from a GitHub release (requires published SHA-256 checksum)
-php artisan plugins:stage-github-release \
-  https://github.com/<owner>/<repo>/releases/download/<tag>/my-plugin.zip \
-  --sha256=<checksum>
-
-# Scan a staged install
-php artisan plugins:scan-install <review-id>
-
-# Approve and trust in one step
-php artisan plugins:approve-install <review-id> --trust
-```
+`/var/www/html/plugins` is linked to `./data/plugins`, in the config volume, so plugins survive image updates and container restarts. Their settings and run history are in the database. Their own files (`ctx.files`) are in the app's storage, under `plugin-data/<plugin-id>`.

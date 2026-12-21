@@ -17,7 +17,7 @@ Most people don't need it: by default, streams pass through untouched, which is 
 
 ## Start with the default profiles
 
-Go to **Proxy → Stream Profiles** and choose **Generate Default Profiles**. It adds a set of ready-made profiles:
+Go to **Streaming → Stream Profiles** and choose **Generate Default Profiles**. It adds a set of ready-made profiles:
 
 | Profile | Use it for |
 |---|---|
@@ -40,7 +40,7 @@ A profile does nothing until it's assigned. From most to least specific:
 
 To set a profile on many channels at once, select them and use **Set Stream Profile** from the bulk actions, or set it on a whole group.
 
-People using [M3U TV](/docs/m3u-tv/overview) can choose a profile per device when their login allows it. Pick which profiles they may use under **Proxy Access** on their [Playlist Auth](/docs/resources/playlist-auth#what-a-login-can-use).
+People using [M3U TV](../m3u-tv/overview.md) can choose a profile per device when their login allows it. Pick which profiles they may use under **Proxy Access** on their [Playlist Auth](../resources/playlist-auth.md#what-a-login-can-use).
 
 :::note Things to know
 - The playlist must have **Enable Stream Proxy** on, or the channel must be proxied, for a profile to apply.
@@ -72,7 +72,7 @@ Write the arguments for software encoding (`libx264`). When the proxy finds a GP
 
 ## Adaptive profiles
 
-An adaptive profile chooses another profile for each channel when it starts, based on what [stream probing](/docs/advanced/stream-probing) found out about it. Assign one adaptive profile to a whole playlist, and let it send HEVC channels one way and everything else another.
+An adaptive profile chooses another profile for each channel when it starts, based on what [stream probing](../advanced/stream-probing.md) found out about it. Assign one adaptive profile to a whole playlist, and let it send HEVC channels one way and everything else another.
 
 Each rule has one or more conditions that must all be true, and a profile to use when they are. Rules are checked top to bottom, and the first match wins. **Otherwise (fallback)** is used when nothing matches, and for channels that haven't been probed yet.
 

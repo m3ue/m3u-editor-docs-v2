@@ -15,7 +15,7 @@ WebDAV serves video files from any WebDAV server: a NAS (Synology, Nextcloud, an
 
 ## Add the integration
 
-Go to **Integrations → Media Servers**, choose **Add Media Server**, and set **Server Type** to **WebDAV**:
+Go to **Providers → Media Servers**, choose **Add Media Server**, and set **Server Type** to **WebDAV**:
 
 | Field | Enter |
 |---|---|

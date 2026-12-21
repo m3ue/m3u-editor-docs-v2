@@ -16,7 +16,7 @@ Every playlist also has a built-in owner login, the [default login](#default-log
 
 ## Create one
 
-Go to **Playlist → Playlist Auths** and choose **New playlist auth**:
+Go to **Publish → Access → Playlist Auths** and choose **New playlist auth**:
 
 | Field | What it's for |
 |---|---|
@@ -31,7 +31,7 @@ Go to **Playlist → Playlist Auths** and choose **New playlist auth**:
 Each Playlist Auth opens one playlist at a time. Choosing another playlist moves it. You can also assign logins from the playlist's own **Auth** tab, under **Assigned Auths**.
 
 :::note Connection limits need the proxy
-**Max Connections** and **Stop Oldest Stream on Limit** are only enforced when the playlist has the [stream proxy](/docs/deployment/m3u-proxy-integration) turned on, since that's how M3U Editor sees what's playing.
+**Max Connections** and **Stop Oldest Stream on Limit** are only enforced when the playlist has the [stream proxy](../deployment/m3u-proxy-integration.md) turned on, since that's how M3U Editor sees what's playing.
 :::
 
 ## What a login can use
@@ -40,16 +40,18 @@ Below the login details, each Playlist Auth has switches for the extra features 
 
 | Section | Allows |
 |---|---|
-| **Proxy Access** | Lets apps like [M3U TV](/docs/m3u-tv/overview) offer proxied playback, and choose which [transcoding profiles](/docs/proxy/transcoding) they may use: all, selected, or none. |
-| **DVR Access** | Viewing and scheduling [recordings](/docs/integrations/dvr_integration), with optional **Max Concurrent Recordings** and **Storage Quota (GB)** for this user. |
-| **Content Requests** | Requesting movies and shows through [Sonarr and Radarr](/docs/integrations/arrs_integration). **Auto-approve Content Requests** skips your approval. |
-| **AIOStreams Access** | Browsing and playing [AIOStreams](/docs/integrations/aiostreams_integration) catalogs. |
-| **Library Publishing Access** | Letting the Emby plugin read [published libraries](/docs/integrations/emby_library_publishing) with this login. |
-| **M3U TV** | *(v0.14.2+)* The [Settings Profile](/docs/m3u-tv/tv-profiles) that sets up the app for this login. Leave it empty to use your default profile, if you have one. |
+| **Proxy Access** | Lets apps like [M3U TV](../m3u-tv/overview.md) offer proxied playback, and choose which [transcoding profiles](../proxy/transcoding.md) they may use: all, selected, or none. |
+| **DVR Access** | Viewing and scheduling [recordings](../integrations/dvr_integration.md), with optional **Max Concurrent Recordings** and **Storage Quota (GB)** for this user. |
+| **Content Requests** | Requesting movies and shows through [Sonarr and Radarr](../integrations/arrs_integration.md). **Auto-approve Content Requests** skips your approval. |
+| **AIOStreams Access** | Browsing and playing [AIOStreams](../integrations/aiostreams_integration.md) catalogs. |
+| **Library Publishing Access** | Letting the Emby plugin read [published libraries](../integrations/emby_library_publishing.md) with this login. |
+| **M3U TV** | *(v0.14.2+)* The [Settings Profile](../m3u-tv/tv-profiles.md) that sets up the app for this login. Leave it empty to use your default profile, if you have one. |
 
-## Guest portal
+## Watching in a browser
 
-Anyone with a login can also watch in a web browser. The **Public URL** action on a playlist opens its guest portal, at `http://your-server:36400/playlist/v/{uuid}`. After signing in with a login for that playlist, guests can browse live TV, movies, and series, and, if their login allows it, use the DVR, request content, and browse AIOStreams.
+Anyone with a login can also watch in a web browser, in the [M3U TV web app](../m3u-tv/overview.md) at `http://your-server:36400/m3u-tv/`, once it's installed in **Settings → TV App**. They sign in with a login for the playlist, like in the M3U TV apps.
+
+*(v1.0.0+)* The web app replaces 0.x's guest portal. Old guest portal links (`/playlist/v/{uuid}`) open the web app instead.
 
 ## Default login
 

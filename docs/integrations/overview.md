@@ -18,13 +18,13 @@ Integrations connect M3U Editor to other services: your media servers, TMDB for 
 | [TMDB](tmdb_integration) | Metadata, artwork, ratings, Trending and genre groups for movies and series | **Settings → Integrations** |
 | [DVR](dvr_integration) | Recording live TV from the guide | A playlist's **DVR** tab |
 | [Sports](sports) | Live scores, the channels showing each game, and guide entries for event channels | **Settings → Integrations → Sports API** |
-| [Media servers](emby_integration_settings) | Movies and series from Emby, Jellyfin, Plex, local folders, or WebDAV, served alongside your IPTV content | **Integrations → Media Servers** |
+| [Media servers](emby_integration_settings) | Movies and series from Emby, Jellyfin, Plex, local folders, or WebDAV, served alongside your IPTV content | **Providers → Media Servers** |
 | [Emby Library Publishing](emby_library_publishing) | Your M3U Editor movies and series as Emby libraries | An Emby media server's **Managed Libraries** tab |
-| [Networks](media_networks_integration) | 24/7 live channels built from your media server's content | **Integrations → Networks** |
-| [Sonarr and Radarr](arrs_integration) | Requesting shows and movies, for you and your guests | **Integrations → Media Servers → Sonarr & Radarr** |
-| [AIOStreams](aiostreams_integration) | On-demand movies and series from debrid services | **Integrations → Media Servers** |
-| [Watch Tracking](trakt_simkl_integration) | Sending guests' watch progress to Trakt, SIMKL, or MDBList, and importing or exporting watch history | **Integrations → Watch Tracking** |
-| [MediaFlow Proxy](/docs/advanced/settings-reference#mediaflow-proxy) | An alternative to M3U Proxy for routing your playlists | **Settings → Integrations** |
+| [Networks](media_networks_integration) | 24/7 live channels built from your media server's content | **Publish → Networks** |
+| [Sonarr and Radarr](arrs_integration) | Requesting shows and movies, for you and your guests | **Providers → Media Servers → Sonarr & Radarr** |
+| [AIOStreams](aiostreams_integration) | On-demand movies and series from debrid services | **Providers → Media Servers** |
+| [Watch Tracking](trakt_simkl_integration) | Sending guests' watch progress to Trakt, SIMKL, or MDBList, and importing or exporting watch history | **Streaming → Watch History → Watch Tracking** |
+| [MediaFlow Proxy](../advanced/settings-reference.md#mediaflow-proxy) | An alternative to M3U Proxy for routing your playlists | **Settings → Integrations** |
 
 Most integrations need the **Use Integrations** permission on your user account, which admins have.
 

@@ -14,7 +14,7 @@ Providers often keep channels in their lists long after the streams stop working
 
 ## Create a scrubber
 
-Go to **Playlist → Channel Scrubbers** and choose **New channel scrubber**. Pick the **Playlist**, then:
+Go to **System → Automation → Channel Scrubbers** and choose **New channel scrubber**. Pick the **Playlist**, then:
 
 | Setting | Default | What it does |
 |---|---|---|

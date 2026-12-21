@@ -32,7 +32,7 @@ curl -O https://raw.githubusercontent.com/m3ue/m3u-editor/master/docker-compose.
 docker compose -f docker-compose.proxy.yml up -d
 ```
 
-Then open `http://localhost:36400`. The [Quick Start](/docs/quick_start) covers the other setups, image versions, and keeping your data between updates.
+Then open `http://localhost:36400`. The [Quick Start](./quick_start.md) covers the other setups, image versions, and keeping your data between updates.
 
 ## Explore the docs
 

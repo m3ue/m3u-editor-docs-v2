@@ -10,7 +10,7 @@ tags:
 
 # Watch History
 
-*(v0.14.2+)* [Stream Monitor](stream-monitor) shows what's playing right now. **Proxy → Watch History** keeps a record of what was played: each live channel, movie, and episode streamed through M3U Proxy, which [Playlist Auth](/docs/resources/playlist-auth) watched it, on which player, and for how long.
+*(v0.14.2+)* [Stream Monitor](stream-monitor) shows what's playing right now. **Streaming → Watch History** keeps a record of what was played: each live channel, movie, and episode streamed through M3U Proxy, which [Playlist Auth](../resources/playlist-auth.md) watched it, on which player, and for how long.
 
 Only streams that go through the proxy are recorded. Players that connect straight to the provider don't appear here.
 
@@ -18,7 +18,7 @@ Only streams that go through the proxy are recorded. Players that connect straig
 
 Watch history is built from the proxy's webhooks: the proxy tells M3U Editor each time a player connects or disconnects. Those messages have to reach M3U Editor, so set this up first:
 
-1. Set the **Resolver URL** under **Settings → Proxy → Failover & Recovery**. It's the address the proxy uses to reach M3U Editor, like `http://m3u-editor:36400`, and webhooks are sent there. (You can also set it with [`M3U_PROXY_FAILOVER_RESOLVER_URL`](/docs/advanced/environment-variables).)
+1. Set the **Resolver URL** under **Settings → Proxy → Failover & Recovery**. It's the address the proxy uses to reach M3U Editor, like `http://m3u-editor:36400`, and webhooks are sent there. (You can also set it with [`M3U_PROXY_FAILOVER_RESOLVER_URL`](../advanced/environment-variables.md).)
 2. Under **Settings → Proxy → Watch History**, click **Test webhooks**.
 3. Once the test passes, turn on **Track watch history** and save.
 
@@ -62,4 +62,4 @@ Filter by **Playlist Auth**, **Watching now**, **Transcoded**, or the date it st
 If the proxy never reports that a player disconnected, for example because the proxy restarted, the entry is closed after 24 hours and shows **Length unknown** instead of counting a whole day.
 :::
 
-Watch history records connections, not playback position, so it doesn't change [watch progress](/docs/integrations/trakt_simkl_integration) or resume points.
+Watch history records connections, not playback position, so it doesn't change [watch progress](../integrations/trakt_simkl_integration.md) or resume points.

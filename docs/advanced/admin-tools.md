@@ -14,20 +14,20 @@ title: Users, Backups, and Tools
 
 Admins can add more users under **Administration → Users**. Each user signs in to M3U Editor with their own account and has their own playlists, EPGs, and settings; they don't see each other's.
 
-To share playlists with family or friends for watching, you usually don't need users at all: give them a [Playlist Auth](/docs/resources/playlist-auth) instead. Users are for people who manage their own playlists.
+To share playlists with family or friends for watching, you usually don't need users at all: give them a [Playlist Auth](../resources/playlist-auth.md) instead. Users are for people who manage their own playlists.
 
 A new user can only manage playlists and EPGs. Turn on extra features under **User Permissions**:
 
 | Permission | Allows |
 |---|---|
-| **Use Proxy** | Streaming through [M3U Proxy](/docs/proxy/overview), and its settings on their playlists |
-| **Use Integrations** | [Media servers](/docs/integrations/emby_integration_settings), Sonarr and Radarr, and other integrations |
+| **Use Proxy** | Streaming through [M3U Proxy](../proxy/overview.md), and its settings on their playlists |
+| **Use Integrations** | [Media servers](../integrations/emby_integration_settings.md), Sonarr and Radarr, and other integrations |
 | **Use Tools** | API tokens and post processing |
 | **Use Stream File Sync** | [`.strm` files](strm-files) |
 | **Use Scrubber** | [Channel Scrubbers](channel-scrubbers) |
 | **View Release Logs** | The release notes page |
-| **Use AI Copilot** | The [AI Copilot](/docs/ai-copilot/overview) |
-| **Use DVR** | The [DVR](/docs/integrations/dvr_integration) |
+| **Use AI Copilot** | The [AI Copilot](../ai-copilot/overview.md) |
+| **Use DVR** | The [DVR](../integrations/dvr_integration.md) |
 
 Admins have every permission. **Force password change on next login** makes someone pick a new password the next time they sign in, which happens automatically for the default `admin` account. **Notify Users** sends a message to users' notification bells.
 
@@ -35,7 +35,7 @@ To sign in through an identity provider instead of passwords, see [Single Sign-O
 
 ## Backups
 
-**Tools → Backup & Restore** keeps backups of your database: playlists, settings, channel edits, and everything else.
+**System → Backup & Restore** keeps backups of your database: playlists, settings, channel edits, and everything else.
 
 | Action | What it does |
 |---|---|
@@ -55,7 +55,7 @@ To back up on a schedule, turn on **Enable Automatic Database Backups** in **Set
 | **Assets** | Upload images to use as channel logos and placeholders: JPEG, PNG, GIF, WebP, BMP, or ICO. *(v0.13.7+)* SVG isn't accepted. |
 | **Backup & Restore** | See [Backups](#backups). |
 | **Post Processing** | Run something after a sync (below). |
-| **System Health** | See at a glance whether everything is running: health checks, the container's background services, the database, Redis, and [M3U Proxy](/docs/proxy/overview), plus versions and free disk space. **Refresh** re-checks, and this is the first page to look at when something seems off. Admins only. |
+| **System Health** | See at a glance whether everything is running: health checks, the container's background services, the database, Redis, and [M3U Proxy](../proxy/overview.md), plus versions and free disk space. **Refresh** re-checks, and this is the first page to look at when something seems off. Admins only. |
 | **Debug Logs** | Read, download, or clear the app's logs. Include the relevant part when asking for help. |
 | **Release Logs** | Read the release notes for each version. |
 | **Job Monitor** | Follow background jobs, and retry failed ones. See [Job Monitor](job-monitoring). |
@@ -65,7 +65,7 @@ To back up on a schedule, turn on **Enable Automatic Database Backups** in **Set
 
 A post process does something when a playlist or EPG changes: calls a URL, runs a script, or sends an email. For example, ask Jellyfin to refresh its guide after your EPG syncs, or get an email when a playlist sync fails.
 
-1. Go to **Tools → Post Processing** and choose **New post process**.
+1. Go to **System → Automation → Post Processing** and choose **New post process**.
 2. Pick the **Event**: **Synced**, **Created**, **Deleted**, or **VOD Stream Files Synced** and **Series Stream Files Synced** (after [`.strm` files](strm-files) are written). **Process failed** also runs it after failed syncs.
 3. Pick the **Type**:
    - **URL:** a `GET` or `POST` request, with your own headers, and variables such as the playlist's name, status, sync time, and the channels and groups added or removed. **Send as JSON body** sends them as JSON; **Send without body** sends an empty `POST`.

@@ -15,23 +15,23 @@ import { Steps, Step } from '@site/src/components/Steps';
 
 # Watch Tracking (Trakt, SIMKL, MDBList)
 
-*(v0.14.2+)* Connect a [SIMKL](https://simkl.com) or [Trakt](https://trakt.tv) account, or *(v0.14.3+)* an [MDBList](https://mdblist.com) account, and attach it to one or more [Playlist Auths](/docs/resources/playlist-auth). M3U Editor then sends that login's watch progress to the account: finished movies and episodes are marked watched, and ones stopped part-way keep their place for resuming. You can also import an account's existing history, or export what's already been watched in M3U Editor.
+*(v0.14.2+)* Connect a [SIMKL](https://simkl.com) or [Trakt](https://trakt.tv) account, or *(v0.14.3+)* an [MDBList](https://mdblist.com) account, and attach it to one or more [Playlist Auths](../resources/playlist-auth.md). M3U Editor then sends that login's watch progress to the account: finished movies and episodes are marked watched, and ones stopped part-way keep their place for resuming. You can also import an account's existing history, or export what's already been watched in M3U Editor.
 
 Because the server does the sending, it works for every device signed in with the Playlist Auth, without signing in to each service on each one.
 
 ## Prerequisites
 
 - A SIMKL, Trakt, or MDBList account
-- A [Playlist Auth](/docs/resources/playlist-auth) for the people whose viewing should be sent
+- A [Playlist Auth](../resources/playlist-auth.md) for the people whose viewing should be sent
 - The **Use Integrations** permission on your user account (admins have it)
-- Watch progress comes from the players that report it to M3U Editor: [M3U TV](/docs/m3u-tv/overview) and the in-app player. Other IPTV players don't report progress, so their viewing isn't sent.
+- Watch progress comes from the players that report it to M3U Editor: [M3U TV](../m3u-tv/overview.md) and the in-app player. Other IPTV players don't report progress, so their viewing isn't sent.
 
 ## Add an account
 
 <Steps>
 <Step title="Open Watch Tracking">
 
-In M3U Editor, go to **Integrations → Watch Tracking** (called **Trakt & SIMKL** before v0.14.3) and click **Add Account**.
+In M3U Editor, go to **Streaming → Watch History → Watch Tracking** (called **Trakt & SIMKL** before v0.14.3) and click **Add Account**.
 
 </Step>
 <Step title="Fill in the account">
@@ -98,7 +98,7 @@ Before a Playlist Auth's first use, **Import from the account** sets it up so a 
 
 *(M3U TV v1.3.0+)* The **Simkl** and **Trakt** cards (and *(v1.3.1+)* **MDBList**) under **Settings → Integrations** show when M3U Editor is already sending this login's progress to that service, and the account it uses.
 
-Signing in to one of these services on the TV takes over for that device: the TV sends its own playback to the account signed in there, and M3U Editor skips that service for that device's progress. Other devices on the same login, and any other service attached on the server, aren't affected. Disconnect on the TV to go back to the server account. See [M3U TV settings](/docs/m3u-tv/settings#integrations).
+Signing in to one of these services on the TV takes over for that device: the TV sends its own playback to the account signed in there, and M3U Editor skips that service for that device's progress. Other devices on the same login, and any other service attached on the server, aren't affected. Disconnect on the TV to go back to the server account. See [M3U TV settings](../m3u-tv/settings.md#integrations).
 
 ## Using your own app keys
 

@@ -10,7 +10,7 @@ tags:
 
 # Push Notifications
 
-M3U TV on phones and tablets can show notifications from M3U Editor, like finished syncs, recordings, and [alerts](/docs/advanced/alerts), even when the app is closed. TV and desktop versions show them while the app is open.
+M3U TV on phones and tablets can show notifications from M3U Editor, like finished syncs, recordings, and [alerts](../advanced/alerts.md), even when the app is closed. TV and desktop versions show them while the app is open.
 
 ## How it's delivered
 

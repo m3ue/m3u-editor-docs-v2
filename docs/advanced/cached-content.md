@@ -40,7 +40,7 @@ You can move the cache folder with the [`CACHE_STORAGE_PATH`](environment-variab
 
 Use **Cache Now** on:
 
-- A VOD movie (**VOD Channels → Channels**)
+- A VOD movie (**Library → Movies**)
 - A series episode (the **Episodes** table on a series)
 
 Use **Cache all episodes** on a series to queue every episode it has. *(v0.14.4+)* To cache only part of a series, use **Cache seasons** on the series' page and pick the seasons.
@@ -52,9 +52,9 @@ The download is queued and runs in the background. If the item is already cached
 To queue every enabled VOD movie and episode at once, run:
 
 ```bash
-php artisan cache:content                 # all playlists
-php artisan cache:content --playlist=12   # one playlist
-php artisan cache:content --dry-run       # report what would be queued
+docker exec -it m3u-editor m3ue cache:content                 # all playlists
+docker exec -it m3u-editor m3ue cache:content --playlist=12   # one playlist
+docker exec -it m3u-editor m3ue cache:content --dry-run       # report what would be queued
 ```
 
 ### Cached column
@@ -118,7 +118,7 @@ How titles are handled:
 - A title the arr already has, with a file, counts as cached. If it has no file yet, Cache Now downloads it from the provider instead, so running Cache Now again gets past an arr that can't find a release.
 - For a single episode, Cache Now asks Sonarr for that episode only. Caching a whole series adds it to Sonarr. *(v0.14.4+)* **Cache seasons** adds it with only the chosen seasons monitored. Dynamic group caching adds the series with only its latest season monitored.
 - If the arr is unreachable or rejects the title, the provider is used instead.
-- Progress is shown on **Integrations → Download Queue**, and the **Cached** column shows the clock icon until the download lands on your media server.
+- Progress is shown on **Library → Download Queue**, and the **Cached** column shows the clock icon until the download lands on your media server.
 
 ### Fail back to the provider
 
@@ -135,7 +135,7 @@ How titles are handled:
 
 ## Cached Downloads Page
 
-**Playlist → Cached Downloads** (or **Manage Cached Items** on **Settings → Cache**) lists every cached item with its status, source (Auto or Manual), progress, size, ETA, and failure count.
+**Library → Cached Downloads** (or **Manage Cached Items** on **Settings → Cache**) lists every cached item with its status, source (Auto or Manual), progress, size, ETA, and failure count.
 
 *(v0.13.2+)* A header shows totals for **Cached** (movies and episodes), **Storage Used**, **In Progress**, and **Failed**. The totals follow the table's filters and refresh every 10 seconds.
 

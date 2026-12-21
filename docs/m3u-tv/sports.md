@@ -11,7 +11,7 @@ tags:
 
 *(v1.2.5+)* The Sports screen lists each day's games with live scores. Press a game and M3U TV plays the channel showing it, so you don't have to hunt through your channel list first.
 
-It's switched on in M3U Editor v0.14.1 or later, under [**Settings → Integrations → Sports API**](/docs/integrations/sports). Until then, the screen doesn't appear in the app. The games come from M3U Editor, and the app never contacts a sports provider itself.
+It's switched on in M3U Editor v0.14.1 or later, under [**Settings → Integrations → Sports API**](../integrations/sports.md). Until then, the screen doesn't appear in the app. The games come from M3U Editor, and the app never contacts a sports provider itself.
 
 ## Browse the games
 
@@ -39,7 +39,7 @@ Each game shows how many of your channels have it. Press it to start watching:
 
 Hold OK on a game (or long-press on a touchscreen) for more: **Watch**, **Game details**, **Add to Multiview**, and following either team.
 
-If a game you expected shows **No channel**, your playlist may not carry it, or its guide may not list it. See [How channels are found](/docs/integrations/sports#how-channels-are-found).
+If a game you expected shows **No channel**, your playlist may not carry it, or its guide may not list it. See [How channels are found](../integrations/sports.md#how-channels-are-found).
 
 ## Game details
 
@@ -59,6 +59,6 @@ You can move the row, turn it off, or hide Sports from the nav under [**Navigati
 
 ## Related
 
-- [Setting up Sports in M3U Editor](/docs/integrations/sports)
+- [Setting up Sports in M3U Editor](../integrations/sports.md)
 - [Multiview](guide-and-playback#multiview)
 - [Settings](settings)

@@ -17,12 +17,12 @@ import { Steps, Step } from '@site/src/components/Steps';
 An EPG (electronic program guide) is the TV listings your players show: what's on now, and what's on next. In M3U Editor, guide data comes from an **EPG** source, and an **EPG map** links its listings to your channels. Your players then get the guide with the playlist, through the Xtream API or the playlist's XMLTV URL.
 
 :::tip Your provider's guide may already be set up
-For Xtream playlists, **Import EPG** (on by default) adds the provider's guide and maps it to your channels for you. Check **EPG → EPGs** before adding one by hand.
+For Xtream playlists, **Import EPG** (on by default) adds the provider's guide and maps it to your channels for you. Check **Providers → EPGs** before adding one by hand.
 :::
 
 ## Add guide data
 
-Go to **EPG → EPGs**, choose **New EPG**, and pick the **EPG type**:
+Go to **Providers → EPGs**, choose **New EPG**, and pick the **EPG type**:
 
 <Tabs groupId="epg-type" queryString>
 <TabItem value="xmltv" label="File, URL or Path" default>
@@ -50,7 +50,7 @@ Lineups not yet on your Schedules Direct account are added on the next sync. Sta
 
 Schedules Direct asks apps not to sync more than once an hour, so scheduled syncs never run more often than that, whatever the schedule says. **Process** still syncs right away.
 
-If you don't use Schedules Direct, [`SCHEDULES_DIRECT_ENABLED=false`](/docs/advanced/environment-variables#optional-features) hides it and saves memory.
+If you don't use Schedules Direct, [`SCHEDULES_DIRECT_ENABLED=false`](../advanced/environment-variables.md#optional-features) hides it and saves memory.
 
 </TabItem>
 </Tabs>
@@ -63,7 +63,7 @@ If a sync looks stuck, **Reset status** clears it so the EPG can sync again. *(v
 
 ### Combine guides
 
-A **Merged EPG** (**EPG → Merged EPGs**) combines several EPGs into one, for example a regional guide plus a sports guide. Drag the sources into order; when two sources have the same channel, the first one wins. Map the merged EPG to your channels like any other.
+A **Merged EPG** (**Providers → EPGs → Merged EPGs**) combines several EPGs into one, for example a regional guide plus a sports guide. Drag the sources into order; when two sources have the same channel, the first one wins. Map the merged EPG to your channels like any other.
 
 ## Map guide data to channels
 
@@ -72,7 +72,7 @@ An EPG map matches a guide's channels to a playlist's channels by ID and name, s
 <Steps>
 <Step title="Create the map">
 
-Go to **EPG → EPG Maps** and choose **New EPG Map**. Pick the **EPG** (or Merged EPG) and the **Playlist**. To map only part of the playlist, pick some **Groups**.
+Go to **Guide & DVR → Guide Mapping** and choose **Map EPG to Playlist** (the **+** button). Pick the **EPG** (or Merged EPG) and the **Playlist**. To map only part of the playlist, pick some **Groups**.
 
 </Step>
 <Step title="Choose how it runs">
@@ -124,12 +124,10 @@ On PostgreSQL, **Widen matching with pg_trgm similarity** (under the map's **Adv
 The embedded PostgreSQL in the editor container is already set up for it. For your own PostgreSQL server, the toggle stays greyed out until you install the extension and indexes by running this in the editor container:
 
 ```bash
-php artisan app:configure-pg-trgm
+docker exec -it m3u-editor m3ue app:configure-pg-trgm
 ```
 
-It uses the app's own database connection. To run it as a different user, such as a superuser just for setup, pass `--host`, `--port`, `--database`, `--username`, and `--password`. `--threshold` sets the similarity threshold (default `0.35`, or `TRGM_THRESHOLD`). Reload the map's form afterwards; no restart is needed.
-
-To measure mapping speed on your own data, `php artisan epg:benchmark-mapping --map=<id>` runs an existing map and rolls back every change.
+It uses the app's own database connection, so that user needs permission to create extensions (a superuser also sets the threshold). `--threshold` sets the similarity threshold (default `0.35`). Reload the map's form afterwards; no restart is needed.
 
 </details>
 
@@ -141,7 +139,7 @@ Channels that didn't clear the bar for an automatic match are kept as **candidat
 
 To fix a single channel, edit it and choose its **EPG Channel**, or select channels and use **Map EPG to selected** from the bulk actions. To keep map runs from changing a channel, select it and use **Disable EPG mapping** from the bulk actions.
 
-If [AI Copilot](/docs/ai-copilot/overview) is set up, you can also ask it to map unmapped channels. It uses the same matching settings. See [Tools](/docs/ai-copilot/tools#optional-tools).
+If [AI Copilot](../ai-copilot/overview.md) is set up, you can also ask it to map unmapped channels. It uses the same matching settings. See [Tools](../ai-copilot/tools.md#optional-tools).
 
 ## Placeholder guides
 
@@ -154,15 +152,15 @@ Channels with no guide data can still get one, so they don't show as empty in yo
 | **Channel group as category** | Adds the channel's group as the program category. |
 | **Dummy EPG Title Source** | Which field to use as the program title, tried in order. The channel title is used if it's empty. |
 
-For guides built from the event names in channel titles (common for sports and PPV channels), use [Advanced EPG Dummies](/docs/advanced/advanced-epg-dummies).
+For guides built from the event names in channel titles (common for sports and PPV channels), use [Advanced EPG Dummies](../advanced/advanced-epg-dummies.md).
 
 ## Check the guide
 
-Open a playlist or an EPG to see its guide below the details, as a TV-style grid. Large guides are prepared in the background after each sync (**Generate Cache** runs it by hand). See [EPG Cache](/docs/advanced/epg-optimization).
+Open a playlist or an EPG to see its guide below the details, as a TV-style grid. Large guides are prepared in the background after each sync (**Generate Cache** runs it by hand). See [EPG Cache](../advanced/epg-optimization.md).
 
 If channels show no guide in your player:
 
-1. Check the EPG synced, and has channels, in **EPG → EPGs**.
-2. Check the channel is mapped: filter **Live Channels → Channels** by **EPG is not mapped**.
+1. Check the EPG synced, and has channels, in **Providers → EPGs**.
+2. Check the channel is mapped: filter **Library → Live TV** by **EPG is not mapped**.
 3. If times are off by whole hours, set the channel's **EPG Shift**.
-4. M3U and HDHomeRun clients need the playlist's XMLTV URL as well. See [Client Configuration](/docs/client_configuration#pick-an-output).
+4. M3U and HDHomeRun clients need the playlist's XMLTV URL as well. See [Client Configuration](../client_configuration.md#pick-an-output).

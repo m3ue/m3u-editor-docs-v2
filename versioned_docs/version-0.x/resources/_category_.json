@@ -1,0 +1,12 @@
+{
+  "label": "Resources",
+  "position": 5,
+  "description": "Playlists, channels, guide data, and the logins you share.",
+  "customProps": {
+    "icon": "playlist_play"
+  },
+  "link": {
+    "type": "generated-index",
+    "description": "Add your sources, organize what they import, add guide data, and build the lineups and logins you share with your players."
+  }
+}

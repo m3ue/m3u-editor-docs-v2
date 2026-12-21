@@ -1,0 +1,47 @@
+/* Drawn over the hero's dark background, in both color modes */
+.art {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  max-width: none;
+  pointer-events: none;
+}
+
+.floorDot {
+  fill: rgba(255, 255, 255, 0.2);
+}
+
+.trace {
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1;
+}
+
+.edge {
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1;
+}
+
+.cell {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1;
+}
+
+.top {
+  fill: #12182e;
+}
+
+.muted {
+  fill: #1c2342;
+}
+
+.shade {
+  fill: rgba(0, 0, 0, 0.25);
+}
+
+/* Stacked heroes put copy over the whole drawing, so keep it quieter there */
+@media (max-width: 996px) {
+  .art {
+    opacity: 0.55;
+  }
+}

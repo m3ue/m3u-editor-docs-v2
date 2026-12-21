@@ -21,9 +21,9 @@ That middle step is what makes these possible:
 - **Failover.** When a stream drops, switch to a backup channel or provider, usually with only a short pause.
 - **Transcoding.** Convert streams for devices that can't play the original, with your GPU if you have one.
 - **Monitoring.** See what's playing, who's watching, and how each stream is doing.
-- **Recording.** The [DVR](/docs/integrations/dvr_integration) and [Networks](/docs/integrations/media_networks_integration) both rely on it.
+- **Recording.** The [DVR](../integrations/dvr_integration.md) and [Networks](../integrations/media_networks_integration.md) both rely on it.
 
-Setting up the proxy is covered in [M3U Proxy Setup](/docs/deployment/m3u-proxy-integration). The shipped compose files include it.
+Setting up the proxy is covered in [M3U Proxy Setup](../deployment/m3u-proxy-integration.md). The shipped compose files include it.
 
 ## Turn it on
 
@@ -32,10 +32,10 @@ The proxy is opt-in per playlist. In a playlist's **Output** tab, under **Stream
 Other ways to use it:
 
 - **One channel:** turn on **Enable Stream Proxy** on a channel's edit page to proxy just that channel. When its playlist is proxied, every channel in it already is.
-- **One player:** add `?proxy=true` to a playlist's M3U URL. See [Client Configuration](/docs/client_configuration#pick-an-output).
-- **M3U TV:** apps can offer proxied playback per device when a login has **Proxy Access**. See [Playlist Auths](/docs/resources/playlist-auth#what-a-login-can-use).
+- **One player:** add `?proxy=true` to a playlist's M3U URL. See [Client Configuration](../client_configuration.md#pick-an-output).
+- **M3U TV:** apps can offer proxied playback per device when a login has **Proxy Access**. See [Playlist Auths](../resources/playlist-auth.md#what-a-login-can-use).
 
-Provider Profiles (pooling several logins from one provider) always use the proxy. See [Provider Profiles](/docs/advanced/playlist-pooled_providers).
+Provider Profiles (pooling several logins from one provider) always use the proxy. See [Provider Profiles](../advanced/playlist-pooled_providers.md).
 
 ## How it handles streams
 

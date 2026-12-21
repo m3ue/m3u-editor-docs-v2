@@ -22,6 +22,7 @@ import {
   TV_FEATURES,
 } from '../data/tvFeatures';
 import home from './index.module.css';
+import SignalFlow from '../components/SignalFlow';
 import styles from './tv.module.css';
 
 const REPO_URL = 'https://github.com/m3ue/m3u-tv';
@@ -29,13 +30,6 @@ const RELEASES_URL = `${REPO_URL}/releases/latest`;
 const SHARE_TITLE = 'M3U TV: your IPTV library on every screen';
 const SHARE_IMAGE_ALT = 'M3U TV running on a TV, tablet, and phone';
 const DESCRIPTION = 'M3U TV is a free, native player for your M3U Editor server: live TV, a full guide, movies, series, and DVR on your TV, phone, tablet, and desktop.';
-
-// Deterministic "random" pixel positions so server and client renders match
-const PIXELS = Array.from({ length: 20 }, (_, i) => ({
-  left: `${(i * 37 + 11) % 100}%`,
-  animationDelay: `${(i * 1.7) % 5}s`,
-  animationDuration: `${8 + ((i * 7) % 5)}s`,
-}));
 
 function formatSize(bytes) {
   return `${Math.round(bytes / 1e6)} MB`;
@@ -84,12 +78,7 @@ function Hero() {
   const parallax = useParallax();
   return (
     <header className={home.hero} data-navbar-over-hero>
-      <div className={home.gridBackground} />
-      <div className={home.floatingPixels}>
-        {PIXELS.map((style, i) => (
-          <div key={i} className={home.pixel} style={style} />
-        ))}
-      </div>
+      <SignalFlow variant="tv" />
       <div className={clsx('container', home.heroInner, styles.heroInner)}>
         <div>
           <div className={home.heroBrand}>

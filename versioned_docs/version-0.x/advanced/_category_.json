@@ -1,0 +1,12 @@
+{
+  "label": "Advanced",
+  "position": 11,
+  "description": "Settings, users and backups, merging, probing, caching, and more.",
+  "customProps": {
+    "icon": "tune"
+  },
+  "link": {
+    "type": "generated-index",
+    "description": "Reference pages and features for going further: every setting and environment variable, users and backups, merging and probing, caching, and single sign-on."
+  }
+}

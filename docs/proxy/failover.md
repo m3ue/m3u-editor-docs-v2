@@ -20,7 +20,7 @@ A channel's backups are other channels carrying the same thing, often from anoth
 
 - **By hand:** edit a channel and add **Failover Channels**, in the order to try them.
 - **In bulk:** select the backup channels and choose **Add as failover** from the bulk actions, then pick the main channel.
-- **Automatically:** [Auto-Merge Channels](/docs/advanced/auto-merge-channels) links duplicates across your playlists as failovers after each sync.
+- **Automatically:** [Auto-Merge Channels](../advanced/auto-merge-channels.md) links duplicates across your playlists as failovers after each sync.
 
 ## What happens when a stream fails
 
@@ -82,7 +82,7 @@ With smart failover on, **Enable playlist fail conditions** lets M3U Editor take
 A provider's connection limit is a common reason streams fail to start. Two settings help:
 
 - **Stop oldest stream when limit reached** (**Settings → Proxy**) frees a connection for the new stream by stopping the playlist's oldest one, so channel changes on a one-connection account work. It can also be turned on for a single Playlist Auth.
-- [Provider Profiles](/docs/advanced/playlist-pooled_providers) pool several accounts from one provider, so each new stream goes to an account with a free connection.
+- [Provider Profiles](../advanced/playlist-pooled_providers.md) pool several accounts from one provider, so each new stream goes to an account with a free connection.
 
 ## Tuning
 

@@ -7,35 +7,27 @@ export default [
     alt: "01 Dashboard",
   },
   {
-    src: require("@site/static/img/screenshots/02_series-detail.png").default,
-    alt: "02 Series Detail",
+    src: require("@site/static/img/screenshots/02_source-detail.png").default,
+    alt: "02 Source Detail",
   },
   {
-    src: require("@site/static/img/screenshots/03_series-editor.png").default,
-    alt: "03 Series Editor",
+    src: require("@site/static/img/screenshots/03_movies.png").default,
+    alt: "03 Movies",
   },
   {
-    src: require("@site/static/img/screenshots/04_playlist-output-options.png").default,
-    alt: "04 Playlist Output Options",
+    src: require("@site/static/img/screenshots/04_movie-detail.png").default,
+    alt: "04 Movie Detail",
   },
   {
-    src: require("@site/static/img/screenshots/05_playlist-auth.png").default,
-    alt: "05 Playlist Auth",
+    src: require("@site/static/img/screenshots/05_series-detail.png").default,
+    alt: "05 Series Detail",
   },
   {
-    src: require("@site/static/img/screenshots/06_media-servers.png").default,
-    alt: "06 Media Servers",
+    src: require("@site/static/img/screenshots/06_dvr-recordings.png").default,
+    alt: "06 Dvr Recordings",
   },
   {
-    src: require("@site/static/img/screenshots/07_integrations-settings.png").default,
-    alt: "07 Integrations Settings",
-  },
-  {
-    src: require("@site/static/img/screenshots/08_proxy-monitor.png").default,
-    alt: "08 Proxy Monitor",
-  },
-  {
-    src: require("@site/static/img/screenshots/99_api.png").default,
-    alt: "99 Api",
+    src: require("@site/static/img/screenshots/07_stream-monitor.png").default,
+    alt: "07 Stream Monitor",
   },
 ];

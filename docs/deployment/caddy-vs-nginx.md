@@ -128,13 +128,13 @@ Use the entry point and certificate resolver names from your own Traefik setup.
 A reverse proxy makes M3U Editor reachable from anywhere, so:
 
 - Always use HTTPS, and change the default `admin` password (you're asked to on first sign-in).
-- Consider exposing only what remote players need. With `XTREAM_ONLY_ENABLED=true`, the editor also serves just the Xtream API on port `36401`, which you can forward instead of the whole app. See [Editor Configuration](/docs/configuration#application).
-- Give each person their own login with [Playlist Auths](/docs/resources/playlist-auth), and use [Single Sign-On](/docs/advanced/sso-oidc) if you already have an identity provider.
-- To keep players on your LAN using a local address while `APP_URL` is your domain, set the proxy's **Override URL** or turn on **Resolve proxy public URL dynamically**. See [M3U Proxy Setup](/docs/deployment/m3u-proxy-integration#settings-that-affect-the-connection).
+- Consider exposing only what remote players need. With `XTREAM_ONLY_ENABLED=true`, the editor also serves just the Xtream API on port `36401`, which you can forward instead of the whole app. See [Editor Configuration](../configuration.md#application).
+- Give each person their own login with [Playlist Auths](../resources/playlist-auth.md), and use [Single Sign-On](../advanced/sso-oidc.md) if you already have an identity provider.
+- To keep players on your LAN using a local address while `APP_URL` is your domain, set the proxy's **Override URL** or turn on **Resolve proxy public URL dynamically**. See [M3U Proxy Setup](./m3u-proxy-integration.md#settings-that-affect-the-connection).
 
 ## The bundled Nginx and Caddy
 
-The [fully external](/docs/deployment/docker-compose#fully-external) compose files include their own web server instead of the one inside the editor container. Their config files, `nginx.conf` and `Caddyfile`, already route the app, the proxy, and websockets, and serve plain HTTP on port `36400`.
+The [fully external](./docker-compose.md#fully-external) compose files put their own web server in front of the editor container. Their config files, `nginx.conf` and `Caddyfile`, already route the app, the proxy, and websockets, and serve plain HTTP on port `36400`.
 
 If another reverse proxy sits in front, leave them as they are and point it at port `36400`, as above. To have them serve HTTPS themselves:
 

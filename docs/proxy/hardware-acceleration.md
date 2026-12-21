@@ -19,7 +19,7 @@ import TabItem from '@theme/TabItem';
 It only matters for transcoding. Streams passed through untouched (the default) don't use the GPU.
 
 :::warning Needs the separate proxy container
-Hardware acceleration works with M3U Proxy in its own container, as in the [modular setup](/docs/deployment/docker-compose#modular). The all-in-one container's embedded proxy can't use a GPU.
+Hardware acceleration works with M3U Proxy in its own container, as in the [modular setup](../deployment/docker-compose.md#modular). The all-in-one container's embedded proxy can't use a GPU.
 :::
 
 ## Give the proxy your GPU

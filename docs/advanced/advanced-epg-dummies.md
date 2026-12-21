@@ -16,11 +16,11 @@ Event channels, like sports and pay-per-view, rarely have guide data. Instead, p
 PPV 1: Tommy Fury vs. Eddie Hall [DAZN] (06.13 13:00 ET / 18:00 BST)
 ```
 
-An **AED profile** reads names like that, pulls out the event, its start time, and its date, and builds a proper guide entry: the event at the right time, with "starting soon" and "signing off" slots around it. Channels it can't read fall back to the regular [placeholder guide](/docs/resources/epg-setup#placeholder-guides).
+An **AED profile** reads names like that, pulls out the event, its start time, and its date, and builds a proper guide entry: the event at the right time, with "starting soon" and "signing off" slots around it. Channels it can't read fall back to the regular [placeholder guide](../resources/epg-setup.md#placeholder-guides).
 
 ## Create a profile
 
-Go to **EPG → AED Profiles** and choose **New AED Profile**.
+Go to **Guide & DVR → Guide Mapping → AED Profiles** and choose **New AED profile** (the **+** button).
 
 ### Read the channel name
 
@@ -38,7 +38,7 @@ Regular expressions pick each part out of the name:
 **Test Extraction** tries the patterns on a sample name, so you can check them before saving.
 
 :::tip Let AI write the patterns
-With the [AI Copilot](/docs/ai-copilot/overview) set up, **AI Regex** writes the patterns for you. Paste a few channel names into **Sample Titles**, choose **Generate Regex**, and apply the suggestions.
+With the [AI Copilot](../ai-copilot/overview.md) set up, **AI Regex** writes the patterns for you. Paste a few channel names into **Sample Titles**, choose **Generate Regex**, and apply the suggestions.
 :::
 
 ### Build the guide entry
@@ -59,7 +59,7 @@ With the [AI Copilot](/docs/ai-copilot/overview) set up, **AI Regex** writes the
 
 ## Match real games
 
-*(v0.14.1+)* Writing patterns works well when a provider's names all follow one format, but sports channels often don't. With [Sports](/docs/integrations/sports) turned on, a profile can recognize the game from the team names instead, however the name is written, and take the real start time, teams, and league from the schedule.
+*(v0.14.1+)* Writing patterns works well when a provider's names all follow one format, but sports channels often don't. With [Sports](../integrations/sports.md) turned on, a profile can recognize the game from the team names instead, however the name is written, and take the real start time, teams, and league from the schedule.
 
 Open the profile's **Sports API** section and turn on **Match real games**:
 
@@ -75,7 +75,7 @@ M3U Editor checks each profile's games every 15 minutes in the background, and r
 
 ## Use a profile
 
-- **For a group:** set **AED Profile (Advanced EPG Dummy)** on the group in **Live Channels → Groups**. Every channel in it uses the profile, unless it has its own.
+- **For a group:** set **AED Profile (Advanced EPG Dummy)** on the group in **Library → Live TV → Groups**. Every channel in it uses the profile, unless it has its own.
 - **For channels:** set **AED Profile** when editing a channel, or select channels and use **Set AED Profile** from the bulk actions.
 
 ## Troubleshooting
@@ -86,4 +86,4 @@ M3U Editor checks each profile's games every 15 minutes in the background, and r
 | Times are off by hours | **Timezone of Source** matches the time in the name, and **Time Format** matches how it's written. |
 | The date is wrong | Add a **Date Regex** and **Date Format**. |
 | Only the channel name shows | The patterns don't match this name. Check them with **Test Extraction**. The provider may not have put the next event in the name yet. |
-| **Match real games** finds nothing | [Sports](/docs/integrations/sports) needs to be on, and the game's league must be in the profile's **Leagues**. A name has to mention the teams. College teams are recognized by school, not nickname alone. |
+| **Match real games** finds nothing | [Sports](../integrations/sports.md) needs to be on, and the game's league must be in the profile's **Leagues**. A name has to mention the teams. College teams are recognized by school, not nickname alone. |

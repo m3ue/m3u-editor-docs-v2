@@ -15,7 +15,7 @@ M3U TV keeps its settings on each device, so a TV and a phone signed in with the
 Some settings only appear where they do something. For example, there's no **Navigation sound** on a phone, because the click only plays when you move with a remote or keyboard. The **Shown on** column says where each one appears.
 
 :::tip Settings that live in M3U Editor
-What a login can use (the proxy, transcoding, DVR, requests, AIOStreams) is decided in M3U Editor, on the login's [Playlist Auth](/docs/resources/playlist-auth#what-a-login-can-use). If a setting below is missing, check there first.
+What a login can use (the proxy, transcoding, DVR, requests, AIOStreams) is decided in M3U Editor, on the login's [Playlist Auth](../resources/playlist-auth.md#what-a-login-can-use). If a setting below is missing, check there first.
 
 *(v1.3.0+)* M3U Editor can also set many of the settings below with a [Settings Profile](tv-profiles). A setting with a lock next to it is set by your server and can't be changed in the app.
 :::
@@ -115,9 +115,9 @@ Picking a card opens M3U TV and plays it: a channel starts, and a movie or episo
 
 | Section | Setting | Default | What it does |
 |---|---|---|---|
-| **Streaming** | **Proxy Playback** | Off | Stream through [M3U Proxy](/docs/proxy/overview) on this device. Shown only when the login is allowed to use the proxy. If the playlist forces the proxy, this says so and can't be turned off. |
-| | **Live transcoding profile**, **VOD & Series transcoding profile** | Default | With the proxy on, pick a [transcoding profile](/docs/proxy/transcoding) for this device. **Default** uses the playlist's profile, and **Direct (no transcoding)** uses the proxy without transcoding. Only the profiles the login may use are listed. |
-| **DVR** | **Auto-skip commercials** | On | In [DVR](/docs/integrations/dvr_integration) recordings with commercial detection, skip marked breaks automatically. Off, the player offers **Skip commercial** instead. |
+| **Streaming** | **Proxy Playback** | Off | Stream through [M3U Proxy](../proxy/overview.md) on this device. Shown only when the login is allowed to use the proxy. If the playlist forces the proxy, this says so and can't be turned off. |
+| | **Live transcoding profile**, **VOD & Series transcoding profile** | Default | With the proxy on, pick a [transcoding profile](../proxy/transcoding.md) for this device. **Default** uses the playlist's profile, and **Direct (no transcoding)** uses the proxy without transcoding. Only the profiles the login may use are listed. |
+| **DVR** | **Auto-skip commercials** | On | In [DVR](../integrations/dvr_integration.md) recordings with commercial detection, skip marked breaks automatically. Off, the player offers **Skip commercial** instead. |
 
 ## Storage
 
@@ -143,7 +143,7 @@ Picking a card opens M3U TV and plays it: a channel starts, and a movie or episo
 | **TheIntroDB** | On | Show **Skip Intro** and **Skip Credits** for movies and episodes, using community timestamps from [TheIntroDB](https://theintrodb.org). There's no account or key. Turn it off and the player never contacts TheIntroDB, and **Up next** appears at its usual time near the end instead of when the credits start. |
 | **Online subtitles** | On | Adds **Search online** to the player's subtitle menu, for movies and episodes with an IMDb ID. It needs no account. **Subtitle source** can point to another Stremio subtitle add-on. |
 
-*(v1.3.0+ with M3U Editor v0.14.2+)* If M3U Editor already sends this login's progress to [Simkl, Trakt, or *(v0.14.4+)* MDBList](/docs/integrations/trakt_simkl_integration), the card says so and names the account. Connecting on the TV takes over for this device: its playback goes to the account connected on the TV, and M3U Editor skips that service for this device. Disconnect on the TV to use the server account again.
+*(v1.3.0+ with M3U Editor v0.14.2+)* If M3U Editor already sends this login's progress to [Simkl, Trakt, or *(v0.14.4+)* MDBList](../integrations/trakt_simkl_integration.md), the card says so and names the account. Connecting on the TV takes over for this device: its playback goes to the account connected on the TV, and M3U Editor skips that service for this device. Disconnect on the TV to use the server account again.
 
 Leaving the page while a sign-in code is showing cancels that sign-in.
 
@@ -161,7 +161,7 @@ The release notes for your version and every newer one. Left and Right change th
 
 ### Playlists
 
-*(v1.2.5+)* M3U TV can keep several playlists on one device and switch between them. Each one is a login: a playlist's [default login](/docs/resources/playlist-auth#default-login), a [Playlist Auth](/docs/resources/playlist-auth), or a [playlist alias](/docs/resources/playlist-alias), on one server or several.
+*(v1.2.5+)* M3U TV can keep several playlists on one device and switch between them. Each one is a login: a playlist's [default login](../resources/playlist-auth.md#default-login), a [Playlist Auth](../resources/playlist-auth.md), or a [playlist alias](../resources/playlist-alias.md), on one server or several.
 
 **Settings → Account → Playlists** lists them and marks the active one. Select a playlist to **Switch to Playlist**, **Rename Playlist**, or **Remove Playlist**. **Add Playlist** pairs or signs in to another one, and it becomes the active playlist.
 

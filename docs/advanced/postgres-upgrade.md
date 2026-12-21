@@ -36,7 +36,7 @@ Then `docker compose up -d` to restart. On the next boot:
 3. The PostgreSQL 17 cluster this produces is **kept**, not deleted - it's still a complete, working copy of your database as it was right before the upgrade.
 4. If anything fails along the way (not enough disk space, a crash, a power loss), the 17 cluster was never touched and the container starts on it normally, same as before you set `POSTGRES_VERSION` at all.
 
-You can see the result - upgraded, or what went wrong - on **Tools → System Health**, under the Database section.
+You can see the result - upgraded, or what went wrong - on **System → System Health**, under the Database section.
 
 ## Rolling back
 
@@ -53,4 +53,4 @@ Without `POSTGRES_ROLLBACK=true`, lowering `POSTGRES_VERSION` alone does nothing
 
 ## Reclaiming disk space
 
-Once you're confident on the new version, delete the retained copy from **Tools → System Health**: the Database section shows its size, and a **Delete PostgreSQL rollback copy** button removes it. This is the only step that isn't reversible - after it, rolling back is no longer possible.
+Once you're confident on the new version, delete the retained copy from **System → System Health**: the Database section shows its size, and a **Delete PostgreSQL rollback copy** button removes it. This is the only step that isn't reversible - after it, rolling back is no longer possible.

@@ -22,7 +22,7 @@ Connect [Sonarr](https://sonarr.tv) and [Radarr](https://radarr.video) to reques
 
 ## Add an Integration
 
-1. In M3U Editor, go to **Integrations → Media Servers** and open the **Sonarr & Radarr** tab
+1. In M3U Editor, go to **Providers → Media Servers** and open the **Sonarr & Radarr** tab
 2. Click **Add Sonarr / Radarr**
 3. Fill in the **Connection** details:
 
@@ -48,7 +48,7 @@ The **Type** (Sonarr / Radarr) is locked after creation. Create separate integra
 
 ## Discover & Request Content
 
-Go to **Integrations → Media Servers → Request Content** to find and request content.
+Go to **Providers → Media Servers → Request Content** to find and request content.
 
 ### Searching
 
@@ -74,7 +74,7 @@ For TV shows you can also run an **Interactive Search** on a specific episode, w
 
 ## Download Queue
 
-Go to **Integrations → Download Queue** to see live download status across all your Sonarr and Radarr servers. The page auto-refreshes every 10 seconds.
+Go to **Library → Download Queue** to see live download status across all your Sonarr and Radarr servers. The page auto-refreshes every 10 seconds.
 
 Each item shows:
 - Title, series, and episode
@@ -123,9 +123,9 @@ Three switches must be on for a guest to request content:
 
 1. **Allow Guest Requests** on the Sonarr or Radarr integration.
 2. **Enable Content Requests** in the playlist's **Requests** tab.
-3. **Content Requests** on the guest's [Playlist Auth](/docs/resources/playlist-auth#what-a-login-can-use). **Auto-approve Content Requests** there skips your approval.
+3. **Content Requests** on the guest's [Playlist Auth](../resources/playlist-auth.md#what-a-login-can-use). **Auto-approve Content Requests** there skips your approval.
 
-Guests then get a **Request Content** page in the [guest portal](/docs/resources/playlist-auth#guest-portal). Their requests use the integration's quality profile and root folder.
+Guests can then request titles from [M3U TV](../m3u-tv/overview.md), including its [web app](../resources/playlist-auth.md#watching-in-a-browser). Their requests use the integration's quality profile and root folder.
 
 ## Troubleshooting
 

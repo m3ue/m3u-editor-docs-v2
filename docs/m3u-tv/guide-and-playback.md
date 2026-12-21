@@ -93,8 +93,8 @@ Multiview works everywhere except the web app. Each tile is a separate stream, s
 - *(v1.2.3+)* The player shows the current time, and **Ends at** with the time the movie, episode, or live programme finishes.
 - *(v1.2.4+)* While watching a series, an **Episodes** button opens a drawer to jump to another episode or season without leaving the player.
 - **Skip Intro** and **Skip Credits** appear on movies and episodes that [TheIntroDB](https://theintrodb.org) has timestamps for, and **Up next** offers the next episode as the credits start. *(v1.2.3+)* To turn this off, go to **Settings → Integrations → TheIntroDB**.
-- In [DVR](/docs/integrations/dvr_integration) recordings with commercial detection, marked breaks are skipped automatically. Turn off **Settings → Playback → Auto-skip commercials** to get a **Skip commercial** button instead.
-- *(v1.2.3+)* Movies and series played with a [transcoding profile](/docs/proxy/transcoding) can't be seeked, so the player hides the seek bar and shows **Seeking isn't available while transcoding**. The direct proxy, catchup, and live TV are not affected. To seek, choose **Direct (no transcoding)** under **Settings → Playback**.
+- In [DVR](../integrations/dvr_integration.md) recordings with commercial detection, marked breaks are skipped automatically. Turn off **Settings → Playback → Auto-skip commercials** to get a **Skip commercial** button instead.
+- *(v1.2.3+)* Movies and series played with a [transcoding profile](../proxy/transcoding.md) can't be seeked, so the player hides the seek bar and shows **Seeking isn't available while transcoding**. The direct proxy, catchup, and live TV are not affected. To seek, choose **Direct (no transcoding)** under **Settings → Playback**.
 - *(v1.3.1+)* To open streams on just the picture, turn on **Settings → Playback → Hide player overlay on start**. Any button press or tap still brings the controls up.
 
 ### Floating player
@@ -136,7 +136,7 @@ Pause live TV for more than 30 seconds and **Play** picks up at the live point i
 
 ## DVR recordings
 
-*(v1.4.0+ with M3U Editor v0.14.7+)* [DVR](/docs/integrations/dvr_integration) recordings remember where you stopped, on the editor, and offer to pick up there. A recording that's still in progress can be watched while it records:
+*(v1.4.0+ with M3U Editor v0.14.7+)* [DVR](../integrations/dvr_integration.md) recordings remember where you stopped, on the editor, and offer to pick up there. A recording that's still in progress can be watched while it records:
 
 - Opening it asks where to start: **Start from Beginning**, **Watch Live** (the newest part recorded), or **Resume** from where you left off.
 - The scrub bar grows as the recording does. Seeking stops just short of the live end, where the newest part may not be ready yet.
@@ -175,7 +175,7 @@ Android Auto needs the app from Google Play, since it only lists apps installed 
 
 ## Trailers
 
-*(v1.2.3+)* Movie and series pages have a **Trailer** button when a YouTube trailer is known. With M3U Editor v0.13.5 or later, a season with its own trailer gets its own button too, like **Season 2 Trailer**. Trailers come from your provider or [TMDB](/docs/integrations/tmdb_integration).
+*(v1.2.3+)* Movie and series pages have a **Trailer** button when a YouTube trailer is known. With M3U Editor v0.13.5 or later, a season with its own trailer gets its own button too, like **Season 2 Trailer**. Trailers come from your provider or [TMDB](../integrations/tmdb_integration.md).
 
 Trailers open outside M3U TV: in the YouTube app where it's installed, otherwise in the browser. On a TV that can't open the link, a QR code appears so you can watch it on your phone.
 

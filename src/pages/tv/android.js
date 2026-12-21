@@ -22,6 +22,7 @@ import {
   PLAY_TESTING_URL,
   STORE_LINKS,
 } from '../../data/tvFeatures';
+import SignalFlow from '../../components/SignalFlow';
 import home from '../index.module.css';
 import tv from '../tv.module.css';
 
@@ -80,7 +81,7 @@ export default function TvAndroidPage() {
       />
 
       <header className={home.hero} data-navbar-over-hero>
-        <div className={home.gridBackground} />
+        <SignalFlow variant="tvCompact" />
         <div className={clsx('container', home.heroInner, styles.heroInner)}>
           <div>
             <div className={home.heroBrand}>

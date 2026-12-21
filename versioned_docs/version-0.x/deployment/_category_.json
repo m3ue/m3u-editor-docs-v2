@@ -1,0 +1,12 @@
+{
+  "label": "Deployment",
+  "position": 6,
+  "description": "Docker Compose, the proxy connection, HTTPS, and managed hosting.",
+  "customProps": {
+    "icon": "rocket_launch"
+  },
+  "link": {
+    "type": "generated-index",
+    "description": "Run M3U Editor with Docker Compose, connect M3U Proxy, and serve it over HTTPS at your own domain."
+  }
+}

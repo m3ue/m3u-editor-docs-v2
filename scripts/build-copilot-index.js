@@ -3,11 +3,15 @@
 /**
  * Build the documentation index used by the m3u-editor AI Copilot.
  *
- * Walks docs/**\/*.md(x), strips MDX/JSX noise, splits each page into
- * sections by heading, and writes static/data/copilot-docs.json. That file is
- * served at <site>/data/copilot-docs.json, where the editor's SearchDocsTool
+ * Walks each docs version's **\/*.md(x), strips MDX/JSX noise, splits each
+ * page into sections by heading, and writes one index per version to
+ * static/data/copilot-docs-<version>.json, served at
+ * <site>/data/copilot-docs-<version>.json, where the editor's Copilot
  * downloads it. Because the URLs are derived from the files on disk, the
  * Copilot can never point at a page that does not exist.
+ *
+ * copilot-docs.json is the 0.x index, under the name 0.x (PHP) installs fetch
+ * and will always fetch; 1.x (Rust) fetches copilot-docs-1.x.json.
  *
  * Runs automatically before `npm run build` / `npm start` (see package.json).
  */
@@ -15,10 +19,25 @@
 const fs = require('fs');
 const path = require('path');
 
-const DOCS_DIR = path.join(__dirname, '..', 'docs');
-const OUTPUT = path.join(__dirname, '..', 'static', 'data', 'copilot-docs.json');
+const ROOT = path.join(__dirname, '..');
+const OUTPUT_DIR = path.join(ROOT, 'static', 'data');
 const SITE_URL = 'https://m3ue.sparkison.dev';
-const ROUTE_BASE = '/docs';
+
+// Each docs version: its folder, the route docusaurus.config.js serves it at,
+// and the files its index is written to. When 1.x becomes the default version,
+// swap the routes here too (1.x to /docs, 0.x to its own path).
+const VERSIONS = [
+  {
+    dir: path.join(ROOT, 'versioned_docs', 'version-0.x'),
+    route: '/docs',
+    outputs: ['copilot-docs.json', 'copilot-docs-0.x.json'],
+  },
+  {
+    dir: path.join(ROOT, 'docs'),
+    route: '/docs/next',
+    outputs: ['copilot-docs-1.x.json'],
+  },
+];
 
 // Bump when the JSON shape changes in a way the editor must know about.
 const SCHEMA_VERSION = 1;
@@ -193,8 +212,8 @@ function cleanInlineKeepSpacing(text) {
     .replace(/\{#[\w-]+\}/g, '');
 }
 
-function buildPage(file) {
-  const relative = path.relative(DOCS_DIR, file).split(path.sep).join('/');
+function buildPage(file, docsDir, route) {
+  const relative = path.relative(docsDir, file).split(path.sep).join('/');
   const { data, body } = parseFrontmatter(fs.readFileSync(file, 'utf8'));
 
   const withoutExt = relative.replace(/\.mdx?$/, '');
@@ -205,7 +224,7 @@ function buildPage(file) {
 
   return {
     path: withoutExt,
-    url: `${SITE_URL}${ROUTE_BASE}/${slug}`.replace(/\/$/, ''),
+    url: `${SITE_URL}${route}/${slug}`.replace(/\/$/, ''),
     title: cleanInline(title),
     description: data.description || '',
     tags: Array.isArray(data.tags) ? data.tags : [],
@@ -213,10 +232,10 @@ function buildPage(file) {
   };
 }
 
-function main() {
-  const pages = walk(DOCS_DIR)
+function buildIndex({ dir, route, outputs }) {
+  const pages = walk(dir)
     .sort()
-    .map(buildPage)
+    .map((file) => buildPage(file, dir, route))
     .filter((page) => page.sections.length > 0);
 
   const index = {
@@ -226,12 +245,15 @@ function main() {
     pages,
   };
 
-  fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
-  fs.writeFileSync(OUTPUT, JSON.stringify(index));
-
-  const kb = (fs.statSync(OUTPUT).size / 1024).toFixed(0);
+  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  const json = JSON.stringify(index);
   const sectionCount = pages.reduce((sum, page) => sum + page.sections.length, 0);
-  console.log(`Copilot docs index: ${pages.length} pages, ${sectionCount} sections, ${kb} KB -> ${path.relative(process.cwd(), OUTPUT)}`);
+  for (const name of outputs) {
+    const output = path.join(OUTPUT_DIR, name);
+    fs.writeFileSync(output, json);
+    const kb = (fs.statSync(output).size / 1024).toFixed(0);
+    console.log(`Copilot docs index: ${pages.length} pages, ${sectionCount} sections, ${kb} KB -> ${path.relative(process.cwd(), output)}`);
+  }
 }
 
-main();
+VERSIONS.forEach(buildIndex);

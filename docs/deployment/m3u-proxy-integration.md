@@ -12,12 +12,12 @@ import { Steps, Step } from '@site/src/components/Steps';
 
 # M3U Proxy Setup
 
-[M3U Proxy](/docs/proxy/overview) is the streaming half of M3U Editor. When a player asks for a proxied channel, the editor hands the stream to the proxy, which fetches it from your provider, shares that one connection with every viewer of the channel, fails over when it drops, and transcodes when asked.
+[M3U Proxy](../proxy/overview.md) is the streaming half of M3U Editor. When a player asks for a proxied channel, the editor hands the stream to the proxy, which fetches it from your provider, shares that one connection with every viewer of the channel, fails over when it drops, and transcodes when asked.
 
-This page covers connecting the two. What the proxy does, and how to tune it, is in the [M3U Proxy](/docs/proxy/overview) section.
+This page covers connecting the two. What the proxy does, and how to tune it, is in the [M3U Proxy](../proxy/overview.md) section.
 
 :::note The proxy is opt-in per playlist
-Installing the proxy doesn't send anything through it yet. Turn on **Enable Stream Proxy** in a playlist's **Output** tab, under **Streaming Output**, or add `?proxy=true` to one playlist URL. See [Proxy per URL](/docs/client_configuration#pick-an-output).
+Installing the proxy doesn't send anything through it yet. Turn on **Enable Stream Proxy** in a playlist's **Output** tab, under **Streaming Output**, or add `?proxy=true` to one playlist URL. See [Proxy per URL](../client_configuration.md#pick-an-output).
 :::
 
 ## Embedded or separate
@@ -57,17 +57,17 @@ In the editor, open **Settings → Proxy** and choose **Test connection** at the
 - the FFmpeg, Streamlink, and yt-dlp versions it has
 - whether Redis stream sharing is on
 
-From the command line, `docker exec m3u-editor php artisan m3u-proxy:status` runs the same check, and `docker compose logs -f m3u-proxy` shows the proxy's own log.
+From the command line, `docker exec m3u-editor m3ue m3u-proxy:status` runs the same check, and `docker compose logs -f m3u-proxy` shows the proxy's own log.
 
 ## Settings that affect the connection
 
-Most of **Settings → Proxy** tunes streaming behavior (see the [Settings Reference](/docs/advanced/settings-reference#proxy)). A few settings change how players and the proxy reach the editor:
+Most of **Settings → Proxy** tunes streaming behavior (see the [Settings Reference](../advanced/settings-reference.md#proxy)). A few settings change how players and the proxy reach the editor:
 
 | Setting | Use it when |
 |---|---|
 | **Override URL** | Players should use a different address for proxied streams than `APP_URL`, for example your LAN IP while `APP_URL` is your domain. Also settable with `PROXY_URL_OVERRIDE`. |
 | **Resolve proxy public URL dynamically at request time** | Players reach the editor at more than one address (LAN, VPN, Tailscale). Each player gets stream URLs on the address it used. |
-| **Resolver URL** | The address the proxy uses to call back to the editor, for [advanced failover](/docs/proxy/failover), [pooled providers](/docs/advanced/playlist-pooled_providers), and [network broadcasts](/docs/integrations/media_networks_integration). Use the editor's LAN or Docker address, like `http://m3u-editor:36400`. |
+| **Resolver URL** | The address the proxy uses to call back to the editor, for [advanced failover](../proxy/failover.md), [pooled providers](../advanced/playlist-pooled_providers.md), and [network broadcasts](../integrations/media_networks_integration.md). Use the editor's LAN or Docker address, like `http://m3u-editor:36400`. |
 
 ## Move to a separate proxy container
 
@@ -104,8 +104,8 @@ Run `docker compose up -d`, then use **Test connection** in **Settings → Proxy
 |---|---|
 | **Test connection** fails | `M3U_PROXY_TOKEN` on the editor and `API_TOKEN` on the proxy must match, and `M3U_PROXY_HOST` must be the proxy's container name. Check `docker compose ps` shows the proxy as `healthy`. |
 | The proxy container stays `unhealthy` | Its health check uses `M3U_PROXY_TOKEN` from `.env`. If you set the token directly in the compose file instead, the check can't authenticate. |
-| Stream URLs show `localhost` | Set `APP_URL` to your server's address, or set the **Override URL**. See [Editor Configuration](/docs/configuration#application). |
+| Stream URLs show `localhost` | Set `APP_URL` to your server's address, or set the **Override URL**. See [Editor Configuration](../configuration.md#application). |
 | Channels play directly but not through the proxy | Read the proxy log while starting the channel. Setting `LOG_LEVEL=DEBUG` on the proxy shows more detail. |
 | Failover or network broadcasts don't work | Set the **Resolver URL** to an address the proxy can reach, and use **Test resolver connection** next to it. |
 
-More stream problems are covered in [Troubleshooting](/docs/troubleshooting).
+More stream problems are covered in [Troubleshooting](../troubleshooting.md).

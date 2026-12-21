@@ -33,7 +33,7 @@ Mount the same host folder into your media server's container too.
 </Step>
 <Step title="Create a stream file setting">
 
-Go to **Playlist → Stream File Settings** and choose **New stream file setting**. Pick the **Type** (**Series** or **VOD**), and set the **Sync Location** to a folder inside the mount, like `/media/iptv/Movies`. Create one for each type you want. The options are [below](#settings).
+Go to **Streaming → Stream Profiles → Stream File Settings** and choose **New Setting** (the **+** button). Pick the **Type** (**Series** or **VOD**), and set the **Sync Location** to a folder inside the mount, like `/media/iptv/Movies`. Create one for each type you want. The options are [below](#settings).
 
 </Step>
 <Step title="Choose where it applies">
@@ -72,7 +72,7 @@ Add the folder as a **Movies** or **TV Shows** library, depending on the type. U
 | **Clean special characters**, **Replace with** | Replace characters media servers dislike. |
 | **Enable name filtering**, **Patterns to remove** | Strip text like `EN - ` or `4K` from names. |
 | **Generate NFO files** | Write `.nfo` files with plot, cast, ratings, and artwork, for Kodi, Jellyfin, and Plex. |
-| **Refresh media server library after sync** | Ask a [media server integration](/docs/integrations/emby_integration_settings) to scan its library once files are written. |
+| **Refresh media server library after sync** | Ask a [media server integration](../integrations/emby_integration_settings.md) to scan its library once files are written. |
 
 The folder names `Movies`, `Series`, and `strm` used in some paths can be changed with the `XTREAM_MOVIE_FOLDER`, `XTREAM_SERIES_FOLDER`, and `XTREAM_STRM_FOLDER` [environment variables](environment-variables#storage).
 
@@ -85,7 +85,7 @@ To run something else when files are written, like a script, use a [post process
 | No files are written | The setting is enabled and assigned, the items are enabled, and the **Sync Location** is inside a mounted folder M3U Editor can write to. |
 | Series have no episode files | **Fetch Provider Metadata** has run for them. |
 | The media server shows no items | The library type matches (Movies or TV Shows), and the path is the one the media server sees. |
-| Titles are matched wrong | Add the year and TMDB ID to names, and use [TMDB](/docs/integrations/tmdb_integration) metadata. |
-| Playback stops working after a change | If you changed a playlist's [default login](/docs/resources/playlist-auth#default-login), files are rewritten on the next sync. |
+| Titles are matched wrong | Add the year and TMDB ID to names, and use [TMDB](../integrations/tmdb_integration.md) metadata. |
+| Playback stops working after a change | If you changed a playlist's [default login](../resources/playlist-auth.md#default-login), files are rewritten on the next sync. |
 
 Writing stream files needs the **Use Stream File Sync** permission, which admins have.

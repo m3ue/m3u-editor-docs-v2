@@ -15,6 +15,7 @@ import {
 // Bundled at build time (not fetched) so the CDN can never serve a stale copy
 import tvRelease from '@site/static/data/tv-release.json';
 import { DIRECT_DOWNLOADS, STORE_LINKS, TESTFLIGHT_STEPS, TESTFLIGHT_URL } from '../../data/tvFeatures';
+import SignalFlow from '../../components/SignalFlow';
 import home from '../index.module.css';
 import tv from '../tv.module.css';
 
@@ -68,7 +69,7 @@ export default function TvApplePage() {
       />
 
       <header className={home.hero} data-navbar-over-hero>
-        <div className={home.gridBackground} />
+        <SignalFlow variant="tvCompact" />
         <div className={clsx('container', home.heroInner, styles.heroInner)}>
           <div>
             <div className={home.heroBrand}>

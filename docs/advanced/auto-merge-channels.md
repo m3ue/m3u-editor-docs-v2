@@ -10,11 +10,11 @@ title: Auto-Merge Channels
 
 # Auto-Merge Channels
 
-Many providers list the same channel more than once, and if you have two providers, they share most channels. Merging links duplicates together: one becomes the **master** that players see, and the others become its [failovers](/docs/proxy/failover), tried in order when the master stops working.
+Many providers list the same channel more than once, and if you have two providers, they share most channels. Merging links duplicates together: one becomes the **master** that players see, and the others become its [failovers](../proxy/failover.md), tried in order when the master stops working.
 
 Channels are matched by their stream ID: the ID the provider gives each channel, which you can override with a channel's **ID** field. The same channel from different playlists merges when they share an ID. Channels without an ID can be matched by name instead ([below](#channels-without-an-id)).
 
-Failover needs the [proxy](/docs/proxy/overview), so merging is most useful on proxied playlists.
+Failover needs the [proxy](../proxy/overview.md), so merging is most useful on proxied playlists.
 
 ## Merge after every sync
 
@@ -77,7 +77,7 @@ Turn on **Series** under **What to merge**. Series use the same **Merge sources*
 
 Series are matched first, then their episodes:
 
-- **Series** match by TMDB ID, or by TVDB ID when there's no TMDB ID. A series without either never matches. TMDB auto-lookup only covers enabled series by default, so for a backup playlist whose series are disabled, set **Auto-lookup scope** to **All new** or **Both** in the [TMDB settings](/docs/integrations/tmdb_integration), or run **Fetch TMDB Metadata** on it. You can also [link series by hand](#link-series-by-hand).
+- **Series** match by TMDB ID, or by TVDB ID when there's no TMDB ID. A series without either never matches. TMDB auto-lookup only covers enabled series by default, so for a backup playlist whose series are disabled, set **Auto-lookup scope** to **All new** or **Both** in the [TMDB settings](../integrations/tmdb_integration.md), or run **Fetch TMDB Metadata** on it. You can also [link series by hand](#link-series-by-hand).
 - **Episodes** of a matched series pair up by their own TMDB ID when both have one, which handles providers that number episodes differently. Otherwise they pair up by season and episode number. Episodes whose number appears twice in a series are skipped, so the wrong episode never plays.
 
 Each sync links newly added episodes, so failover keeps up with ongoing shows.
@@ -96,11 +96,11 @@ Each merge (**Merge Series** or after a sync) resets the links between series it
 
 ## Merge on demand
 
-To merge without waiting for a sync, use **Merge Same ID** from the **Actions** menu on **Live Channels → Channels** or **VOD Channels → Channels**, or on a single group. It has the same options. **Unmerge Same ID** removes the links again.
+To merge without waiting for a sync, use **Merge Same ID** from the **Actions** menu on **Library → Live TV** or **Library → Movies**, or on a single group. It has the same options. **Unmerge Same ID** removes the links again.
 
 For series, use **Merge Series** on the Series list. It matches series and episodes the same way as [above](#series). **Unmerge Series** removes the links.
 
-The API can start a merge too: `POST /playlist/{uuid}/merge-channels`, with a token from **Tools → API Tokens**.
+The API can start a merge too: `POST /playlist/{uuid}/merge-channels`, with a token from **API Tokens** (in the account menu at the bottom of the sidebar).
 
 ## Troubleshooting
 

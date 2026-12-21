@@ -10,17 +10,17 @@ tags:
 
 # AIOStreams
 
-[AIOStreams](https://github.com/viren070/aiostreams) is a self-hosted Stremio add-on that finds streams for movies and series on debrid services like Real-Debrid, TorBox, and AllDebrid. Connect it to M3U Editor and its catalogs (Popular, Trending, Netflix, and whatever else you've set up) can be browsed and played in [M3U TV](/docs/m3u-tv/overview) and the [guest portal](/docs/resources/playlist-auth#guest-portal).
+[AIOStreams](https://github.com/viren070/aiostreams) is a self-hosted Stremio add-on that finds streams for movies and series on debrid services like Real-Debrid, TorBox, and AllDebrid. Connect it to M3U Editor and its catalogs (Popular, Trending, Netflix, and whatever else you've set up) can be browsed and played in [M3U TV](../m3u-tv/overview.md), including its [web app](../resources/playlist-auth.md#watching-in-a-browser).
 
 Unlike a media server, nothing is imported up front. Catalogs are browsed on demand, and a stream is found when someone presses play. Titles you want to keep can be added to your library, so they play in any player.
 
-*(v0.14.0+)* If you don't use AIOStreams, [`AIOSTREAMS_ENABLED=false`](/docs/advanced/environment-variables#optional-features) hides it and stops its background worker to save memory.
+*(v0.14.0+)* If you don't use AIOStreams, [`AIOSTREAMS_ENABLED=false`](../advanced/environment-variables.md#optional-features) hides it and stops its background worker to save memory.
 
 ## Connect it
 
 You need a running AIOStreams instance and its **manifest URL**: the full address ending in `/manifest.json`, shown on the AIOStreams dashboard. It has your login built in, so treat it like a password.
 
-1. Go to **Integrations → Media Servers**, choose **Add Media Server**, and set **Server Type** to **AIOStreams**.
+1. Go to **Providers → Media Servers**, choose **Add Media Server**, and set **Server Type** to **AIOStreams**.
 2. Paste the **Manifest URL**, and choose **Test Connection & Fetch Catalogs**.
 3. Under **Available Catalogs**, keep **Enable All Catalogs** on to expose every catalog, now and in the future, or turn it off and pick them.
 4. Save.
@@ -32,11 +32,11 @@ You need a running AIOStreams instance and its **manifest URL**: the full addres
 AIOStreams is reached through a playlist:
 
 1. In the playlist's **AIOStreams** tab, choose the **AIOStreams Integration** to expose.
-2. For people with a [Playlist Auth](/docs/resources/playlist-auth), also turn on **AIOStreams Access** on their login.
+2. For people with a [Playlist Auth](../resources/playlist-auth.md), also turn on **AIOStreams Access** on their login.
 
 In M3U TV, they get an **AIOStreams** section with the catalogs, search, detail pages, a stream picker to choose quality and source, and Continue Watching. *(M3U TV v1.3.1+)* **View All** on a catalog row opens the whole catalog as a grid, loading more as you scroll.
 
-*(v0.14.4+ with M3U TV v1.3.1+)* M3U TV fetches catalogs, details, and streams through the same Xtream API paths it uses for everything else (`player_api.php`, `/movie/`, `/series/`). Servers behind an auth gateway that only lets the Xtream paths through, such as [ElfHosted](/docs/deployment/elfhosted), work without extra rules. Older versions of M3U TV keep using the `/{username}/{password}/aiostreams/` routes, which still work.
+*(v0.14.4+ with M3U TV v1.3.1+)* M3U TV fetches catalogs, details, and streams through the same Xtream API paths it uses for everything else (`player_api.php`, `/movie/`, `/series/`). Servers behind an auth gateway that only lets the Xtream paths through, such as [ElfHosted](../deployment/elfhosted.md), work without extra rules. Older versions of M3U TV keep using the `/{username}/{password}/aiostreams/` routes, which still work.
 
 To browse as an admin, choose **Browse Catalog** on the integration. *(v0.14.4+)* **Load more** at the bottom of a catalog row fetches its next page.
 

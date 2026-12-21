@@ -26,11 +26,11 @@ When an environment variable is set for a setting, the field is locked and shows
 | **Date & time** | **Application Timezone** | The timezone for every date and time in the app, and for schedules. Overrides `TZ`. |
 | | **Date Format** | How dates are shown, from presets or a custom format. |
 | **Allowed Playlist Domains** | **Allowed domains** | Only allow playlist URLs from these domains (wildcards allowed). Empty allows any. |
-| **Xtream API Panel Settings** | **Enhanced output enabled** | Extra Xtream API fields that [M3U TV](/docs/m3u-tv/overview) needs. On by default; leave it on. |
+| **Xtream API Panel Settings** | **Enhanced output enabled** | Extra Xtream API fields that [M3U TV](../m3u-tv/overview.md) needs. On by default; leave it on. |
 | | **HTTP Port**, **HTTPS Port** | The ports your Xtream API tells players to use, when they differ from `APP_PORT` and 443, for example behind a reverse proxy. |
 | | **Xtream API panel message** | A message players can show from the Xtream API. |
 
-**Test WebSocket** at the top of the page checks that live updates reach your browser. If no pop-up appears, see [Reverse Proxy and HTTPS](/docs/deployment/caddy-vs-nginx#what-the-reverse-proxy-needs).
+**Test WebSocket** at the top of the page checks that live updates reach your browser. If no pop-up appears, see [Reverse Proxy and HTTPS](../deployment/caddy-vs-nginx.md#what-the-reverse-proxy-needs).
 
 ## Navigation
 
@@ -38,23 +38,23 @@ Reorder the sidebar's groups and items by dragging, and hide what you don't use.
 
 ## Proxy
 
-Settings for [M3U Proxy](/docs/proxy/overview). The buttons at the top are **Test connection**, **API key**, and **API docs**.
+Settings for [M3U Proxy](../proxy/overview.md). The buttons at the top are **Test connection**, **API key**, and **API docs**.
 
 | Section | Setting | What it does |
 |---|---|---|
-| **URL & Connection** | **Override URL** | A different address for proxied stream links than `APP_URL`. Also `PROXY_URL_OVERRIDE`. See [M3U Proxy Setup](/docs/deployment/m3u-proxy-integration#settings-that-affect-the-connection). |
+| **URL & Connection** | **Override URL** | A different address for proxied stream links than `APP_URL`. Also `PROXY_URL_OVERRIDE`. See [M3U Proxy Setup](../deployment/m3u-proxy-integration.md#settings-that-affect-the-connection). |
 | | **Resolve proxy public URL dynamically at request time** | Give each player stream links on the address it used, for LAN plus VPN or Tailscale access. |
 | | **Stop oldest stream when limit reached** | At a playlist's connection limit, stop its oldest stream to start the new one. |
 | | **Include logos in proxy URL override** | Use the override address for logos too. Turn off to keep HTTPS logo links for Plex while streams use a local address. |
-| **Failover & Recovery** | **Resolver URL**, **Enable advanced failover logic**, **playlist fail conditions** | [Smart failover](/docs/proxy/failover#smart-failover). |
-| | **Retry the same stream before failing over**, **Retry window (seconds)** | Reconnect once to a live stream the provider dropped before using a backup. Off by default. See [Failover](/docs/proxy/failover#when-the-provider-closes-a-live-stream). |
-| | **Enable silence detection** and its settings | [Silence Detection](/docs/proxy/silence-detection). |
-| **In-App Player Transcoding** | **Default Live Transcoding Profile**, **VOD and Series Transcoding Profile** | [Transcoding](/docs/proxy/transcoding#use-a-profile) for the player built into M3U Editor. |
+| **Failover & Recovery** | **Resolver URL**, **Enable advanced failover logic**, **playlist fail conditions** | [Smart failover](../proxy/failover.md#smart-failover). |
+| | **Retry the same stream before failing over**, **Retry window (seconds)** | Reconnect once to a live stream the provider dropped before using a backup. Off by default. See [Failover](../proxy/failover.md#when-the-provider-closes-a-live-stream). |
+| | **Enable silence detection** and its settings | [Silence Detection](../proxy/silence-detection.md). |
+| **In-App Player Transcoding** | **Default Live Transcoding Profile**, **VOD and Series Transcoding Profile** | [Transcoding](../proxy/transcoding.md#use-a-profile) for the player built into M3U Editor. |
 | | **Max Concurrent Players** | How many in-app players can be open at once. |
 
 ## TV App
 
-Settings for [M3U TV](/docs/m3u-tv/overview): **Get the app**, *(v0.14.6+)* **Web App** (**Install**, **Open**, **Check for updates**, **Update**, **Roll back**, and **Remove** for the [browser version](/docs/m3u-tv/overview#in-a-browser) served at `/m3u-tv/`), [push notifications](/docs/m3u-tv/push-notifications) (**Enable push relay**, **Send Notification**, **Notification Channels**), and [device pairing](/docs/m3u-tv/device-pairing) (**Enable device pairing**, **Pair a Device**).
+Settings for [M3U TV](../m3u-tv/overview.md): **Get the app**, *(v0.14.6+)* **Web App** (**Install**, **Open**, **Check for updates**, **Update**, **Roll back**, and **Remove** for the [browser version](../m3u-tv/overview.md#in-a-browser) served at `/m3u-tv/`), [push notifications](../m3u-tv/push-notifications.md) (**Enable push relay**, **Send Notification**, **Notification Channels**), and [device pairing](../m3u-tv/device-pairing.md) (**Enable device pairing**, **Pair a Device**).
 
 ## Sync Options
 
@@ -62,7 +62,7 @@ Settings for [M3U TV](/docs/m3u-tv/overview): **Get the app**, *(v0.14.6+)* **We
 |---|---|---|---|
 | **Provider Rate Limiting & Concurrency** | **Max concurrent requests** | 2 | How many requests run at once against providers, including stream probing and channel scrubbing. |
 | | **Enable request delay**, **Request delay** | Off, 500 ms | Wait between provider requests, for providers that block fast clients. |
-| **Sync Invalidation & Retries** | **Enable sync invalidation** and thresholds | Off; 100 channels, 100 series, 50 groups | Cancel a sync that would remove too much. See [Protect against bad syncs](/docs/resources/playlists#protect-against-bad-syncs). |
+| **Sync Invalidation & Retries** | **Enable sync invalidation** and thresholds | Off; 100 channels, 100 series, 50 groups | Cancel a sync that would remove too much. See [Protect against bad syncs](../resources/playlists.md#protect-against-bad-syncs). |
 | | **Failed sync retry cooldown** | 15 minutes | How long a failed playlist or EPG sync waits before it's retried. |
 | **Series stream file settings**, **VOD stream file settings** | **Default Series Stream File Setting**, **Default VOD Stream File Setting** | None | The default [`.strm` file](strm-files) settings. Empty turns off `.strm` files. |
 
@@ -79,7 +79,7 @@ Settings for [M3U TV](/docs/m3u-tv/overview): **Get the app**, *(v0.14.6+)* **We
 | | **Image quality** | Compression quality, 1 to 100 (default 70). |
 | **Placeholder Images** | **Logo placeholder**, **Episode preview placeholder**, **VOD/Series poster placeholder** | Your own images for items with no artwork. |
 
-**Clear Expired Logo Cache** and **Clear All Logo Cache** are at the top. **Manage Assets** opens **Tools → Assets**, where you can upload images to use as logos.
+**Clear Expired Logo Cache** and **Clear All Logo Cache** are at the top. **Manage Assets** opens **System → Assets**, where you can upload images to use as logos.
 
 ## Backups
 
@@ -89,7 +89,7 @@ Settings for [M3U TV](/docs/m3u-tv/overview): **Get the app**, *(v0.14.6+)* **We
 | **Backup Schedule** | When to back up, as a cron schedule. |
 | **Max Backups**, **Delete Backups After (Days)** | How many to keep, and for how long. `0` means no limit. *(v0.13.7+)* Old backups are only deleted after a new scheduled backup succeeds. |
 
-Backups are listed, downloaded, uploaded, and restored under **Tools → Backup & Restore**. See [Users, Backups, and Tools](admin-tools#backups).
+Backups are listed, downloaded, uploaded, and restored under **System → Backup & Restore**. See [Users, Backups, and Tools](admin-tools#backups).
 
 ## SMTP
 
@@ -97,7 +97,7 @@ Settings for sending email, such as password resets, post-process emails and *(v
 
 ## API
 
-**Allow access to API docs** shows the API documentation at `/docs/api` (the **API Docs** button). The API works either way. **Manage API Tokens** opens **Tools → API Tokens**, where you create tokens for scripts.
+**Allow access to API docs** shows the API documentation at `/docs/api` (the **API Docs** button). The API works either way. **Manage API Tokens** opens **API Tokens** (in the account menu at the bottom of the sidebar), where you create tokens for scripts.
 
 ## Cache
 
@@ -122,11 +122,11 @@ Settings for sending email, such as password resets, post-process emails and *(v
 | **Match Confidence Threshold (%)**, **Minimum Vote Count** | How strict matching is, and how many votes a rating needs before it's shown. |
 | **Title Cleaning for TMDB Lookup** | Text to strip from VOD and series titles before searching, like `EN - `. |
 
-See [TMDB Integration](/docs/integrations/tmdb_integration).
+See [TMDB Integration](../integrations/tmdb_integration.md).
 
 ### AIOStreams
 
-**Rate Limit (requests/minute)** (default 20) and **Max Failover Candidates** (default 3), for every [AIOStreams](/docs/integrations/aiostreams_integration) integration.
+**Rate Limit (requests/minute)** (default 20) and **Max Failover Candidates** (default 3), for every [AIOStreams](../integrations/aiostreams_integration.md) integration.
 
 ### MediaFlow Proxy
 
@@ -143,7 +143,7 @@ Once set up, each playlist's page has a **MediaFlow Proxy** tab with its MediaFl
 
 ### Sports API
 
-*(v0.14.1+)* Live scores and game schedules for the Sports page, M3U TV, and AED profiles. See [Sports](/docs/integrations/sports).
+*(v0.14.1+)* Live scores and game schedules for the Sports page, M3U TV, and AED profiles. See [Sports](../integrations/sports.md).
 
 | Setting | What it does |
 |---|---|
@@ -153,7 +153,7 @@ Once set up, each playlist's page has a **MediaFlow Proxy** tab with its MediaFl
 
 ## AI Copilot
 
-The [AI Copilot](/docs/ai-copilot/overview): **Enable AI Copilot**, **Enable AI Copilot Management**, the provider, model, API key, and base URL, the **System Prompt**, **Enabled Tools**, and **Quick Actions**. See [Configuration](/docs/ai-copilot/configuration).
+The [AI Copilot](../ai-copilot/overview.md): **Enable AI Copilot**, **Enable AI Copilot Management**, the provider, model, API key, and base URL, the **System Prompt**, **Enabled Tools**, and **Quick Actions**. See [Configuration](../ai-copilot/configuration.md).
 
 ## Alerts
 

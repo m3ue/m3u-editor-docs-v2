@@ -15,7 +15,7 @@ import { Steps, Step } from '@site/src/components/Steps';
 
 The built-in DVR records live TV from your playlists' guide data. Record a single show, every episode of a series, or a fixed time slot. Recordings can be enriched with artwork and episode details, have commercials marked, and be served back to your players like any other movie or episode.
 
-[M3U Proxy](/docs/proxy/overview) does the recording, so the proxy must be set up. Your user also needs the **Use DVR** permission, which admins have.
+[M3U Proxy](../proxy/overview.md) does the recording, so the proxy must be set up. Your user also needs the **Use DVR** permission, which admins have.
 
 ## Set it up
 
@@ -41,7 +41,7 @@ Edit a playlist (or a Custom or Merged Playlist), open its **DVR** tab, and turn
 </Step>
 <Step title="Pick something to record">
 
-Go to **DVR → Browse Shows**, choose the playlist under **DVR Setting (Playlist)**, and browse what's coming up. Record a single airing, or the whole series. Rules can also be created by hand under **DVR → Recording Rules**.
+Go to **Guide & DVR → Recordings → Browse Shows**, choose the playlist under **DVR Setting (Playlist)**, and browse what's coming up. Record a single airing, or the whole series. Rules can also be created by hand under **Guide & DVR → Recordings → Recording Rules**.
 
 </Step>
 </Steps>
@@ -67,7 +67,7 @@ Each playlist's **DVR** tab has its own settings:
 
 ## Recording rules
 
-**DVR → Recording Rules** lists what's set to record. There are three kinds:
+**Guide & DVR → Recordings → Recording Rules** lists what's set to record. There are three kinds:
 
 | Type | Records |
 |---|---|
@@ -93,7 +93,7 @@ A series rule matches the show's title in the guide (not case-sensitive). If it 
 
 ## Recordings
 
-**DVR → Recordings** lists every recording with its status, size, and artwork. From a recording you can **Watch** it, **Download** the file, **Cancel** one that's scheduled or recording, **Reprocess Comskip**, or **Retry Post-Processing**. **Generate NFO files** works on a selection.
+**Guide & DVR → Recordings** lists every recording with its status, size, and artwork. From a recording you can **Watch** it, **Download** the file, **Cancel** one that's scheduled or recording, **Reprocess Comskip**, or **Retry Post-Processing**. **Generate NFO files** works on a selection.
 
 Finished recordings are added to the playlist as VOD, in a **DVR Recordings** group, so they reach your players like any other movie or episode. While a show is still recording, players can watch it and seek back to the start. *(v0.14.7+)* It stays watchable while the finished recording is being processed, so playback doesn't break between the end of the recording and its file being ready.
 
@@ -103,7 +103,7 @@ Finished recordings are added to the playlist as VOD, in a **DVR Recordings** gr
 
 ### In M3U TV
 
-[M3U TV](/docs/m3u-tv/overview) has a **Recordings** screen for the DVR library, and *(M3U TV v1.3.1+ with M3U Editor v0.14.3+)*:
+[M3U TV](../m3u-tv/overview.md) has a **Recordings** screen for the DVR library, and *(M3U TV v1.3.1+ with M3U Editor v0.14.3+)*:
 
 - A recorded movie or episode shows a **DVR** badge, and a movie's page shows when and on which channel it was recorded.
 - **Delete** on a recorded movie or episode's page deletes the recording, after asking first. The movie or episode goes with it.
@@ -111,25 +111,25 @@ Finished recordings are added to the playlist as VOD, in a **DVR Recordings** gr
 
 Delete is offered only to logins with DVR access, and only for recordings they can see: a guest's own recordings, or every recording for the playlist's owner.
 
-*(M3U TV v1.4.0+ with M3U Editor v0.14.7+)* Recordings resume where you stopped, and one that's still recording can be watched from the start, from the live end, or from where you left off. When it finishes, playback carries on in the finished file. See [DVR recordings](/docs/m3u-tv/guide-and-playback#dvr-recordings).
+*(M3U TV v1.4.0+ with M3U Editor v0.14.7+)* Recordings resume where you stopped, and one that's still recording can be watched from the start, from the live end, or from where you left off. When it finishes, playback carries on in the finished file. See [DVR recordings](../m3u-tv/guide-and-playback.md#dvr-recordings).
 
 ### Recording through outages
 
 *(v0.13.3+ with proxy v0.4.33+)* A recording survives short problems:
 
-- **The source drops or stalls.** The proxy restarts the capture and appends to the same recording, so you get one file with a short gap. It only gives up after 60 seconds of outage. A capture that stops writing for 30 seconds is restarted. Both limits are proxy settings, [`DVR_RESTART_WINDOW_SECONDS` and `DVR_STALL_TIMEOUT_SECONDS`](/docs/proxy/configuration).
+- **The source drops or stalls.** The proxy restarts the capture and appends to the same recording, so you get one file with a short gap. It only gives up after 60 seconds of outage. A capture that stops writing for 30 seconds is restarted. Both limits are proxy settings, [`DVR_RESTART_WINDOW_SECONDS` and `DVR_STALL_TIMEOUT_SECONDS`](../proxy/configuration.md).
 - **The proxy restarts.** The editor notices within a minute and resumes the capture into the same recording.
 
 ## Guests
 
-People you've given a [Playlist Auth](/docs/resources/playlist-auth) can use the DVR in the [guest portal](/docs/resources/playlist-auth#guest-portal) when both the playlist's DVR and their login's **DVR Access** are on. They see and schedule their own recordings, within the **Max Concurrent Recordings** and **Storage Quota (GB)** set on their login.
+People you've given a [Playlist Auth](../resources/playlist-auth.md) can use the DVR in [M3U TV](../m3u-tv/overview.md), including its [web app](../resources/playlist-auth.md#watching-in-a-browser), when both the playlist's DVR and their login's **DVR Access** are on. They see and schedule their own recordings, within the **Max Concurrent Recordings** and **Storage Quota (GB)** set on their login.
 
 ## Over-the-air (HDHomeRun) sources
 
 Antenna channels from an HDHomeRun tuner are usually MPEG-2 video with AC3 audio, which browsers can't play and which take a lot of space:
 
 - For recordings, turn on **Transcode Recordings**. They come out as H.264/AAC, about 40% smaller.
-- For live viewing, **Proxy → Stream Profiles → Generate Default Profiles** adds an **HDHomeRun / OTA Live** profile. Set it as the playlist's live streaming profile.
+- For live viewing, **Streaming → Stream Profiles → Generate Default Profiles** adds an **HDHomeRun / OTA Live** profile. Set it as the playlist's live streaming profile.
 
 ## Environment variables
 
@@ -144,7 +144,7 @@ Antenna channels from an HDHomeRun tuner are usually MPEG-2 video with AC3 audio
 
 The DVR can be controlled over HTTP with endpoints that follow Dispatcharr's DVR API, so apps built for Dispatcharr's DVR work by changing the base URL. They're listed in the in-app API docs (**Settings → API → API Docs**).
 
-**Authentication:** a token from **Tools → API Tokens** with the `view`, `create`, `update`, or `delete` ability, sent as `Authorization: Bearer <token>`, `X-API-Key: <token>`, `Authorization: ApiKey <token>`, or `?token=<token>` for players that can't set headers.
+**Authentication:** a token from **API Tokens** (in the account menu at the bottom of the sidebar) with the `view`, `create`, `update`, or `delete` ability, sent as `Authorization: Bearer <token>`, `X-API-Key: <token>`, `Authorization: ApiKey <token>`, or `?token=<token>` for players that can't set headers.
 
 | Method | Endpoint | Does |
 |---|---|---|

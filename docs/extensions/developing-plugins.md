@@ -1,6 +1,6 @@
 ---
-sidebar_position: 4
-description: How to build a plugin for M3U Editor - scaffolding, manifest, contracts, execution context, and the install and trust flow.
+sidebar_position: 3
+description: Write an M3U Editor plugin in JavaScript, with the ctx API it gets, and test it locally.
 tags:
   - Plugins
   - Development
@@ -9,474 +9,182 @@ title: Developing Plugins
 
 # Developing Plugins
 
-A plugin is a directory containing two required files:
+*(v1.0.0+)* A plugin is a folder with two files:
 
-- **`plugin.json`**: the manifest that declares the plugin's ID, capabilities, hooks, permissions, settings, and actions.
-- **`Plugin.php`** (or whichever entrypoint you declare in the manifest): the PHP class that implements the plugin logic.
+- **`plugin.json`**: the manifest. Who the plugin is, what it asks permission for, its settings, actions, hooks, and schedules. See the [Manifest Reference](./manifest-reference.md).
+- **`plugin.js`** (or whichever `.js` file the manifest's `entrypoint` names): an ES module that exports `runAction` and `runHook`.
 
-Everything else in the directory is optional: scripts, stubs, a README, CI configuration, and any support classes your plugin needs.
+Plugins run in a JavaScript sandbox inside M3U Editor. There's no Node.js, no `require` or `npm` packages, no filesystem, and no network except through `ctx`. Everything a plugin does to M3U Editor goes through the `ctx` object it's given, and each part of `ctx` needs a permission in the manifest.
 
-## Prerequisites
+:::info Porting a 0.x plugin
+Plugins built for 0.x are PHP classes (plugin API 1) and don't run on 1.x. Port them by moving the logic into `plugin.js`, setting `"api_version": "2.0.0"` and `"entrypoint": "plugin.js"`, and replacing model and query calls with `ctx.playlists` and `ctx.channels`. The [TV Logos](https://github.com/m3ue/tv-logos-plugin) and [YouTubearr](https://github.com/m3ue/youtubearr-plugin) plugins are ported examples.
+:::
 
-- Access to the M3U Editor host (SSH or the admin UI for uploads).
-- PHP 8.4 available locally if you want to validate or test before installing.
-- No Composer dependencies are available to plugin code beyond what the host application provides.
+## A minimal plugin
 
-## Scaffold a new plugin
-
-The quickest way is **Plugins → Create Plugin** in the admin UI, which walks through the name, capabilities, and hooks, and generates the files. From the command line, the `make:plugin` Artisan command does the same:
-
-```bash
-php artisan make:plugin "My Plugin Name"
-```
-
-You can declare capabilities and hooks inline:
-
-```bash
-php artisan make:plugin "EPG Logger" \
-  --capability=epg_processor \
-  --hook=epg.synced \
-  --hook=epg.cache.generated \
-  --lifecycle
-```
-
-**Available options**
-
-| Option | Description |
-|---|---|
-| `--capability=` | Capability IDs to declare (repeatable). Valid values: `channel_processor`, `epg_processor`, `epg_cache_enrichment`, `stream_analysis`, `scheduled` |
-| `--hook=` | Hook names to subscribe to (repeatable) |
-| `--cleanup=` | Default uninstall cleanup mode: `preserve` (default) or `purge` |
-| `--lifecycle` | Include a stub `uninstall()` method |
-| `--bare` | Generate only `plugin.json` and `Plugin.php`, no starter kit files |
-| `--force` | Overwrite an existing plugin directory |
-
-The scaffold is written to `plugins/<plugin-id>/` inside the Laravel application root.
-
-## Generated file structure
-
-Running `make:plugin "EPG Logger" --capability=epg_processor --hook=epg.synced --lifecycle` produces:
-
-```
-plugins/epg-logger/
-├── plugin.json              # Manifest
-├── Plugin.php               # Entrypoint class
-├── README.md                # Usage and release notes
-├── scripts/
-│   ├── validate-plugin.php  # Pre-release validation script
-│   └── package-plugin.sh    # Archive builder for releases
-├── .github/
-│   └── workflows/
-│       └── ci.yml           # CI workflow stub
-├── CLAUDE.md                # AI assistant context for this plugin
-└── AGENTS.md                # Architecture rules for AI tools
-```
-
-## The manifest (`plugin.json`)
-
-The manifest is the source of truth for everything the host needs to know about your plugin before running it.
+`plugin.json`:
 
 ```json
 {
-  "id": "epg-logger",
-  "name": "EPG Logger",
+  "id": "channel-tidy",
+  "name": "Channel Tidy",
   "version": "1.0.0",
-  "api_version": "1.0.0",
-  "description": "Logs EPG sync events for debugging.",
-  "entrypoint": "Plugin.php",
-  "class": "EpgLogger\\Plugin",
-  "capabilities": ["epg_processor"],
-  "hooks": ["epg.synced", "epg.cache.generated"],
-  "permissions": ["db_read", "filesystem_write"],
-  "cleanup": "preserve",
+  "api_version": "2.0.0",
+  "description": "Turns off channels whose names match a pattern.",
+  "entrypoint": "plugin.js",
+  "capabilities": ["channel_processor"],
+  "hooks": ["playlist.synced"],
+  "permissions": ["db_read", "db_write", "queue_jobs", "hook_subscriptions"],
   "settings": [
-    {
-      "id": "log_level",
-      "type": "select",
-      "label": "Log Level",
-      "default": "info",
-      "options": {
-        "info":    "Info",
-        "debug":   "Debug",
-        "warning": "Warning"
-      }
-    }
+    { "id": "pattern", "label": "Name pattern", "type": "text", "default": "^(XXX|ADULT)" }
   ],
   "actions": [
     {
-      "id": "health_check",
-      "label": "Health Check",
-      "icon": "heroicon-o-heart",
-      "dry_run": true
+      "id": "tidy",
+      "label": "Tidy a playlist",
+      "fields": [
+        { "id": "playlist_id", "label": "Playlist", "type": "model_select", "model": "App\\Models\\Playlist", "required": true }
+      ]
     }
-  ],
-  "data_ownership": {
-    "directories": ["plugin-data/epg-logger"],
-    "tables": []
+  ]
+}
+```
+
+`plugin.js`:
+
+```js
+export function runAction(action, payload, ctx) {
+  if (action === 'tidy') {
+    return tidy(Number(payload.playlist_id), ctx);
   }
+  return ctx.failure(`Unknown action [${action}].`);
+}
+
+export function runHook(hook, payload, ctx) {
+  if (hook === 'playlist.synced') {
+    return tidy(payload.playlist_id, ctx);
+  }
+  return ctx.success(`Hook [${hook}] isn't handled.`);
+}
+
+function tidy(playlistId, ctx) {
+  const pattern = new RegExp(ctx.settings.pattern ?? '^$', 'i');
+  let afterId = 0;
+  let turnedOff = 0;
+
+  for (;;) {
+    const channels = ctx.channels.list({ playlist_id: playlistId, enabled: true, after_id: afterId, limit: 1000 });
+    if (channels.length === 0) break;
+    afterId = channels[channels.length - 1].id;
+
+    const matches = channels.filter((channel) => pattern.test(channel.title_custom || channel.title || ''));
+    if (!ctx.dryRun && matches.length > 0) {
+      ctx.channels.updateMany(matches.map((channel) => ({ id: channel.id, enabled: false })));
+    }
+    turnedOff += matches.length;
+    ctx.heartbeat({ message: `${turnedOff} channels matched so far` });
+  }
+
+  return ctx.success(`${ctx.dryRun ? 'Would turn off' : 'Turned off'} ${turnedOff} channels.`, { turnedOff });
 }
 ```
 
-See the [Manifest Reference](./manifest-reference) for a full description of every field.
+## The entrypoint
 
-## The entrypoint (`Plugin.php`)
+`plugin.js` exports two functions. Both may be `async`.
 
-Your plugin class must implement `PluginInterface`. Depending on what you declared in the manifest, you will also implement additional interfaces.
-
-```php
-<?php
-
-namespace EpgLogger;
-
-use App\Plugins\Contracts\HookablePluginInterface;
-use App\Plugins\Contracts\LifecyclePluginInterface;
-use App\Plugins\Contracts\PluginInterface;
-use App\Plugins\Support\PluginActionResult;
-use App\Plugins\Support\PluginExecutionContext;
-use App\Plugins\Support\PluginUninstallContext;
-
-class Plugin implements PluginInterface, HookablePluginInterface, LifecyclePluginInterface
-{
-    public function runAction(string $action, array $payload, PluginExecutionContext $context): PluginActionResult
-    {
-        return match ($action) {
-            'health_check' => PluginActionResult::success('EPG Logger is healthy.', [
-                'plugin_id' => 'epg-logger',
-                'timestamp' => now()->toIso8601String(),
-            ]),
-            default => PluginActionResult::failure("Unsupported action [{$action}]"),
-        };
-    }
-
-    public function runHook(string $hook, array $payload, PluginExecutionContext $context): PluginActionResult
-    {
-        $level = $context->settings['log_level'] ?? 'info';
-
-        $context->log("Hook [{$hook}] received.", $level, ['payload_keys' => array_keys($payload)]);
-
-        return PluginActionResult::success("Hook [{$hook}] logged.", [
-            'hook' => $hook,
-            'log_level' => $level,
-        ]);
-    }
-
-    public function uninstall(PluginUninstallContext $context): void
-    {
-        if (! $context->shouldPurge()) {
-            return;
-        }
-
-        // Clean up anything not covered by data_ownership declarations.
-    }
-}
-```
-
-## Plugin contracts (interfaces)
-
-| Interface | Required | When to implement |
+| Function | Called for | Arguments |
 |---|---|---|
-| `PluginInterface` | Yes | All plugins. Provides `runAction()`. |
-| `HookablePluginInterface` | If hooks declared | Provides `runHook()` |
-| `ScheduledPluginInterface` | If `scheduled` capability | Provides `scheduledActions()` |
-| `LifecyclePluginInterface` | Optional | Provides `uninstall()` for custom cleanup |
-| `ApiEndpointPluginInterface` | If `api_endpoints` capability | *(v0.14.3+)* Provides `handleApiRequest()`. See [API endpoints](#api-endpoints). |
-| `PluginSelectOptionsProviderInterface` | If using `options_provider` on UI table columns | Provides `selectOptions()` for dynamic column select options |
+| `runAction(action, payload, ctx)` | An action run from the plugin's page, or by a schedule | The action's `id`, and the values its form was filled with |
+| `runHook(hook, payload, ctx)` | A hook the plugin subscribes to | The hook's name, and what it passes (below) |
 
-The validator checks that the interfaces you implement match the capabilities and hooks you declared in the manifest.
+Return `ctx.success(summary, data)` or `ctx.failure(summary, data)`. A plain string counts as a success with that summary, and returning nothing counts as a success with "Done.". A thrown error fails the run with its message.
 
-## The execution context
+Don't do work at the top level of the module: it's loaded for every run.
 
-Every method receives a `PluginExecutionContext` that gives your plugin access to logging, progress tracking, settings, and cancellation signals.
+### Hook payloads
 
-```php
-// Read a setting
-$host = $context->settings['dvr_host'] ?? 'localhost';
-
-// Logging
-$context->info('Starting sync.');
-$context->warning('Rate limit hit, backing off.');
-$context->error('Connection refused.', ['host' => $host]);
-
-// Progress (0 to 100)
-$context->checkpoint(50, 'Halfway through stations.');
-
-// Heartbeat: call this inside long loops to prevent stale-run detection
-$context->heartbeat('Processing station 42 of 100.', progress: 42);
-
-// Cancellation: check this inside long loops
-if ($context->cancellationRequested()) {
-    return PluginActionResult::cancelled('Run was cancelled by operator.');
-}
-
-// Dry run: make no persistent changes
-if ($context->dryRun) {
-    return PluginActionResult::success('Dry run, no changes written.');
-}
-```
-
-## Returning results
-
-Every action and hook must return a `PluginActionResult`:
-
-```php
-// Success
-return PluginActionResult::success('Done.', ['rows_updated' => 42]);
-
-// Failure
-return PluginActionResult::failure('Could not connect to host.', ['host' => $host]);
-
-// Cancelled (after checking $context->cancellationRequested())
-return PluginActionResult::cancelled('Run cancelled.', ['processed' => $count]);
-```
-
-The `$data` array (second argument) is stored with the run record and shown in the run detail view in the admin UI.
-
-## API endpoints
-
-*(v0.14.3+)* A plugin can answer HTTP requests from players and other apps. Declare each endpoint under [`api_endpoints`](manifest-reference.md#api-endpoints) in the manifest, then implement `ApiEndpointPluginInterface`:
-
-```php
-use App\Plugins\Contracts\ApiEndpointPluginInterface;
-use App\Plugins\Support\PluginApiRequestContext;
-
-public function handleApiRequest(string $endpoint, array $payload, PluginApiRequestContext $context): array
-{
-    return match ($endpoint) {
-        'lookup' => ['results' => $this->lookup($payload['query'], $payload['limit'] ?? 10)],
-    };
-}
-```
-
-The return value must be JSON-encodable. `$payload` holds only the endpoint's declared fields, already validated. The context has:
-
-| Property / method | What it is |
+| Hook | `payload` |
 |---|---|
-| `$context->playlist` | The playlist the caller's login unlocks (a playlist, custom or merged playlist, or alias). The plugin never sees the login itself. |
-| `$context->playlistAuth` | The [Playlist Auth](/docs/resources/playlist-auth) used, or `null` for a playlist's own Xtream login. |
-| `$context->settings` | The plugin's saved settings. |
-| `$context->safeGet($url, $timeoutSeconds)` | An outbound GET that refuses private, link-local, and reserved addresses. Use it for any URL a payload can influence. Needs the `network_egress` permission. |
+| `playlist.synced` | `{ playlist_id, user_id }` |
+| `epg.synced` | `{ epg_id, user_id }` |
+| `epg.cache.generated` | `{ epg_id, playlist_ids, user_id }`. Runs as a dry run. |
 
-### Calling an endpoint
+## The `ctx` object
 
-Send a JSON `POST` to `/api/plugins/{plugin-id}/{endpoint-id}`, with the fields under `payload`. Callers sign in with an Xtream login (a playlist's own, or a Playlist Auth), either as HTTP Basic auth or as `username` and `password` in the body. Credentials in the query string are ignored.
-
-```bash
-curl -X POST https://your-server/api/plugins/my-plugin/lookup \
-  -u 'username:password' \
-  -H 'Content-Type: application/json' \
-  -d '{"payload": {"query": "Big Buck Bunny"}}'
-```
-
-A successful response wraps your data:
-
-```json
-{ "api_version": 1, "plugin_id": "my-plugin", "endpoint": "lookup", "data": { "results": [] } }
-```
-
-| Status | `error` | Why |
+| Member | Permission | What it is |
 |---|---|---|
-| 401 | `unauthorized` | The login is wrong, disabled, or expired. |
-| 403 | `plugin_unavailable` | The plugin is disabled, not trusted, blocked, or failed validation. |
-| 404 | `not_found` | Plugins are turned off, the plugin isn't installed, or it doesn't declare that endpoint. |
-| 413 | `request_too_large`, `response_too_large` | The request is over 128 KB, or the response over 512 KB. |
-| 415 | `json_required` | The request isn't JSON. |
-| 422 | `invalid_payload` | The payload doesn't match the declared fields. `fields` lists the ones that failed. |
-| 500 | `plugin_request_failed` | The plugin threw an error. Details are in the log, not the response. |
+| `ctx.plugin` | | The plugin's `id`, `name`, and `version` |
+| `ctx.settings` | | The saved settings, by field `id` |
+| `ctx.dryRun` | | `true` when the run must not change anything |
+| `ctx.trigger`, `ctx.hook` | | What started the run, and the hook's name for a hook run |
+| `ctx.user` | | The user the run is for: `{ id, name }`, or `null` |
+| `ctx.log(message, context)`, `.info`, `.warning`, `.error`, `.debug` | | Write to the run's log. `console.log` and friends write there too. |
+| `ctx.heartbeat(progress, message)` | | Report progress (0 to 100) and a message. Also stops the run here if it was cancelled. Call it regularly in long loops. |
+| `ctx.isCancelled()` | | Whether the run was cancelled |
+| `ctx.success(summary, data)`, `ctx.failure(summary, data)` | | The run's result |
+| `ctx.http.get(url, options)`, `.post(url, body, options)`, `.put`, `.patch`, `.delete`, `.request(options)` | `network_egress` | HTTP requests (below) |
+| `ctx.files.read(name)`, `.readJson(name)` | `filesystem_read` | Read one of the plugin's own files, or `null` |
+| `ctx.files.write(name, contents)`, `.delete(name)` | `filesystem_write` | Write or delete one of the plugin's own files, up to 20 MB each |
+| `ctx.playlists.list()` | `db_read` | The user's playlists |
+| `ctx.channels.list(filter)` | `db_read` | A page of a playlist's channels (below) |
+| `ctx.channels.update(id, fields)`, `.updateMany(rows)` | `db_write` | Change channels (below) |
+| `ctx.channels.listOwned()`, `.create(fields)`, `.updateOwned(id, fields)`, `.deleteOwned(ids)` | `db_read`, `db_write` | Channels the plugin made itself |
+| `ctx.epg.ensure(name)`, `.upsertChannel(channel)`, `.deleteChannel(id)`, `.writeXmltv(xml, counts)`, `.delete()` | `db_write` | The plugin's own EPG (one per user), its channels, and its XMLTV file |
+| `ctx.youtube.metadata(url, options)` | `yt_dlp` | yt-dlp's details for a YouTube URL, or `null` |
 
-Each IP can make 120 requests a minute, set with the `PLUGIN_API_RATE_LIMIT` environment variable. The plugin's files are checked against its trusted snapshot before every request, just as for actions and hooks.
+Everything is synchronous from the plugin's point of view: `ctx.http.get` returns the response, not a promise.
 
-## Scheduled plugins
+### HTTP
 
-Plugins with the `scheduled` capability must implement `ScheduledPluginInterface`:
-
-```php
-use Carbon\CarbonInterface;
-use Dragonmantank\Cron\CronExpression;
-
-public function scheduledActions(CarbonInterface $now, array $settings): array
-{
-    if (! ($settings['schedule_enabled'] ?? false)) {
-        return [];
-    }
-
-    $cron = (string) ($settings['schedule_cron'] ?? '');
-    if ($cron === '' || ! CronExpression::isValidExpression($cron)) {
-        return [];
-    }
-
-    if (! (new CronExpression($cron))->isDue($now)) {
-        return [];
-    }
-
-    return [
-        [
-            'type'    => 'action',
-            'name'    => 'run_sync',
-            'payload' => ['source' => 'schedule'],
-            'dry_run' => false,
-        ],
-    ];
+```js
+const response = ctx.http.get('https://example.com/api/stations', {
+  headers: { Accept: 'application/json' },
+  timeout: 30,
+});
+if (!response.ok) {
+  return ctx.failure(`The API answered ${response.status}.`);
 }
+const stations = response.json();
 ```
 
-The host calls `scheduledActions()` on every scheduler tick. Return an array of action descriptors to fire, or an empty array to skip.
+A response has `status`, `ok`, `headers`, `body` (text), and `json()`. `post`, `put`, and `patch` send an object as JSON, or a string as it is. `timeout` is in seconds, 30 by default, at most 120.
 
-## Accessing host data
+### Channels
 
-Plugin code runs inside the full Laravel application. You have access to all Eloquent models the host defines:
+`ctx.channels.list(filter)` returns at most 5,000 channels, ordered by `id`. Page through bigger playlists with `after_id`, as in the example above. The filter takes:
 
-```php
-use App\Models\Playlist;
-use App\Models\Channel;
-use Illuminate\Support\Facades\DB;
-
-// Read channels for a playlist (declare db_read permission)
-$channels = Channel::where('playlist_id', $playlistId)->get();
-
-// Write to a plugin-owned table (declare db_write permission)
-DB::table('plugin_epg_logger_events')->insert([...]);
-```
-
-Declare the permissions your plugin needs in `plugin.json`. The validator will warn if your declared permissions don't match your declared capabilities.
-
-## EPG cache enrichment
-
-Plugins that declare the `epg_cache_enrichment` capability can read an EPG's cached programmes and patch selected fields in place, for example to add artwork, better descriptions, or episode numbers. Use `App\Services\EpgCacheEnrichmentService`:
-
-```php
-use App\Services\EpgCacheEnrichmentService;
-
-$service = app(EpgCacheEnrichmentService::class);
-
-// Read one page of programmes (up to 500). Each entry has an id and a content hash.
-$page = $service->snapshot($context, $epg, afterId: 0);
-// ['status' => 'ok', 'programmes' => [['id' => 1, 'hash' => '...', 'programme' => [...]], ...], 'next' => 501]
-
-// Apply up to 500 patches at once. They are applied all together or not at all.
-$result = $service->apply($context, $epg, [
-    ['id' => 1, 'hash' => $hash, 'changes' => ['desc' => 'A better description']],
-]);
-```
-
-**Fields you can change**: `title`, `subtitle`, `desc`, `category`, `episode_num`, `episode_nums`, `rating`, `icon`, `images`, `urls`, `new`, `previously_shown`, `premiere`, `production_year`. Text is limited to 10,000 characters and URLs must pass the host's URL safety rules.
-
-**Statuses**:
-
-| Status | Meaning |
+| Key | Means |
 |---|---|
-| `ok` | Snapshot page returned |
-| `applied` | Patches were written |
-| `noop` | Nothing changed |
-| `stale` | A programme changed since you read it (or the cache was rebuilt). Read again and retry. |
-| `busy` | The cache is being written. Retry later. |
-| `unavailable` | The EPG has no finished cache yet |
-| `invalid_request` | A patch was malformed or changed a field that isn't allowed |
-| `denied` | The plugin is disabled, doesn't declare the capability, or isn't running for the EPG's owner or an admin |
+| `playlist_id` | Required. One of the user's playlists. |
+| `enabled`, `is_vod` | `true` or `false` |
+| `group_id` | One group's channels |
+| `missing` | Only channels with this column empty: `station_id`, `logo`, `tvg_shift`, `tmdb_id`, `imdb_id`, `title_custom`, `name_custom`, or `epg_channel_id` |
+| `after_id` | Only channels after this `id` |
+| `limit` | Up to 5,000 |
 
-After a successful apply, the XMLTV files served to clients are regenerated so they pick up the changes.
+Each channel has `id`, `playlist_id`, `group_id`, `group`, `title`, `title_custom`, `name`, `name_custom`, `logo`, `logo_internal`, `channel`, `sort`, `enabled`, `is_vod`, `station_id`, `stream_id`, `stream_id_custom`, `tvg_shift`, `epg_channel_id`, `tmdb_id`, `imdb_id`, `year`, `lang`, and `country`.
 
-:::note Cache rebuilds
-Rebuilding an EPG cache discards enrichments. Listen for the `epg.cache.generated` hook and run your enrichment again after each rebuild. DVR programme data comes from the rebuild itself, so enriched fields only reach the DVR after the next rebuild.
-:::
+`ctx.channels.update(id, fields)` and `updateMany([{ id, ...fields }])` may change `title_custom`, `name_custom`, `logo`, `station_id`, `stream_id_custom`, `tvg_shift`, `tmdb_id`, `imdb_id`, `enabled`, and `channel` (the number). Only channels in the user's own playlists can be read or changed.
 
-## File storage
+## Dry runs
 
-Plugin-owned files must be stored under paths declared in `data_ownership.directories` or `data_ownership.files` in the manifest:
+An action with `"dry_run": true` in the manifest is run with `ctx.dryRun` set. So is `epg.cache.generated`. Report what would change, and change nothing.
 
-```php
-use Illuminate\Support\Facades\Storage;
+## Testing locally
 
-// Write to plugin-data/epg-logger/report.json
-Storage::disk('local')->put('plugin-data/epg-logger/report.json', json_encode($data));
+Point M3U Editor at the folder you're working in:
+
+```yaml
+environment:
+  - PLUGIN_INSTALL_MODE=dev
+  - PLUGIN_DEV_DIRECTORIES=/plugins-dev
+volumes:
+  - ./my-plugins:/plugins-dev
 ```
 
-Any path outside the declared directories or files is not guaranteed to be preserved across uninstalls or purges.
+Then **Discover plugins** on **System → Plugins**. Errors in the manifest show on the plugin's page. Each time you change a file, **Check for File Changes** and **Trust** it again, then run an action and read its log.
 
-## Validating your plugin locally
+## Publishing
 
-The scaffold includes a `scripts/validate-plugin.php` script that checks the manifest without running the class:
-
-```bash
-php scripts/validate-plugin.php
-```
-
-You can also validate through the admin UI using the **Validate** button on the plugin edit page, or via Artisan:
-
-```bash
-php artisan plugins:validate
-```
-
-## Packaging for distribution
-
-To share or install a plugin via archive upload or GitHub releases, use the bundled packaging script:
-
-```bash
-bash scripts/package-plugin.sh
-```
-
-This creates `<plugin-id>.zip` and a corresponding `<plugin-id>.zip.sha256` checksum file. Publish both as GitHub release assets. Users install via:
-
-```bash
-php artisan plugins:stage-github-release \
-  https://github.com/<owner>/<repo>/releases/download/<tag>/<plugin-id>.zip \
-  --sha256=<checksum>
-```
-
-Or they can upload the `.zip` directly from the admin UI.
-
-## Input helpers in the admin UI
-
-### Regex tester
-
-Any text input that accepts a regular expression automatically shows a **Regex tester** button in the UI. Click it to open a live preview panel where you can type test strings and see matches highlighted in real time, without leaving the settings form.
-
-To signal that a field expects a regex, set `"is_regex": true` in the field definition:
-
-```json
-{
-  "id": "filter_pattern",
-  "type": "text",
-  "label": "Filter Pattern",
-  "is_regex": true,
-  "helper_text": "Regular expression matched against channel names."
-}
-```
-
-### CRON tester
-
-Any text input containing a cron expression shows a **CRON tester** button. Click it to validate the expression and preview the next scheduled run times.
-
-Use the `schedule_cron` key name convention (or declare `"is_cron": true`) to activate the tester on a settings field.
-
-## Plugin Update Checker
-
-If you distribute your plugin via GitHub Releases, M3U Editor can notify admins when a newer version is available.
-
-### How it works
-
-1. M3U Editor periodically checks the GitHub Releases API for your repository.
-2. If the latest release tag is newer than the installed plugin `version` field, an **update available** notification appears in the admin UI on the plugin's page.
-3. Admins can install the update directly from the notification without SSH access.
-
-### Enabling GitHub release notifications
-
-Add the `repository` field to your `plugin.json` manifest:
-
-```json
-{
-  "id": "my-plugin",
-  "name": "My Plugin",
-  "version": "1.2.0",
-  "repository": "https://github.com/owner/my-plugin"
-}
-```
-
-The checker compares the installed `version` against the latest GitHub release tag (e.g. `v1.3.0` → `1.3.0` after stripping the leading `v`). Ensure your release tags match the semantic version format used in the manifest.
-
-## Development tips
-
-- Set `PLUGIN_SCAN_DRIVER=fake` in `.env` to skip ClamAV scanning during local development.
-- Use `--bare` with `make:plugin` if you just want the two core files without the starter kit.
-- Plugin settings are preserved across reinstalls, so you don't need to reconfigure after updating.
-- Use `$context->heartbeat()` inside any loop that might run for more than a few seconds to prevent the run from being marked stale.
-- Always check `$context->cancellationRequested()` inside long-running loops so operators can stop a run cleanly from the UI.
+Publish a GitHub release with the plugin zipped as `<id>-<tag>.zip` (for example `channel-tidy-v1.0.0.zip`), with `plugin.json` at the root of the zip, and its checksum beside it as `<id>-<tag>.zip.sha256`. M3U Editor picks the newest release (pre-releases included) whose `plugin.json` targets its plugin API. Set `"repository": "owner/repo"` in the manifest so M3U Editor knows where updates come from. Plugins in the official list install and update from these releases.

@@ -14,7 +14,7 @@ import LinkCards from '@site/src/components/LinkCards';
 
 # Compose Examples
 
-M3U Editor ships a Docker Compose file for each common setup. Start with the recommended **Modular** setup unless you have a reason not to; the [Quick Start](/docs/quick_start) walks through it step by step.
+M3U Editor ships a Docker Compose file for each common setup. Start with the recommended **Modular** setup unless you have a reason not to; the [Quick Start](./quick_start.md) walks through it step by step.
 
 :::tip Build your own
 The [Compose Wizard](/compose-wizard) walks through your database, proxy, Redis, VPN, web server, and storage choices, and generates a compose file and `.env` for your setup.
@@ -34,13 +34,13 @@ Every file reads its secrets from a `.env` file next to it and falls back to `ch
 <Tabs groupId="compose-setup" queryString>
 <TabItem value="modular" label="Modular" default>
 
-Separate containers for the editor, [M3U Proxy](/docs/proxy/overview), and Redis. PostgreSQL runs inside the editor container. The proxy runs in its own container, which is what makes [hardware acceleration](/docs/proxy/hardware-acceleration) possible.
+Separate containers for the editor, [M3U Proxy](./proxy/overview.md), and Redis. PostgreSQL runs inside the editor container. The proxy runs in its own container, which is what makes [hardware acceleration](./proxy/hardware-acceleration.md) possible.
 
 ```bash
 curl -o docker-compose.yml https://raw.githubusercontent.com/m3ue/m3u-editor/master/docker-compose.proxy.yml
 ```
 
-Set in `.env`: `APP_URL`, `M3U_PROXY_TOKEN`, `PG_PASSWORD`, `REDIS_PASSWORD`. [More about this setup](/docs/deployment/docker-compose#modular)
+Set in `.env`: `APP_URL`, `M3U_PROXY_TOKEN`, `PG_PASSWORD`, `REDIS_PASSWORD`. [More about this setup](./deployment/docker-compose.md#modular)
 
 </TabItem>
 <TabItem value="aio" label="All-in-one">
@@ -51,7 +51,7 @@ Everything in a single container: the editor, an embedded proxy, PostgreSQL, and
 curl -o docker-compose.yml https://raw.githubusercontent.com/m3ue/m3u-editor/master/docker-compose.aio.yml
 ```
 
-Set in `.env`: `APP_URL`, `M3U_PROXY_TOKEN`, `PG_PASSWORD`. [More about this setup](/docs/deployment/docker-compose#all-in-one)
+Set in `.env`: `APP_URL`, `M3U_PROXY_TOKEN`, `PG_PASSWORD`. [More about this setup](./deployment/docker-compose.md#all-in-one)
 
 </TabItem>
 <TabItem value="vpn" label="Modular + VPN">
@@ -62,7 +62,7 @@ The modular setup plus a [Gluetun](https://github.com/qdm12/gluetun) container, 
 curl -o docker-compose.yml https://raw.githubusercontent.com/m3ue/m3u-editor/master/docker-compose.proxy-vpn.yml
 ```
 
-Set in `.env`: the modular variables, plus `VPN_SERVICE_PROVIDER` and `WIREGUARD_PRIVATE_KEY`. Other Gluetun options, like `SERVER_COUNTRIES`, are commented out in the file. [More about this setup](/docs/deployment/docker-compose#modular--vpn)
+Set in `.env`: the modular variables, plus `VPN_SERVICE_PROVIDER` and `WIREGUARD_PRIVATE_KEY`. Other Gluetun options, like `SERVER_COUNTRIES`, are commented out in the file. [More about this setup](./deployment/docker-compose.md#modular--vpn)
 
 </TabItem>
 <TabItem value="external" label="Fully external">
@@ -79,12 +79,12 @@ curl -o docker-compose.yml https://raw.githubusercontent.com/m3ue/m3u-editor/mas
 curl -O https://raw.githubusercontent.com/m3ue/m3u-editor/master/Caddyfile
 ```
 
-Set in `.env`: `APP_URL`, `APP_PORT`, `M3U_PROXY_TOKEN`, `PG_PASSWORD`, `REDIS_PASSWORD`. [More about this setup](/docs/deployment/docker-compose#fully-external)
+Set in `.env`: `APP_URL`, `APP_PORT`, `M3U_PROXY_TOKEN`, `PG_PASSWORD`, `REDIS_PASSWORD`. [More about this setup](./deployment/docker-compose.md#fully-external)
 
 </TabItem>
 </Tabs>
 
-Then start it with `docker compose up -d`. To use your own PostgreSQL or Redis instead of the bundled ones, see [Editor Configuration](/docs/configuration#database).
+Then start it with `docker compose up -d`. To use your own PostgreSQL or Redis instead of the bundled ones, see [Editor Configuration](./configuration.md#database).
 
 ## Image tags
 
@@ -92,11 +92,13 @@ M3U Editor and M3U Proxy are published to Docker Hub as `sparkison/m3u-editor` a
 
 | Tag | What you get |
 |---|---|
-| `latest` | Stable releases. Recommended. |
+| `latest` | Stable releases. Recommended. Still 0.x until 1.0 is released. |
 | `dev` | The development branch: fixes land here first and are usually stable. |
-| `experimental` | Features still being built. Expect rough edges. |
+| `experimental` | *(v1.0.0+)* The 1.x alpha. The editor is also tagged `alpha` and `next`; use `experimental` in `IMAGE_TAG`, the one tag the proxy shares. |
 
-Each editor release is also tagged with its version (for example `sparkison/m3u-editor:0.13.3`, and `dev-` or `experimental-` versions for the other channels). To pin a version, set it on the `image:` line rather than through `IMAGE_TAG`, since the editor and proxy are versioned separately.
+Before moving an existing install to 1.x, read [Upgrading to 1.x](./upgrading-to-1x.md).
+
+Each editor release is also tagged with its version (for example `sparkison/m3u-editor:0.14.9` or `sparkison/m3u-editor:1.0.0-alpha.8`). To pin a version, set it on the `image:` line rather than through `IMAGE_TAG`, since the editor and proxy are versioned separately.
 
 ## Keeping your data
 
@@ -104,11 +106,11 @@ Map these container paths to volumes so nothing is lost when a container is recr
 
 | Container path | Holds | In the shipped files |
 |---|---|---|
-| `/var/www/config` | Configuration, logs, and the SQLite database if you use one | `./data` |
+| `/var/www/config` | Configuration, logs, and plugins | `./data` |
 | `/var/lib/postgresql/data` | The embedded PostgreSQL database | `pgdata` |
 | `/var/www/html/storage/app/public` | Logos and images you upload | `./storage` |
 
-If you use the [DVR](/docs/integrations/dvr_integration#set-it-up) or [Cached Content Downloads](/docs/advanced/cached-content#enabling-the-cache), mount a volume for those files too. Their locations are set by [`DVR_STORAGE_PATH`](/docs/advanced/environment-variables#storage) and [`CACHE_STORAGE_PATH`](/docs/advanced/environment-variables#storage).
+If you use the [DVR](./integrations/dvr_integration.md#set-it-up) or [Cached Content Downloads](./advanced/cached-content.md#enabling-the-cache), mount a volume for those files too. Their locations are set by [`DVR_STORAGE_PATH`](./advanced/environment-variables.md#storage) and [`CACHE_STORAGE_PATH`](./advanced/environment-variables.md#storage).
 
 ## Health checks
 
@@ -145,6 +147,6 @@ The shipped files check M3U Proxy with `/health?api_token=...`. *(v0.5.0+)* The 
     { to: '/docs/configuration', icon: 'tune', title: 'Editor configuration', text: 'The environment variables for URLs, database, Redis, and the proxy.' },
     { to: '/docs/deployment/m3u-proxy-integration', icon: 'router', title: 'M3U Proxy setup', text: 'How the editor and proxy talk to each other, and how to tune it.' },
     { to: '/docs/deployment/caddy-vs-nginx', icon: 'dns', title: 'Reverse proxy and HTTPS', text: 'Serve M3U Editor at your own domain, with HTTPS.' },
-    { to: '/docs/resources/playlists', icon: 'playlist_play', title: 'Add a playlist', text: 'Import your first source once the editor is running.' },
+    { to: '/docs/resources/playlists', icon: 'playlist_play', title: 'Add a source', text: 'Import your first source once the editor is running.' },
   ]}
 />

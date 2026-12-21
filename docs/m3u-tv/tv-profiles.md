@@ -9,7 +9,7 @@ tags:
 
 # Settings Profiles
 
-*(M3U Editor v0.14.2+ with M3U TV v1.3.0+)* A Settings Profile sets up the app from M3U Editor, so you don't have to walk through **Settings** on every TV. Make one profile for the living room, another for the kids, and give each [Playlist Auth](/docs/resources/playlist-auth) the one it should use. Every device signed in with that login picks it up.
+*(M3U Editor v0.14.2+ with M3U TV v1.3.0+)* A Settings Profile sets up the app from M3U Editor, so you don't have to walk through **Settings** on every TV. Make one profile for the living room, another for the kids, and give each [Playlist Auth](../resources/playlist-auth.md) the one it should use. Every device signed in with that login picks it up.
 
 ## Create a profile
 
@@ -26,7 +26,7 @@ Each setting shows the app's own default under it, so you can see what **Not man
 ## Use a profile
 
 - **For a Playlist Auth**: open the login, and pick the profile under **M3U TV → Settings Profile**.
-- **For everyone else**: turn on **Default profile** on one profile. It applies to your own [default login](/docs/resources/playlist-auth#default-login), to Alias logins, and to every Playlist Auth without a profile of its own. Only one profile can be the default, and nothing changes until you pick one.
+- **For everyone else**: turn on **Default profile** on one profile. It applies to your own [default login](../resources/playlist-auth.md#default-login), to Alias logins, and to every Playlist Auth without a profile of its own. Only one profile can be the default, and nothing changes until you pick one.
 
 A Playlist Auth's own profile always wins over the default.
 

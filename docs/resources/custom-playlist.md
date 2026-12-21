@@ -20,13 +20,13 @@ A **Custom Playlist** holds only what you add to it. A [Merged Playlist](merged-
 
 ## Create one
 
-Go to **Playlist → Custom Playlists** and choose **New custom playlist**. Only a name is needed; the other tabs can wait.
+Go to **Publish → Custom Playlists** and choose **New custom playlist**. Only a name is needed; the other tabs can wait.
 
 ## Add content
 
 There are three ways to fill it:
 
-- **From the channel lists:** in **Live Channels → Channels** (or VOD, or Series), select items, open the bulk actions, and choose **Add to Custom Playlist**. You can put them straight into a custom group.
+- **From the channel lists:** in **Library → Live TV** (or VOD, or Series), select items, open the bulk actions, and choose **Add to Custom Playlist**. You can put them straight into a custom group.
 - **From the Custom Playlist:** on its **Channels**, **VOD**, or **Series** tab, choose **Attach** and search for items.
 - **Automatically after each sync:** in a source playlist's **Processing** tab, add an **Auto-Add to Custom Playlist** rule. It keeps chosen groups in the Custom Playlist, including channels the provider adds later. See [Auto-Add rules](#auto-add-rules).
 
@@ -65,8 +65,8 @@ To re-sort or renumber automatically after each sync, add **Processing Configs**
 | **General** | Name, user agent, short URLs, and the unique identifier used in its URLs |
 | **Auth** | [Playlist Auths](playlist-auth) and the [default login](playlist-auth#default-login) |
 | **Processing** | Processing Configs (above) |
-| **Output** | The same output options as a regular playlist: output types, numbering, VOD and series in M3U, placeholder guides, the proxy, connection limits, and transcoding. See [Playlists](playlists#output). |
-| **DVR**, **Requests**, **AIOStreams** | The [DVR](/docs/integrations/dvr_integration), [content requests](/docs/integrations/arrs_integration), and [AIOStreams](/docs/integrations/aiostreams_integration) for this lineup |
+| **Output** | The same output options as a source: output types, numbering, VOD and series in M3U, placeholder guides, the proxy, connection limits, and transcoding. See [Sources](playlists#output). |
+| **DVR**, **Requests**, **AIOStreams** | The [DVR](../integrations/dvr_integration.md), [content requests](../integrations/arrs_integration.md), and [AIOStreams](../integrations/aiostreams_integration.md) for this lineup |
 
 **Available Streams** on a Custom Playlist only limits custom channels you created in it; other channels follow their source playlist's limits.
 
@@ -74,7 +74,7 @@ To re-sort or renumber automatically after each sync, add **Processing Configs**
 
 ## Manage it from a script
 
-Custom Playlists have their own API, using a token from **Tools → API Tokens** (sent as `Authorization: Bearer <token>`). Find a Custom Playlist's UUID with `GET /user/playlists`.
+Custom Playlists have their own API, using a token from **API Tokens** (in the account menu at the bottom of the sidebar) (sent as `Authorization: Bearer <token>`). Find a Custom Playlist's UUID with `GET /user/playlists`.
 
 | Method | Endpoint | Does |
 |---|---|---|

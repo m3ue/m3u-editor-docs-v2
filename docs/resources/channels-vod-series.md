@@ -24,9 +24,9 @@ Your changes are kept separately from what the provider sends, so syncing never 
 
 ## Choose what's included
 
-Only **enabled** items appear in your outputs, and new imports start disabled unless you've changed that in the playlist's [Auto-Enable Settings](playlists#processing).
+Only **enabled** items appear in your outputs, and new imports start disabled unless you've changed that in the source's [Auto-Enable Settings](playlists#processing).
 
-The quickest way to build a lineup is by group. In **Live Channels → Groups**:
+The quickest way to build a lineup is by group. In **Library → Live TV → Groups**:
 
 - **Enable group channels** or **Disable group channels** switches a whole group on or off.
 - **Auto Enable New Channels** on a group enables channels the provider adds to it later. *(v0.13.4+)* It matches on the provider's group name, so it keeps working after you rename the group.
@@ -35,7 +35,7 @@ The quickest way to build a lineup is by group. In **Live Channels → Groups**:
 VOD groups and series categories work the same way.
 
 :::tip The Easy Editor
-**Playlist → Easy Editor** puts it all on one screen: pick a playlist, switch between **Live** and **VOD**, and the groups are listed on the left with the selected group's channels on the right. Enable, edit, and sort both, and drag channels onto another group to move them.
+**Library → Easy Editor** puts it all on one screen: pick a playlist, switch between **Live** and **VOD**, and the groups are listed on the left with the selected group's channels on the right. Enable, edit, and sort both, and drag channels onto another group to move them.
 :::
 
 ## Edit a channel
@@ -47,19 +47,19 @@ Open a channel to change it. Leave a field empty to keep the provider's value.
 | **Title**, **Name** | Rename the channel. The title is what players show. |
 | **Channel No.** | Set the channel number. *(v0.13.4+)* Over-the-air sub-channels like `5.1` work too, and are kept when a provider sends them in `tvg-chno`. The Xtream API reports only the whole number (`5`), since Xtream players expect an integer. |
 | **Group** | Move it to another group. |
-| **Logo Override** | Use a different logo. Upload logos under **Tools → Assets**. |
+| **Logo Override** | Use a different logo. Upload logos under **System → Assets**. |
 | **URL Override** | Play a different stream URL. |
 | **EPG Channel** | Choose its guide data by hand. See [EPGs](epg-setup#map-guide-data-to-channels). |
 | **Time Shift** | How many hours of [catch-up](#catch-up) the channel has. `0` turns catch-up off for it. |
 | **EPG Shift** | Move the channel's guide earlier or later by a number of hours, when the provider's guide times are off. *(v0.13.5+)* It applies to the Xtream API guide too, not only the XMLTV file. |
-| **Failover Channels** | Other channels to try, in order, when this one fails. Failover needs the [proxy](/docs/proxy/failover). |
+| **Failover Channels** | Other channels to try, in order, when this one fails. Failover needs the [proxy](../proxy/failover.md). |
 | **TVG Type** | Override the channel's stream type. See [Stream type](#stream-type). |
 
 The **Play** button on each row opens the in-app player, which is handy for checking a stream before your players see it.
 
 *(v0.14.9+)* To keep large tables fast, the **Live Channels** and **VOD Channels** tables hide some rarely used editable columns by default, such as **ID**, **Title**, **URL**, **Time Shift**, **EPG Shift**, **Preferred Icon**, and the merge, probe, and EPG mapping toggles. Turn them back on from the table's column toggle. Column choices you saved before keep working.
 
-To add a stream your provider doesn't have, choose **Create Custom Channel** on a Custom Playlist's **Channels** tab, or create one in **Live Channels → Channels** and assign it to a playlist.
+To add a stream your provider doesn't have, choose **Create Custom Channel** on a Custom Playlist's **Channels** tab, or create one in **Library → Live TV** and assign it to a playlist.
 
 ## Change many at once
 
@@ -69,15 +69,15 @@ Select rows, then open **Bulk channel actions** (or **Bulk VOD actions**, **Bulk
 |---|---|
 | **Playlist & Groups** | **Add to Custom Playlist**, **Move to Group**, **Renumber Channels** |
 | **Logo** | Choose channel or EPG logos, set a logo override, refresh cached logos |
-| **EPG** | **Map EPG to selected**, **Undo EPG Map**, turn EPG mapping on or off, set an [AED profile](/docs/advanced/advanced-epg-dummies), **Set Timeshift**, **Set EPG shift**, *(v0.14.8+)* **Set TVG ID** |
+| **EPG** | **Map EPG to selected**, **Undo EPG Map**, turn EPG mapping on or off, set an [AED profile](../advanced/advanced-epg-dummies.md), **Set Timeshift**, **Set EPG shift**, *(v0.14.8+)* **Set TVG ID** |
 | **Find & Replace** | Rename with plain text or regex, and **Undo Find & Replace** |
 | **Streaming** | **Set Stream Profile** for transcoding, *(v0.14.8+)* **Set TVG Type**, turn merging on or off, **Add as failover** |
-| **Probing** | Turn [stream probing](/docs/advanced/stream-probing) on or off, or **Probe Streams** now |
+| **Probing** | Turn [stream probing](../advanced/stream-probing.md) on or off, or **Probe Streams** now |
 | **Enable / Disable** | **Enable selected**, **Disable selected** |
 
 **Set TVG ID** and **Set TVG Type** set the override on every selected channel. Leave the value empty to clear it and go back to the provider's. *(v0.14.8+)* Bulk actions run on just the selected IDs, so selecting every channel in a very large playlist no longer slows the page down or runs out of memory.
 
-To make the same change after every sync, set it up in the playlist instead: **Find & Replace Rules**, **Auto Enable/Disable Rules**, and **Sort Alpha Configs** under its [Processing tab](playlists#processing).
+To make the same change after every sync, set it up in the source instead: **Find & Replace Rules**, **Auto Enable/Disable Rules**, and **Sort Alpha Configs** under its [Processing tab](playlists#processing).
 
 ## Stream type
 
@@ -107,13 +107,13 @@ Your players reach catch-up through M3U Editor, not the provider, so it works wi
 | Change a channel's archive length | Edit its **Time Shift**, or use **Set Timeshift** on a selection. `0` turns catch-up off. |
 | Borrow catch-up from another channel | *(v0.14.6+)* Set **Catchup Channel** on the channel's edit form, for example to give an FHD channel without catch-up the replays of its HD version. Live playback still uses the channel's own stream; only catch-up comes from the linked channel. You can pick any of your live channels that has catch-up, and the link takes priority over the **Catchup Source** and catch-up failovers. If the channel has no archive length of its own, it uses the linked channel's. |
 | Hide catch-up from players | Turn on **Disable catch-up** in the playlist's **Output** tab, for providers whose catch-up doesn't work. |
-| Change the length reported when the provider gives none | Set `DEFAULT_EPG_CATCHUP_DAYS` (default `7`). See [Environment Variables](/docs/advanced/environment-variables). |
+| Change the length reported when the provider gives none | Set `DEFAULT_EPG_CATCHUP_DAYS` (default `7`). See [Environment Variables](../advanced/environment-variables.md). |
 
-In [M3U TV](/docs/m3u-tv/guide-and-playback#catchup-replay), past programmes on these channels show **REPLAY**.
+In [M3U TV](../m3u-tv/guide-and-playback.md#catchup-replay), past programmes on these channels show **REPLAY**.
 
 ## Groups and categories
 
-Groups can be sorted (**Sort Alpha**), renumbered (**Renumber This Group**), given a transcoding profile (**Set Stream Profile**), or given an [AED profile](/docs/advanced/advanced-epg-dummies) for placeholder guide data.
+Groups can be sorted (**Sort Alpha**), renumbered (**Renumber This Group**), given a transcoding profile (**Set Stream Profile**), or given an [AED profile](../advanced/advanced-epg-dummies.md) for placeholder guide data.
 
 To put a group's channels in your own order, open the group and choose **Sort**, then drag the rows. *(v0.14.8+)* Large groups stay split into pages while you sort, and each page keeps its place: dragging rows on one page swaps their positions without moving channels on other pages.
 
@@ -126,9 +126,9 @@ Movies and series need a little more setup than live channels, because their det
 | Action | What it does |
 |---|---|
 | **Fetch Provider Metadata** | Gets details and, for series, the episode list from your provider. Xtream players fetch these on demand when someone opens a series, but `.strm` files and series in the M3U output need them fetched first. |
-| **Fetch TMDB Metadata** | Looks up TMDB IDs, ratings, and artwork. Needed for [media server sources](playlists#media-server-sources), [Dynamic Groups](/docs/integrations/tmdb_integration#dynamic-groups), and caching. See [TMDB Integration](/docs/integrations/tmdb_integration). |
-| **Sync .strm files** | Writes [`.strm` files](/docs/advanced/strm-files) so a media server can add them to its library. |
-| **Cache Now** | Downloads the file so it plays from your server. See [Cached Content](/docs/advanced/cached-content). |
+| **Fetch TMDB Metadata** | Looks up TMDB IDs, ratings, and artwork. Needed for [media server sources](playlists#media-server-sources), [Dynamic Groups](../integrations/tmdb_integration.md#dynamic-groups), and caching. See [TMDB Integration](../integrations/tmdb_integration.md). |
+| **Sync .strm files** | Writes [`.strm` files](../advanced/strm-files.md) so a media server can add them to its library. |
+| **Cache Now** | Downloads the file so it plays from your server. See [Cached Content](../advanced/cached-content.md). |
 
 Both fetches only include **enabled** items. To run them after every sync, turn on **Fetch metadata** under the playlist's **VOD Processing** and **Series Processing**.
 

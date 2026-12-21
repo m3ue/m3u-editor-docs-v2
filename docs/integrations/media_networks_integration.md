@@ -13,13 +13,13 @@ import { Steps, Step } from '@site/src/components/Steps';
 
 # Networks
 
-A Network is a live TV channel made from your own library: a classic sitcom channel that plays episodes around the clock, or a movie channel that loops through a collection. M3U Editor builds the schedule and guide, and [M3U Proxy](/docs/proxy/overview) broadcasts it like a real channel.
+A Network is a live TV channel made from your own library: a classic sitcom channel that plays episodes around the clock, or a movie channel that loops through a collection. M3U Editor builds the schedule and guide, and [M3U Proxy](../proxy/overview.md) broadcasts it like a real channel.
 
-You need a [media server integration](emby_integration_settings) with its content synced, and the proxy set up. For transcoding, a [separate proxy container with hardware acceleration](/docs/proxy/hardware-acceleration) helps a lot.
+You need a [media server integration](emby_integration_settings) with its content synced, and the proxy set up. For transcoding, a [separate proxy container with hardware acceleration](../proxy/hardware-acceleration.md) helps a lot.
 
 ## Create a network
 
-Go to **Integrations → Networks** and choose **New network**. The wizard has four steps:
+Go to **Publish → Networks** and choose **New network**. The wizard has four steps:
 
 <Steps>
 <Step title="Media Server">
@@ -86,7 +86,7 @@ Start and stop it with **Start Broadcast** and **Stop Broadcast**. The **Broadca
 
 ## Watch it
 
-A network's **Stream Output** and **EPG Output** tabs list its URLs. Most people use the **Output Playlist** instead: it carries all its networks as live channels, with their guide, through the usual [playlist outputs](/docs/client_configuration). Each media server integration's **Networks** tab also has a playlist and guide URL covering every network built from that server. *(v0.13.5+)* The Output Playlist can also be a source in a [Merged Playlist](/docs/resources/merged-playlist), to serve your networks alongside a provider's channels under one login.
+A network's **Stream Output** and **EPG Output** tabs list its URLs. Most people use the **Output Playlist** instead: it carries all its networks as live channels, with their guide, through the usual [playlist outputs](../client_configuration.md). Each media server integration's **Networks** tab also has a playlist and guide URL covering every network built from that server. *(v0.13.5+)* The Output Playlist can also be a source in a [Merged Playlist](../resources/merged-playlist.md), to serve your networks alongside a provider's channels under one login.
 
 :::tip Broadcast segments in memory
 The proxy writes broadcast segments to `HLS_BROADCAST_DIR` (by default `/tmp/m3u-proxy-broadcasts`). Mounting a `tmpfs` there keeps them in RAM, which is faster and spares your disk. Allow roughly 50 to 200 MB per running network.
@@ -96,6 +96,6 @@ The proxy writes broadcast segments to `HLS_BROADCAST_DIR` (by default `/tmp/m3u
 
 | Problem | What to check |
 |---|---|
-| The network won't start | It has content and a generated schedule, and **Settings → Proxy → Test connection** succeeds. The proxy needs to reach the editor's **Resolver URL**; see [M3U Proxy Setup](/docs/deployment/m3u-proxy-integration#settings-that-affect-the-connection). |
+| The network won't start | It has content and a generated schedule, and **Settings → Proxy → Test connection** succeeds. The proxy needs to reach the editor's **Resolver URL**; see [M3U Proxy Setup](../deployment/m3u-proxy-integration.md#settings-that-affect-the-connection). |
 | It plays but stutters | Transcoding is too much for the CPU. Use hardware acceleration, a lower bitrate, or **Direct** mode. |
 | The guide is empty | Choose **Generate Schedule**, then refresh the guide in your player. |

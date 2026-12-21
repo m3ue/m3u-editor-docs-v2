@@ -1,0 +1,12 @@
+{
+  "label": "Integrations",
+  "position": 8,
+  "description": "TMDB, the DVR, media servers, Sonarr and Radarr, and more.",
+  "customProps": {
+    "icon": "hub"
+  },
+  "link": {
+    "type": "generated-index",
+    "description": "Connect TMDB, your media servers, Sonarr and Radarr, and AIOStreams, record live TV, and build your own channels."
+  }
+}

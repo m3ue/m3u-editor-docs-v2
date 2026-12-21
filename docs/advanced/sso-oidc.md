@@ -106,33 +106,32 @@ If you protect everything at the domain root with forward auth, **Xtream API, m3
 
 ### Recommended: Allowlist admin paths only
 
-The only browser-session UI in M3U Editor is the Filament admin panel. Everything else is designed to be publicly reachable, with its own credential check (path/query string for Xtream and m3u, Sanctum or JWT Bearer tokens for the API).
+The only browser-session UI in M3U Editor is its web interface. Everything else is designed to be publicly reachable, with its own credential check (path/query string for Xtream and m3u, Sanctum or JWT Bearer tokens for the API).
 
 Configure your forward-auth proxy to **require SSO only on these paths**, and let everything else through:
 
 <details>
 <summary>Paths that need SSO</summary>
 
+*(v1.0.0+)* The 1.x interface's pages and the routes they call:
+
 | Path pattern | Notes |
 |---|---|
-| `/login` | Filament login (or whatever you set `app.login_path` to) |
-| `/livewire/*`, `/filament/*` | Livewire / Filament SPA endpoints |
-| `/horizon/*` | Queue dashboard |
-| `/profile`, `/notifications` | User profile and notifications |
-| `/playlists*`, `/custom-playlists*`, `/merged-playlists*`, `/playlist-aliases*`, `/playlist-viewers*`, `/playlist-auths*` | Playlist resources |
-| `/channels*`, `/groups*`, `/series*`, `/categories*`, `/vods*`, `/vod-groups*` | Content resources |
-| `/epgs*`, `/merged-epgs*`, `/epg-channels*`, `/epg-maps*` | EPG resources (note: this overlaps with the public `/epgs/<uuid>/epg.xml`; see below) |
-| `/networks*`, `/media-server-integrations*` | Integrations |
-| `/users*`, `/personal-access-tokens*`, `/assets*`, `/post-processes*`, `/plugins*`, `/plugin-install-reviews*` | Admin/tools |
-| `/preferences`, `/log-viewer`, `/release-logs`, `/backups`, `/m3u-proxy-stream-monitor`, `/plugins-dashboard`, `/create-plugin`, `/stream-file-settings*`, `/channel-scrubbers*`, `/stream-profiles*` | Admin pages |
-| `/admin/*` | Internal admin endpoints |
+| `/`, `/dashboard`, `/login`, `/logout`, `/two-factor-challenge`, `/auth/*` | The dashboard and sign-in (or whatever you set `LOGIN_PATH` to) |
+| `/profile`, `/personal-access-tokens*`, `/notifications*`, `/user/*`, `/external-ip`, `/live-status`, `/table-preferences*`, `/lang/*`, `/broadcasting/*` | Your account, and the routes every page calls |
+| `/playlists*`, `/custom-playlists*`, `/merged-playlists*`, `/aliases*`, `/playlist-viewers*`, `/playlist-auths*`, `/networks*`, `/sports-games*` | Sources and publishing |
+| `/channels*`, `/groups*`, `/vods*`, `/vod-groups*`, `/vod-dynamic-groups*`, `/series*`, `/categories*`, `/series-dynamic-groups*`, `/dynamic-groups*`, `/episodes*`, `/easy-editor*`, `/actor-filmography*`, `/cached-downloads*`, `/download-queue*` | The library |
+| `/epgs*`, `/merged-epgs*`, `/epg-channels*`, `/epg-maps*`, `/aed-profiles*`, `/dvr-recordings*`, `/dvr-recording-rules*`, `/browse-shows*` | Guide and DVR (see the overlap note below) |
+| `/media-server-integrations*`, `/m3u-proxy-stream-monitor*`, `/stream-profiles*`, `/stream-file-settings*`, `/watch-history*`, `/watch-history-integrations*`, `/watch-progress*`, `/player/*` | Media servers and streaming |
+| `/post-processes*`, `/channel-scrubbers*`, `/assets*`, `/plugins*`, `/log-viewer*`, `/release-logs*`, `/queue-monitor*`, `/laravel-horizon*`, `/system-health*`, `/backups*`, `/users*`, `/impersonate*`, `/devices*`, `/settings*` | System and administration |
+| `/copilot*`, `/cron-helper*`, `/regex-tester*`, `/asset-picker*`, `/tmdb/*`, `/docs/api*` | Helpers the forms call, and the API docs |
 
 </details>
 
 This approach is forward-compatible: when M3U Editor adds new public routes in future releases, your SSO config keeps working without updates.
 
 :::tip
-There's an awkward overlap: the **public** EPG file route `/epgs/<uuid>/epg.xml` and the **admin** EPG resource pages both start with `/epgs`. If your proxy can't distinguish, allowlist only `/epgs/<uuid>/epg.xml` (matching the UUID shape) for public access, or restrict the admin match to exact paths like `/epgs`, `/epgs/create`, `/epgs/{id}/edit`.
+A few prefixes are shared by a public route and an interface page: the **public** EPG file `/epgs/<uuid>/epg.xml` and the guide pages under `/epgs`, the Xtream series streams `/series/<username>/<password>/<id>` and the Series pages, and the token API under `/api` beside the interface's own calls there. If your proxy can't tell them apart, match the public shapes (a UUID, or a username and password) and let those through.
 :::
 
 ### Alternative: Block-by-default with exclusions
@@ -169,9 +168,7 @@ If your proxy can only run in "protect everything, exclude these paths" mode, he
 - `/network/<network>/epg.xml`, `/network/<network>/epg.xml.gz`
 - `/network/<network>/stream.<ts|mp4|mkv|avi|webm|mov>`
 - `/network/<network>/now-playing`
-- `/network/<network>/live.m3u8`, `/network/<network>/live*.ts`
-- `/networks/<user>/playlist.m3u`, `/networks/<user>/epg.xml`
-- `/media-integration/<id>/networks/playlist.m3u`, `/media-integration/<id>/networks/epg.xml`
+- `/network/<network>/live.m3u8`, `/network/<network>/live*.ts`, `/network/<network>/hls-variant/*`
 
 #### Media proxies
 
@@ -179,6 +176,9 @@ If your proxy can only run in "protect everything, exclude these paths" mode, he
 - `/media-server/<id>/stream/<itemId>.<container>`
 - `/local-media/<id>/stream/<item>`
 - `/webdav-media/<id>/stream/<item>`
+- `/aiostreams-media/<id>/<kind>/<item>/stream`, `/<user>/<pass>/aiostreams/*`
+- `/cached-content/<user>/<pass>/<file>`
+- `/dvr/<user>/<pass>/*`, `/dvr/signed/*` (DVR recordings and live recordings)
 
 #### Logos and images
 
@@ -192,7 +192,9 @@ These use Sanctum or JWT Bearer tokens, not browser sessions, so they need to be
 
 - `/api/*` (in-app watch-progress, m3u-proxy webhooks, EPG API, JWT login)
 - `/user/*`, `/channel/*`, `/group/*`, `/playlist/<uuid>/stats`, `/playlist/<uuid>/merge-channels`, `/proxy/status`, `/proxy/streams/active` (Sanctum-protected, **at the root, not under `/api/`**)
-- `/accounts/token`, `/accounts/token/refresh`, `/channels/*`, `/vod/*` (Dispatcharr-compatible JWT routes used by the emby-xtream plugin)
+- `/api/accounts/token`, `/api/accounts/token/refresh`, `/api/channels/*`, `/api/vod/*` (Dispatcharr-compatible JWT routes used by the emby-xtream plugin)
+- `/api/tv/<user>/<pass>/*` (M3U TV's notifications, push, and log uploads), `/api/device/*` (M3U TV device pairing)
+- `/recordings*`, `/series-rules*` (the DVR API)
 
 #### Other public
 
@@ -202,6 +204,8 @@ These use Sanctum or JWT Bearer tokens, not browser sessions, so they need to be
 - `/auth/oidc/redirect`, `/auth/oidc/callback` (the SSO endpoints themselves)
 - `/playlist/<uuid>/sync`, `/epg/<uuid>/sync` (rate-limited refresh triggers)
 - `/app`, `/apps` (Reverb websocket, if proxied through the same hostname)
+- `/m3u-tv`, `/m3u-tv/*` (the [M3U TV web app](../m3u-tv/overview.md), if installed)
+- `/playlist/v/<uuid>/*` (redirects to the M3U TV web app, which replaced 0.x's guest playlist viewer)
 
 </details>
 
