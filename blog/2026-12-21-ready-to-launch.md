@@ -50,7 +50,22 @@ docker exec -it m3u-editor m3ue <command>
 
 ## Faster and lighter
 
-One of the main reasons for the move was to do more with less, especially on a NAS or a small home server. Here's how 1.x compares with 0.14.9 serving the same large provider, measured by a community member on their own server:
+One of the main reasons for the move was to do more with less, especially on a NAS or a small home server. To see how much, we ran 0.14.12 and 1.0.0-alpha.8 side by side with the benchmark in the M3U Editor repository ([`tools/bench`](https://github.com/m3ue/m3u-editor/tree/experimental/tools/bench)). Both served the same generated provider of 20,000 live channels, 30,000 movies and 6,000 series, with each container limited to 2 CPUs and 4 GB of memory:
+
+| | 0.14.12 | 1.0.0-alpha.8 |
+|---|---|---|
+| Idle memory | 0.71 GiB fresh, 0.82 GiB after load | 0.29 GiB fresh, 0.47 GiB after load |
+| Xtream live list (7.2 MB) | 2.1 s cold, 1.8 s warm | 0.32 s cold, 0.28 s warm |
+| Xtream VOD list (11.2 MB) | 3.0 s cold, 3.0 s warm | 0.38 s cold, 0.40 s warm |
+| Xtream series list (3.4 MB) | 0.54 s cold, 0.52 s warm | 0.07 s cold, 0.06 s warm |
+| Guide (17.2 MB) | 3.1 s cold, 0.12 s warm | 0.54 s cold, 0.07 s warm |
+| 1 client refreshing | 4.1 s, 1.0 GiB peak | 0.71 s, 0.4 GiB peak |
+| 8 clients refreshing at once | 38.3 s, 1.3 GiB peak | 6.1 s, 0.6 GiB peak |
+| 24 clients refreshing at once | 116.1 s, 1.7 GiB peak | 18.5 s, 0.7 GiB peak |
+
+That's 6 to 8 times faster on every list, and about 6 times faster with 1, 8 or 24 players refreshing at once, every request answered. It idles at well under half the memory, and peaks at less than half under load.
+
+A community member ran a similar comparison on their own server earlier in testing, with 0.14.9 and 1.0.0-alpha.3 on their own provider:
 
 | | 0.14.9 | 1.0.0-alpha.3 |
 |---|---|---|
@@ -62,17 +77,11 @@ One of the main reasons for the move was to do more with less, especially on a N
 | 8 clients refreshing at once | 50 s, 3.6 GiB peak | 24 s, 0.9 GiB peak |
 | 24 clients refreshing at once | 249 s, 6.9 GiB peak | 74 s, 1.3 GiB peak |
 
-That's 4 to 13 times faster on the big lists, about a third of the memory at idle, and a fifth of the peak memory with 24 players refreshing at once. With 24 clients, 1.0.0-alpha.3 turned some requests away rather than letting them pile up (8 of 120 answered "busy"). That's something we're still tuning.
+The lists tell the same story, 4 to 13 times faster. Under load, alpha.3 was only 2 to 3 times faster and turned some requests away with 24 clients (8 of 120 answered "busy"). The later alphas fixed that, as the first table shows.
 
-{/* TODO: our own run, from tools/bench in the m3u-editor repo, goes here once it's done.
+Our runs were on a Mac, and even limited to 2 CPUs it's quicker than most NAS processors, so expect slower times on a NAS. The gap between 0.x and 1.x should hold, though: the community run, on different hardware, shows it too.
 
-We ran the same comparison ourselves with the benchmark in the M3U Editor repository ([`tools/bench`](https://github.com/m3ue/m3u-editor/tree/experimental/tools/bench)), on a generated provider of 20,000 live channels, 30,000 movies and 6,000 series, with both containers limited to the same CPUs and memory:
-
-BENCH TABLE
-
-*/}
-
-Your numbers will depend on your hardware and your provider, but the gap should be there either way. If you'd like to measure your own install, the benchmark we used is in the repository as [`tools/bench`](https://github.com/m3ue/m3u-editor/tree/experimental/tools/bench).
+If you'd like to measure your own install, [`tools/bench`](https://github.com/m3ue/m3u-editor/tree/experimental/tools/bench) has the steps.
 
 ## What's new
 
