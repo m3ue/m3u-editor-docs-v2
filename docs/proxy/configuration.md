@@ -23,7 +23,7 @@ Many behaviors can also be set per playlist in M3U Editor (like Strict Live TS a
 | `API_TOKEN` | Not set | The token M3U Editor uses to reach the proxy. Must match the editor's `M3U_PROXY_TOKEN`. When set, management endpoints require it. See [API Reference](api-reference#authentication). |
 | `ROOT_PATH` | `/m3u-proxy` | The path the proxy is served under. Leave it as is with M3U Editor. Set it empty to serve at `/`. |
 | `LOG_LEVEL` | `error` | `debug`, `info`, `warning`, or `error`. The compose files use `INFO`. |
-| `LOG_ANONYMIZE` | `true` | Hide credentials and addresses in the logs. |
+| `LOG_ANONYMIZE` | `true` | Hide credentials and addresses in the logs. *(v0.6.0+)* This also covers the provider address inside the proxy's own playlist and segment links in the access log. |
 | `LOG_DIR`, `LOG_FILE` | `logs`, `m3u-proxy.log` | Where the log file is written. |
 | `TEMP_DIR` | `/tmp/m3u-proxy-streams` | Working folder for temporary stream files. |
 | `DOCS_URL`, `REDOC_URL`, `OPENAPI_URL` | `/docs`, `/redoc`, `/openapi.json` | Where the interactive API docs are served. |
@@ -40,7 +40,8 @@ Many behaviors can also be set per playlist in M3U Editor (like Strict Live TS a
 | `SHARED_STREAM_GRACE` | `3` | Seconds a shared transcoding process keeps running after the last viewer leaves. |
 | `PRIMARY_HANDOFF_WAIT_SECONDS` | `2.0` | *(v0.4.31+)* When the viewer holding a shared live connection leaves, how long the next viewer waits to take it over before opening a new one. A new connection uses another provider slot and usually replays the last 10 to 20 seconds. |
 | `PRIMARY_STALL_SECONDS` | `2.0` | *(v0.5.3+)* When the viewer holding a shared live connection stops reading (for example, it's paused) while others share it, how long before the proxy keeps reading for the others without it. The paused viewer resumes from the most recent data the proxy kept (about 16 MB). This keeps a paused viewer from stalling other viewers and [DVR recordings](../integrations/dvr_integration.md). `0` turns it off. A stream with only one viewer is unaffected. |
-| `VOD_READ_TIMEOUT`, `VOD_WRITE_TIMEOUT` | `3600.0` | Seconds a movie or episode connection can sit idle, so viewers can pause. |
+| `VOD_READ_TIMEOUT`, `VOD_WRITE_TIMEOUT` | `3600.0` | Seconds the proxy waits on the provider during a movie or episode. They don't keep a paused viewer's connection open: see `VOD_PAUSE_GRACE_SECONDS`. |
+| `VOD_PAUSE_GRACE_SECONDS` | `0` | *(v0.6.0+)* How long a movie or episode keeps its connection while the player has stopped reading, because it's paused or its buffer is full. Without it, cleanup can close that connection after about 15 seconds, and the player has to reconnect when it resumes. A viewer who leaves is still released right away. `0` turns it off. |
 | `LIVE_TV_WRITE_TIMEOUT` | `1800.0` | Seconds a live connection can wait on a slow viewer. |
 | `ENABLE_CONNECTION_IDLE_MONITORING` | `true` | Log connections that stay idle for a long time. |
 | `CONNECTION_IDLE_ALERT_THRESHOLD`, `CONNECTION_IDLE_ERROR_THRESHOLD` | `600`, `1800` | Seconds before an idle connection logs a warning, and an error. |
@@ -114,6 +115,7 @@ See [Strict Live TS](strict-live-ts).
 | `STRICT_LIVE_TS_OVERLAP_SIGNATURE_SIZE` | `16384` | Bytes already sent that are used to find where to resume. |
 | `STRICT_LIVE_TS_OVERLAP_MAX_SEARCH_SIZE` | `67108864` | Most bytes held from the new connection while searching (64 MB). *(v0.5.4+; was 8 MB)* Some providers resend 30 to 40 seconds (20 MB or more) after a reconnect. The memory is only used while a search runs. |
 | `STRICT_LIVE_TS_OVERLAP_MAX_WAIT` | `10` | Most seconds to search before sending the data unchanged. *(v0.5.4+; was 0.5)* The proxy stops sooner when it can tell the resent part can't be matched in time. |
+| `STRICT_LIVE_TS_FAILOVER_OVERLAP_TRIM` | `false` | *(v0.6.0+)* Also trim the replay after a failover to another account of the same provider. Uses the limits above. See [Strict Live TS](strict-live-ts#trimming-after-a-failover). |
 
 ## Sticky sessions
 

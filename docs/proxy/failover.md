@@ -60,6 +60,8 @@ By default, the proxy is given the list of backups and tries them in order. With
 - playlists at their connection limit
 - playlists marked as failing (below)
 
+*(Proxy v0.6.0+)* After a smart failover, the stream counts against the connection limit of the playlist or account it switched to, not the one it left.
+
 This is most useful when backups are spread across several providers or accounts. Set it up in **Settings → Proxy → Failover & Recovery**:
 
 | Setting | What it does |

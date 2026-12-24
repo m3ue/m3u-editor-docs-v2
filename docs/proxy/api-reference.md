@@ -23,7 +23,7 @@ curl "http://m3u-proxy:38085/health?api_token=your-token"
 
 A missing or wrong token gets a `401` response. In M3U Editor, **Settings → Proxy → API key** shows the token in use.
 
-Endpoints that serve video to players never need the token: `/stream/{id}`, `/hls/{id}/...`, `/dash/{id}/...`, and broadcast playlists and segments. Instead, the proxy signs every URL it writes into a playlist or manifest, and the segment routes refuse any URL it didn't sign, so they can't be used to fetch other addresses or files. *(v0.5.0+)* Each signature is also tied to the stream that issued it, so a URL from one stream's playlist can't be replayed through another stream, which may send different headers upstream. The `?url=` parameter, which starts a stream from a URL you pass in, needs a signed URL or the token.
+Endpoints that serve video to players never need the token: `/stream/{id}`, `/hls/{id}/...`, `/dash/{id}/...`, and broadcast playlists and segments. Instead, the proxy signs every URL it writes into a playlist or manifest, and the segment routes refuse any URL it didn't sign, so they can't be used to fetch other addresses or files. *(v0.5.0+)* Each signature is also tied to the stream that issued it, so a URL from one stream's playlist can't be replayed through another stream, which may send different headers upstream. *(v0.6.0+)* Encryption key URLs in HLS playlists are signed the same way and served from `/hls/{id}/key`. The `?url=` parameter, which starts a stream from a URL you pass in, needs a signed URL or the token.
 
 The signing key comes from `API_TOKEN`, and signed URLs are visible to anyone who can load a playlist, so use a long random token (`openssl rand -hex 32`), not a word or `changeme`.
 

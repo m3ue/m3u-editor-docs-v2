@@ -86,6 +86,7 @@ Either way, each player (its IP address and login) holds one slot at a time: a n
 
 - Viewers watching the same channel share one connection, so ten people watching one game use one account slot.
 - **Stop oldest stream when limit reached** in **Settings → Proxy** frees a slot for a new stream when every account is full.
+- *(Proxy v0.6.0+)* With [Strict Live TS](../proxy/strict-live-ts.md) on, set `STRICT_LIVE_TS_FAILOVER_OVERLAP_TRIM=true` on the proxy so switching a stream to another account doesn't make playback jump back a few seconds. See [Trimming after a failover](../proxy/strict-live-ts.md#trimming-after-a-failover).
 - Set the proxy's **Resolver URL** in **Settings → Proxy**. Pooled accounts use it to keep their stream counts accurate. See [M3U Proxy Setup](/docs/deployment/m3u-proxy-integration#settings-that-affect-the-connection).
 
 ## Troubleshooting

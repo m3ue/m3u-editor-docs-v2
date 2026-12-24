@@ -42,6 +42,14 @@ To turn it on for every live TS stream instead, set `STRICT_LIVE_TS=true` on the
 | `STRICT_LIVE_TS_CIRCUIT_BREAKER_TIMEOUT` | `2` | Seconds without data before the source is marked bad. |
 | `STRICT_LIVE_TS_CIRCUIT_BREAKER_COOLDOWN` | `60` | Seconds a bad source is avoided. |
 | `STRICT_LIVE_TS_OVERLAP_TRIM` | `true` | Trim the replay after a reconnect. |
+| `STRICT_LIVE_TS_FAILOVER_OVERLAP_TRIM` | `false` | *(v0.6.0+)* Trim the replay after a failover too. See below. |
+
+## Trimming after a failover
+
+*(Proxy v0.6.0+)* When a stream [fails over](failover) to another account of the same provider, such as another account in a [Provider Profile](../advanced/playlist-pooled_providers.md), the new connection often starts a few seconds behind what the player already has, so playback jumps back. Set `STRICT_LIVE_TS_FAILOVER_OVERLAP_TRIM=true` on the proxy to trim that replay as well, the same way as after a reconnect. It applies to every failover, including one started from the API.
+
+- It uses the same search limits as a reconnect (64 MB and 10 seconds). When the backup is a different provider, or replays more than that, the proxy sends it unchanged, as it would without this setting.
+- While it searches, the proxy holds the backup's data back, so a search that runs to its limit can drain the player's buffer. That's why it's off by default.
 
 ## Troubleshooting
 
@@ -50,4 +58,5 @@ To turn it on for every live TS stream instead, set `STRICT_LIVE_TS=true` on the
 | Still buffering after tuning | A bigger pre-buffer: `STRICT_LIVE_TS_PREBUFFER_SIZE=524288`. |
 | Channel changes feel slow | A smaller pre-buffer: `131072`, and `STRICT_LIVE_TS_PREBUFFER_TIMEOUT=5`. |
 | It fails over too often | The provider pauses briefly now and then. Raise `STRICT_LIVE_TS_CIRCUIT_BREAKER_TIMEOUT` to 5. |
+| Playback jumps back after failing over to another account of the same provider | Set `STRICT_LIVE_TS_FAILOVER_OVERLAP_TRIM=true`. See [Trimming after a failover](#trimming-after-a-failover). |
 | It doesn't seem to apply | Strict mode only applies to live TS streams (a `.ts` address or a `/live/` path) that aren't transcoded. |

@@ -49,6 +49,6 @@ Use the same port and password as the Redis server. When the proxy shares a Redi
 <details>
 <summary>Running several proxy workers</summary>
 
-Redis also lets several proxy instances share their state. Give each a unique `WORKER_ID` (one is generated if you don't), point them at the same Redis server and database, and put a load balancer in front. Workers report in every `HEARTBEAT_INTERVAL` seconds (default 30). Most setups only need one proxy.
+Redis also lets several proxy instances share their state. Give each a unique `WORKER_ID` (one is generated if you don't), point them at the same Redis server and database, and put a load balancer in front. Workers report in every `HEARTBEAT_INTERVAL` seconds (default 30). *(v0.6.0+)* A worker also reports in as soon as it starts, and only one worker can claim a shared stream, so two workers don't start the same process. Most setups only need one proxy.
 
 </details>

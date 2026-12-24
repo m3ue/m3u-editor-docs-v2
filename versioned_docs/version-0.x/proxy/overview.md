@@ -44,9 +44,9 @@ The proxy works out each stream's type and delivers it the right way:
 | Stream | How it's delivered |
 |---|---|
 | **Live MPEG-TS** (`.ts`) | One provider connection per channel, shared with every viewer. When the viewer holding the connection leaves, another takes it over, so nobody else is interrupted. |
-| **HLS** (`.m3u8`) | The playlist is rewritten so segments come through the proxy, and viewers of the same channel share it. |
+| **HLS** (`.m3u8`) | The playlist is rewritten so segments come through the proxy, and viewers of the same channel share it. *(v0.6.0+)* Encrypted (AES-128) HLS works too: the decryption keys also come through the proxy, with the channel's request headers. Keys for DRM systems, such as FairPlay, are left for the player to fetch. |
 | **VOD** (movies and episodes) | Each viewer gets their own connection, so everyone can pause and seek on their own. |
-| **DASH** (`.mpd`) | The manifest and segments are passed through as they are. |
+| **DASH** (`.mpd`) | The manifest and segments are passed through as they are. *(v0.6.0+)* Manifests that set segment addresses at several levels, or give full segment addresses, also play through the proxy. |
 
 Streams aren't transcoded unless you ask for it, so by default the proxy passes the original stream through untouched. The connection closes as soon as the last viewer stops watching.
 
