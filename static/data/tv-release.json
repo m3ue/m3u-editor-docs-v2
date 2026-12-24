@@ -1,60 +1,48 @@
 {
-  "tag": "v1.4.0",
-  "url": "https://github.com/m3ue/m3u-tv/releases/tag/v1.4.0",
-  "publishedAt": "2026-12-02T16:06:13Z",
+  "tag": "v1.5.0",
+  "url": "https://github.com/m3ue/m3u-tv/releases/tag/v1.5.0",
+  "publishedAt": "2026-12-24T21:36:31Z",
   "assets": {
     "android.apk": {
-      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.4.0/m3u-tv-v1.4.0-android.apk",
-      "size": 178144948
-    },
-    "ios.ipa": {
-      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.4.0/m3u-tv-v1.4.0-ios.ipa",
-      "size": 30896883
+      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-android.apk",
+      "size": 176056904
     },
     "linux-amd64.deb": {
-      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.4.0/m3u-tv-v1.4.0-linux-amd64.deb",
-      "size": 59400152
+      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-linux-amd64.deb",
+      "size": 59695140
     },
     "linux-x86_64.AppImage": {
-      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.4.0/m3u-tv-v1.4.0-linux-x86_64.AppImage",
-      "size": 74893816
+      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-linux-x86_64.AppImage",
+      "size": 75467256
     },
     "linux-x86_64.AppImage.zsync": {
-      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.4.0/m3u-tv-v1.4.0-linux-x86_64.AppImage.zsync",
-      "size": 256231
+      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-linux-x86_64.AppImage.zsync",
+      "size": 258191
     },
     "linux-x86_64.flatpak": {
-      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.4.0/m3u-tv-v1.4.0-linux-x86_64.flatpak",
-      "size": 58856752
+      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-linux-x86_64.flatpak",
+      "size": 59334488
     },
     "linux.zip": {
-      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.4.0/m3u-tv-v1.4.0-linux.zip",
-      "size": 80813227
-    },
-    "macos.dmg": {
-      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.4.0/m3u-tv-v1.4.0-macos.dmg",
-      "size": 79694140
-    },
-    "tvos.ipa": {
-      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.4.0/m3u-tv-v1.4.0-tvos.ipa",
-      "size": 31094082
+      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-linux.zip",
+      "size": 81428522
     },
     "web.json": {
-      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.4.0/m3u-tv-v1.4.0-web.json",
+      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-web.json",
       "size": 260
     },
     "web.zip": {
-      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.4.0/m3u-tv-v1.4.0-web.zip",
-      "size": 19031303
+      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-web.zip",
+      "size": 19071419
     },
     "windows-setup.exe": {
-      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.4.0/m3u-tv-v1.4.0-windows-setup.exe",
-      "size": 49409924
+      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-windows-setup.exe",
+      "size": 49711557
     },
     "windows.zip": {
-      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.4.0/m3u-tv-v1.4.0-windows.zip",
-      "size": 68305990
+      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-windows.zip",
+      "size": 68752117
     }
   },
-  "fetchedAt": "2026-12-11T16:52:01.850Z"
+  "fetchedAt": "2026-12-24T22:09:15.394Z"
 }

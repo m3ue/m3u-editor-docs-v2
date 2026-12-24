@@ -1,50 +1,24 @@
 {
-  "tag": "v0.14.9",
-  "url": "https://github.com/m3ue/m3u-editor/releases/tag/v0.14.9",
-  "publishedAt": "2026-12-01T20:51:27Z",
-  "features": [
-    {
-      "text": "Prefetch upcoming episodes on playback",
-      "scope": null,
-      "pr": 1862
-    }
-  ],
+  "tag": "v0.14.13",
+  "url": "https://github.com/m3ue/m3u-editor/releases/tag/v0.14.13",
+  "publishedAt": "2026-12-24T19:12:42Z",
+  "features": [],
   "fixes": [
     {
-      "text": "Static analyzer CI setup",
-      "scope": null,
+      "text": "Close EPG file read, media server URL forgery, SVG XSS and AIOStreams SSRF",
+      "scope": "security",
       "pr": null
     },
     {
-      "text": "Find and replace ignoring empty and 0 replacements",
-      "scope": null,
-      "pr": null
-    },
-    {
-      "text": "OpenCode GO missing session ID",
-      "scope": "copilot",
-      "pr": null
-    },
-    {
-      "text": "Remove deprecated ->type('number') call after framework upgrade",
-      "scope": null,
-      "pr": null
-    },
-    {
-      "text": "Prevent TMDB series lookup timeouts and group batch failure alerts",
-      "scope": null,
-      "pr": 1859
-    },
-    {
-      "text": "Stop syncing when the integration is deleted mid-sync",
-      "scope": "media-server",
-      "pr": null
+      "text": "Advance live failover past skipped backups",
+      "scope": "failover",
+      "pr": 1956
     }
   ],
   "counts": {
-    "features": 1,
-    "fixes": 6,
-    "maintenance": 6
+    "features": 0,
+    "fixes": 2,
+    "maintenance": 2
   },
-  "fetchedAt": "2026-12-11T16:52:01.713Z"
+  "fetchedAt": "2026-12-24T22:09:15.358Z"
 }
