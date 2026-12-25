@@ -74,7 +74,7 @@ M3U Editor 1.x runs plugin API 2. New calls, hooks, and permissions raise the se
 | Version | Added |
 |---|---|
 | `2.0.0` | The first JavaScript plugin API |
-| `2.1.0` | `ctx.state`, `ctx.jobs`, `ctx.epgs`, `ctx.groups`, `ctx.customPlaylists`, `ctx.mergedPlaylists`, `ctx.streamProfiles`, `ctx.playlists.get`, `ctx.channels.get`, the `with` option on `ctx.channels.list`, guide matches, groups, and sort order in `ctx.channels.update`, the `plugin_state` and `playlist_jobs` permissions, and the `after.epg.map` and `channels.probed` hooks |
+| `2.1.0` | `ctx.state`, `ctx.jobs`, `ctx.epgs`, `ctx.groups`, `ctx.customPlaylists`, `ctx.mergedPlaylists`, `ctx.streamProfiles`, `ctx.playlists.get`, `ctx.channels.get`, `ctx.store`, `ctx.locks`, `ctx.tmdb`, the `with` option on `ctx.channels.list`, guide matches, groups, and sort order in `ctx.channels.update`, the `plugin_state`, `playlist_jobs`, and `tmdb` permissions, and the `after.epg.map` and `channels.probed` hooks |
 
 :::note
 The first 1.0 alphas only check the first number. They accept a `2.1.0` plugin, which then fails when it uses something they don't have.
@@ -109,8 +109,8 @@ Declaring hooks needs the `hook_subscriptions` and `queue_jobs` permissions. See
 | Permission | Lets the plugin |
 |---|---|
 | `db_read` | Read the user's playlists, channels, groups, guides, and stream profiles, never their source URLs or logins |
-| `db_write` | Change channels, and make its own channels and EPG |
-| `plugin_state` | Keep its own saved data for each user (`ctx.state`) *(API 2.1)* |
+| `db_write` | Change channels and guides' programmes, and make its own channels and EPG |
+| `plugin_state` | Keep its own saved data for each user (`ctx.state` and `ctx.store`) *(API 2.1)* |
 | `filesystem_read` | Read its own files (`ctx.files.read`) |
 | `filesystem_write` | Write its own files (`ctx.files.write`) |
 | `network_egress` | Make HTTP requests (`ctx.http`) |
@@ -118,6 +118,7 @@ Declaring hooks needs the `hook_subscriptions` and `queue_jobs` permissions. See
 | `hook_subscriptions` | Receive hooks |
 | `scheduled_runs` | Run actions on a schedule |
 | `playlist_jobs` | Run saved EPG maps and channel scrubbers, and probe live channels (`ctx.jobs`) *(API 2.1)* |
+| `tmdb` | Look up titles on TMDB with M3U Editor's API key, without seeing the key (`ctx.tmdb`) *(API 2.1)* |
 | `yt_dlp` | Look up YouTube videos and channels (`ctx.youtube`) |
 
 `network_egress`, `filesystem_write`, `db_write`, and `playlist_jobs` are the ones to look at closely before trusting a plugin.
@@ -187,7 +188,7 @@ A scheduled run isn't started while the same action is already queued or running
 
 These 0.x manifest features are refused by M3U Editor 1.x for now:
 
-- `schema` (plugin-owned database tables, their UI tables, `table_select` fields, and run result tables)
+- `schema` (plugin-owned database tables, their UI tables, `table_select` fields, and run result tables). Use [`ctx.store`](./developing-plugins.md#stored-entries) for records.
 - `api_endpoints` (the capability, and the endpoints it lists)
 - `visible_when` and `visibility_provider` on fields (accepted, but every field is shown)
 - A PHP `entrypoint` and `api_version` 1

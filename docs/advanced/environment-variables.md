@@ -164,8 +164,8 @@ Only the value `false` turns these off. A blank or any other value leaves them o
 | `BACKUP_ARCHIVE_PASSWORD` | None | Encrypt backup files with this password. |
 | `PLUGIN_INSTALL_MODE`, `PLUGIN_DEV_DIRECTORIES` | `normal`, none | `dev` also reads plugins from the comma-separated folders in `PLUGIN_DEV_DIRECTORIES`, for [writing your own](../extensions/developing-plugins.md#testing-locally). |
 | `PLUGIN_AUTO_TRUST_OFFICIAL` | `true` | Trust official plugins as they install from the M3U Editor team's GitHub releases. |
-| `PLUGIN_UPDATE_CHECK_ENABLED`, `PLUGIN_UPDATE_CHECK_FREQUENCY` | `true`, `4` | Check official plugins for new releases, every this many hours. |
-| `PLUGIN_GITHUB_TOKEN` | None | A GitHub token for the update check, past GitHub's anonymous rate limit. |
+| `PLUGIN_UPDATE_CHECK_ENABLED`, `PLUGIN_UPDATE_CHECK_FREQUENCY` | `true`, `4` | Check plugins that have a GitHub repository for new releases, every this many hours. |
+| `PLUGIN_GITHUB_TOKEN` | None | A GitHub token for plugin installs and update checks, past GitHub's anonymous rate limit. |
 | `PLUGIN_RUN_RETENTION_DAYS` | `7` | Days of plugin run history to keep. |
 
 ## Live updates

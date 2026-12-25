@@ -16,6 +16,10 @@ title: Developing Plugins
 
 Plugins run in a JavaScript sandbox inside M3U Editor. There's no Node.js, no `require` or `npm` packages, no filesystem, and no network except through `ctx`. Everything a plugin does to M3U Editor goes through the `ctx` object it's given, and each part of `ctx` needs a permission in the manifest.
 
+:::tip Start with the wizard
+**System → Plugins → Create Plugin** asks what your plugin does, then gives you a zip with a working `plugin.json` and `plugin.js`, a README, and, if you want them, a GitHub release workflow and an `AGENTS.md` with the plugin API's rules for AI coding tools.
+:::
+
 :::info Porting a 0.x plugin
 Plugins built for 0.x are PHP classes (plugin API 1) and don't run on 1.x. Port them by moving the logic into `plugin.js`, setting `"api_version": "2.0.0"` and `"entrypoint": "plugin.js"`, and replacing model and query calls with `ctx.playlists` and `ctx.channels`. The [TV Logos](https://github.com/m3ue/tv-logos-plugin) and [YouTubearr](https://github.com/m3ue/youtubearr-plugin) plugins are ported examples.
 :::
@@ -110,12 +114,12 @@ Don't do work at the top level of the module: it's loaded for every run.
 | `epg.synced` | `{ epg_id, user_id }` |
 | `after.epg.map` | `{ map_id, epg_id, playlist_id, user_id, mapped, channel_count }`. Only when the map completes, not when it fails. |
 | `channels.probed` | `{ playlist_id, user_id, probed_ids, failed_ids, error }`. `error` is `null` unless the probe itself couldn't run. |
-| `epg.cache.generated` | `{ epg_id, playlist_ids, user_id }`. Runs as a dry run. |
+| `epg.cache.generated` | `{ epg_id, playlist_ids, user_id }` |
 
 A hook goes to every plugin that subscribes to it, so `channels.probed` can be about a probe another plugin asked for.
 
 :::note
-`epg.synced` used to run as a dry run. From plugin API 2.1 it makes real changes, as `playlist.synced` does.
+`epg.synced` and `epg.cache.generated` used to run as dry runs. From plugin API 2.1 they make real changes, as `playlist.synced` does.
 :::
 
 ## The `ctx` object
@@ -135,6 +139,8 @@ A hook goes to every plugin that subscribes to it, so `channels.probed` can be a
 | `ctx.files.read(name)`, `.readJson(name)` | `filesystem_read` | Read one of the plugin's own files, or `null` |
 | `ctx.files.write(name, contents)`, `.delete(name)` | `filesystem_write` | Write or delete one of the plugin's own files, up to 20 MB each |
 | `ctx.state.read()`, `.replace(revision, value)` | `plugin_state` | The plugin's saved data for this user (below) |
+| `ctx.store.get(key)`, `.getMany(keys)`, `.set(key, value, options)`, `.setMany(entries, options)`, `.delete(keys)` | `plugin_state` | Entries the plugin keeps by key for this user (below) |
+| `ctx.locks.acquire(name)`, `.release(name)` | | Keep two runs from doing the same work at once (below) |
 | `ctx.playlists.list()`, `.get(id)` | `db_read` | The user's playlists, and one playlist's status (below) |
 | `ctx.customPlaylists.list()`, `ctx.mergedPlaylists.list()` | `db_read` | The user's custom and merged playlists: `id`, `name`, and `uuid` |
 | `ctx.groups.list(filter)` | `db_read` | A playlist's groups. Takes `playlist_id` (required), `is_vod`, `after_id`, and `limit`, up to 5,000. |
@@ -143,9 +149,12 @@ A hook goes to every plugin that subscribes to it, so `channels.probed` can be a
 | `ctx.channels.update(id, fields)`, `.updateMany(rows)` | `db_write` | Change channels (below) |
 | `ctx.channels.listOwned()`, `.create(fields)`, `.updateOwned(id, fields)`, `.deleteOwned(ids)` | `db_read`, `db_write` | Channels the plugin made itself |
 | `ctx.epgs.list()`, `.channels(epgId, options)` | `db_read` | The user's guides and their channels, to read (below) |
+| `ctx.epgs.programmes(epgId, options)` | `db_read` | A guide's programmes (below) |
+| `ctx.epgs.updateProgrammes(epgId, changes)` | `db_write` | Change a guide's programmes (below) |
 | `ctx.epg.ensure(name)`, `.upsertChannel(channel)`, `.deleteChannel(id)`, `.writeXmltv(xml, counts)`, `.delete()` | `db_write` | The plugin's own EPG (one per user), its channels, and its XMLTV file |
 | `ctx.jobs.epgMaps(playlistId)`, `.scrubbers(playlistId)` | `db_read` | A playlist's saved EPG maps and channel scrubbers |
 | `ctx.jobs.runEpgMap(mapId)`, `.runScrubber(scrubberId)`, `.probeLive(playlistId, ids)` | `playlist_jobs` and more | Have M3U Editor run one of its own jobs (below) |
+| `ctx.tmdb.info()`, `.get(path, query)` | `tmdb` | Look up titles on TMDB (below) |
 | `ctx.youtube.metadata(url, options)` | `yt_dlp` | yt-dlp's details for a YouTube URL, or `null` |
 
 Everything is synchronous from the plugin's point of view: `ctx.http.get` returns the response, not a promise.
@@ -238,6 +247,75 @@ function match(playlistId, epgId, ctx) {
 }
 ```
 
+### Programmes
+
+`ctx.epgs.programmes(epgId, { after_id, limit, channel_ids })` reads a guide's programmes from its cache. It returns:
+
+- **`status`**: `ok`, `busy` (the cache is in use, so try again), or `unavailable` (the guide has no finished cache, for example while it's syncing).
+- **`programmes`**: up to 500, each as `{ id, hash, programme }`. `programme` has its `channel`, `start`, and `stop`, and the fields below.
+- **`next`**: the `after_id` for the next page, or `null` on the last one.
+
+`channel_ids` takes the guide's own channel IDs (each channel's `channel_id`), to read only those channels.
+
+`ctx.epgs.updateProgrammes(epgId, [{ id, hash, changes }])` changes up to 500 programmes. Pass back the `hash` you read. `changes` may set:
+
+| Field | Takes |
+|---|---|
+| `title`, `subtitle`, `desc`, `category`, `episode_num`, `rating` | Text |
+| `icon` | An `http` or `https` URL, or empty text |
+| `new`, `previously_shown`, `premiere` | `true` or `false` |
+| `production_year` | A whole number, or `null` |
+| `episode_nums` | A list of `{ system, value }` |
+| `urls` | A list of `{ system, value }`, where `value` is an `http` or `https` URL |
+| `images` | A list of `{ url, type, width, height, orient, size }` |
+
+A list replaces the whole list. The call saves every change or none, and returns `{ status, updated, dry_run }`:
+
+| `status` | Means |
+|---|---|
+| `applied` | The changes were saved. In a dry run they would have been, and `updated` is `0`. |
+| `noop` | The programmes already had those values |
+| `stale` | A programme changed since you read it. Nothing was saved, so read the page again. |
+| `busy`, `unavailable` | As above. Nothing was saved. |
+
+Each time M3U Editor rebuilds the guide's cache, these changes are lost. Make them from the `epg.cache.generated` hook, so they're made again after each rebuild:
+
+```js
+function addYears(epgId, ctx) {
+  let changed = 0;
+  let after = 0;
+  while (after !== null) {
+    const page = ctx.epgs.programmes(epgId, { after_id: after });
+    if (page.status !== 'ok') return ctx.failure(`The guide is ${page.status}.`);
+
+    const changes = page.programmes.flatMap(({ id, hash, programme }) => {
+      const year = /\((\d{4})\)$/.exec(programme.title)?.[1];
+      return year && !programme.production_year ? [{ id, hash, changes: { production_year: Number(year) } }] : [];
+    });
+    const result = ctx.epgs.updateProgrammes(epgId, changes);
+    if (!['applied', 'noop'].includes(result.status)) return ctx.failure(`The guide is ${result.status}.`);
+
+    changed += result.updated;
+    after = page.next;
+    ctx.heartbeat({ message: `${changed} programmes changed` });
+  }
+  return ctx.success(`Added the year to ${changed} programmes.`);
+}
+```
+
+### TMDB
+
+`ctx.tmdb` uses the TMDB API key and language saved in M3U Editor's settings. The plugin never sees the key, and its requests share M3U Editor's rate limit.
+
+`info()` returns `{ configured, language }`. `get(path, query)` requests a path of TMDB's API v3 and returns `{ ok, status, data }`. It throws an error if no key is set up, so check `configured` first.
+
+```js
+if (ctx.tmdb.info().configured) {
+  const { ok, data } = ctx.tmdb.get('/search/movie', { query: 'Metropolis', year: 1927 });
+  const id = ok ? data.results[0]?.id : null;
+}
+```
+
 ### Saved state
 
 `ctx.state` keeps one JSON value, up to 4 MB, for each user the plugin runs for. Unlike `ctx.files`, it notices when two runs save at the same time.
@@ -247,6 +325,29 @@ function match(playlistId, epgId, ctx) {
 ```js
 const { revision, value } = ctx.state.read();
 ctx.state.replace(revision, { ...value, lastChannelId: 1234 });
+```
+
+### Stored entries
+
+`ctx.store` keeps many small values by key, for each user the plugin runs for. Use it for caches and records, and `ctx.state` for one value that two runs may change at once.
+
+```js
+ctx.store.set('tmdb:metropolis', { id: 19 }, { ttl: 7 * 24 * 3600 });
+const saved = ctx.store.get('tmdb:metropolis'); // null once it expires
+```
+
+- `ttl` is in seconds. Without one, an entry stays until it's deleted.
+- `getMany(keys)` returns an object of the entries it found, by key. `setMany({ key: value }, { ttl })` saves every entry or none. `delete` takes a key or a list of keys.
+- Keys are up to 255 characters, and values up to 256 KB. A call takes up to 500 entries, and a plugin keeps up to 100,000 for each user.
+
+### Locks
+
+`ctx.locks.acquire(name)` returns `true` when this run gets the lock, and `false` while another run of the plugin holds it. The lock is released when the run ends, however it ends, or earlier with `release(name)`.
+
+```js
+if (!ctx.locks.acquire(`guide-${epgId}`)) {
+  return ctx.success('Another run is already working on this guide.');
+}
 ```
 
 ### Jobs
@@ -272,7 +373,7 @@ To know when a job is done, subscribe to `after.epg.map` or `channels.probed`. A
 
 ## Dry runs
 
-An action with `"dry_run": true` in the manifest is run with `ctx.dryRun` set. So is `epg.cache.generated`. Report what would change. Calls that change M3U Editor's records check their input and save nothing, and jobs aren't queued. `ctx.http` and `ctx.files` still work as usual, so skip those yourself where they'd change something.
+An action with `"dry_run": true` in the manifest is run with `ctx.dryRun` set. Report what would change. Calls that change M3U Editor's records check their input and save nothing, and jobs aren't queued. `ctx.http` and `ctx.files` still work as usual, so skip those yourself where they'd change something.
 
 ## Testing locally
 
@@ -290,4 +391,4 @@ Then **Discover plugins** on **System → Plugins**. Errors in the manifest show
 
 ## Publishing
 
-Publish a GitHub release with the plugin zipped as `<id>-<tag>.zip` (for example `channel-tidy-v1.0.0.zip`), with `plugin.json` at the root of the zip, and its checksum beside it as `<id>-<tag>.zip.sha256`. M3U Editor picks the newest release (pre-releases included) whose `plugin.json` targets its plugin API. Set `"repository": "owner/repo"` in the manifest so M3U Editor knows where updates come from. Plugins in the official list install and update from these releases.
+Publish a GitHub release with the plugin zipped as `<id>-<tag>.zip` (for example `channel-tidy-v1.0.0.zip`), with `plugin.json` at the root of the zip or in its one top-level folder, and its checksum beside it as `<id>-<tag>.zip.sha256`. M3U Editor picks the newest release (pre-releases included) whose `plugin.json` targets its plugin API. Set `"repository": "owner/repo"` in the manifest so M3U Editor knows where updates come from. Anyone can then install it from **Installs** with that `owner/repo`, and gets your newer releases as updates. The release workflow from **Create Plugin** publishes these files each time you push a version tag.
