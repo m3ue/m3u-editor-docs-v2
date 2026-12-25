@@ -107,8 +107,12 @@ Picking a card opens M3U TV and plays it: a channel starts, and a movie or episo
 | **HDR mode** | On | Windows, Linux | Let HDR videos switch the display into HDR mode. |
 | **Match display refresh rate** | Off (on for Apple TV) | Android TV and Android, Apple TV, Windows | Switch the display to the video's frame rate when playback starts, so 24p films and 50 Hz broadcasts play without judder. The screen can briefly flash or go blank while it switches. See [Guide and Playback](guide-and-playback#refresh-rate-matching). |
 | **Deinterlace video** | Off | Everything except Android | Smooth out comb lines on interlaced channels (such as 1080i and 576i). Uses more CPU. |
+| **Surround sound (HDMI 5.1)** | Off | Mac | *(v1.5.0+)* Send up to 5.1 channels to a surround receiver connected over HDMI. Applies from the next stream you play. |
+| **Dolby Digital and DTS passthrough** | Off | Mac, with surround sound on | *(v1.5.0+)* Send Dolby Digital and DTS to the receiver undecoded. The receiver then controls the volume. Turn it off if you hear no sound. |
 | **Hide player overlay on start** | Off | All | *(v1.3.1+)* Open streams on just the picture, without the controls and channel info. Press any button or tap the screen to show them. |
 | **Back minimizes the player** | Off | TV, desktop, web | *(v1.4.0+)* Back shrinks playback to the [floating player](guide-and-playback#floating-player) so you can keep browsing, instead of stopping it. Close the floating player to stop. |
+| **Subtitle style** | The player's own look | All | *(v1.5.0+)* Change how subtitles look, with a preview. See [Subtitle style](guide-and-playback#subtitle-style). |
+| **Up and Down on live TV** | Show the controls | TV, desktop | *(v1.5.0+)* What Up and Down do on live TV while the controls are hidden: **Show the controls**, **Change channel (Up for next)**, or **Change channel (Down for next)**. See [Change channel with Up and Down](guide-and-playback#change-channel-with-up-and-down). |
 | **Background audio** | On | iPhone, iPad, Android phones and tablets | *(v1.3.0+)* Keep the sound playing when you leave the app or lock the screen, with controls on the lock screen and in notifications. Off, leaving the player pauses it. See [Picture-in-picture and background audio](guide-and-playback#picture-in-picture-and-background-audio). |
 
 ### Streaming and DVR
@@ -132,6 +136,20 @@ Picking a card opens M3U TV and plays it: a channel starts, and a movie or episo
 | **Artwork** | **Artwork cache** | | Posters and logos. Select it to clear them. They reload as you browse. |
 
 **Clear everything**, at the bottom, removes your other playlists' stored content and all artwork, and downloads the active playlist's channels, movies, series, and guide again.
+
+## Parental controls
+
+*(v1.5.0+)* Hide categories behind a PIN, for example on a TV the kids use. Locked categories disappear everywhere in the app: Live TV, Movies, Series, search, the guide, favorites, Home, and Continue Watching.
+
+| Setting | What it does |
+|---|---|
+| **Lock categories with a PIN** | Turns parental controls on. You choose a PIN of 4 to 8 digits. |
+| **Change PIN** | Choose a new PIN. |
+| **Lock adult categories automatically** | On by default. Locks categories with names like `18+`, `XXX`, or `Adults`, including ones your playlist adds later. |
+| **Show locked content** | Shows the locked categories for now. They lock again when you leave the app, or after 30 minutes without use. |
+| **Locked categories** | Choose which **Live TV**, **Movies**, and **Series** categories to lock. |
+
+Once it's on, opening this page asks for the PIN. The PIN and your choices stay on this device, so set it up on each one, and each [playlist](#playlists) has its own locked categories. To limit what a login can reach on every device instead, give it a [playlist alias](../resources/playlist-alias.md) with only the groups it should see.
 
 ## Integrations
 

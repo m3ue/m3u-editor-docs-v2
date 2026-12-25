@@ -40,14 +40,14 @@ VOD groups and series categories work the same way.
 
 ## Edit a channel
 
-Open a channel to change it. Leave a field empty to keep the provider's value.
+Open a channel to change it. It opens in a panel beside the list, so you keep your place, and **Open full page** shows it on its own page. Leave a field empty to keep the provider's value.
 
 | Field | Use it to |
 |---|---|
 | **Title**, **Name** | Rename the channel. The title is what players show. |
 | **Channel No.** | Set the channel number. *(v0.13.4+)* Over-the-air sub-channels like `5.1` work too, and are kept when a provider sends them in `tvg-chno`. The Xtream API reports only the whole number (`5`), since Xtream players expect an integer. |
 | **Group** | Move it to another group. |
-| **Logo Override** | Use a different logo. Upload logos under **System → Assets**. |
+| **Logo Override** | Use a different logo. Enter its URL, **Upload** an image, or choose **Browse Library** to pick one you've uploaded before. |
 | **URL Override** | Play a different stream URL. |
 | **EPG Channel** | Choose its guide data by hand. See [EPGs](epg-setup#map-guide-data-to-channels). |
 | **Time Shift** | How many hours of [catch-up](#catch-up) the channel has. `0` turns catch-up off for it. |
@@ -55,7 +55,7 @@ Open a channel to change it. Leave a field empty to keep the provider's value.
 | **Failover Channels** | Other channels to try, in order, when this one fails. Failover needs the [proxy](../proxy/failover.md). |
 | **TVG Type** | Override the channel's stream type. See [Stream type](#stream-type). |
 
-The **Play** button on each row opens the in-app player, which is handy for checking a stream before your players see it.
+The **Play** button on each row opens the in-app player, which is handy for checking a stream before your players see it. When a stream has more than one audio track, or has subtitles, the player shows a menu to choose them.
 
 *(v0.14.9+)* To keep large tables fast, the **Live Channels** and **VOD Channels** tables hide some rarely used editable columns by default, such as **ID**, **Title**, **URL**, **Time Shift**, **EPG Shift**, **Preferred Icon**, and the merge, probe, and EPG mapping toggles. Turn them back on from the table's column toggle. Column choices you saved before keep working.
 
@@ -63,7 +63,9 @@ To add a stream your provider doesn't have, choose **Create Custom Channel** on 
 
 ## Change many at once
 
-Select rows, then open **Bulk channel actions** (or **Bulk VOD actions**, **Bulk series actions**). The actions are grouped by what they change:
+Select rows, then open **Bulk channel actions** (or **Bulk VOD actions**, **Bulk series actions**). To act on more than one page, tick a row and choose **Select all** in the bar above the table. It takes every row matching your current tab, search, and filters, and you can untick the ones to leave out.
+
+The actions are grouped by what they change:
 
 | Section | Includes |
 |---|---|
@@ -114,6 +116,8 @@ In [M3U TV](../m3u-tv/guide-and-playback.md#catchup-replay), past programmes on 
 ## Groups and categories
 
 Groups can be sorted (**Sort Alpha**), renumbered (**Renumber This Group**), given a transcoding profile (**Set Stream Profile**), or given an [AED profile](../advanced/advanced-epg-dummies.md) for placeholder guide data.
+
+To put the groups or categories themselves in your own order, choose **Sort** on their list and drag the rows. With **Group Auto Sort** on, the provider's groups follow the provider's order and can't be dragged, but your own can.
 
 To put a group's channels in your own order, open the group and choose **Sort**, then drag the rows. *(v0.14.8+)* Large groups stay split into pages while you sort, and each page keeps its place: dragging rows on one page swaps their positions without moving channels on other pages.
 

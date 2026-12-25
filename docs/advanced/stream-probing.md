@@ -41,6 +41,8 @@ Select channels (or movies, or series) and use **Probe Streams** from the bulk a
 
 To keep items out of automatic probing, select them and use **Disable Probing**. The **Stream probed** and **Probe failed** filters find what still needs probing, or what failed. Hover a channel's probe icon to see when it was last probed.
 
+If you already run a [Channel Scrubber](channel-scrubbers#save-stream-stats) with **FFprobe**, its **Save stream stats** option saves live channels' details from the same check.
+
 ## Go easy on your provider
 
 Every probe opens a connection, like a viewer would.

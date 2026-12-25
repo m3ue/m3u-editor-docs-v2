@@ -41,6 +41,12 @@ Hold OK on a game (or long-press on a touchscreen) for more: **Watch**, **Game d
 
 If a game you expected shows **No channel**, your playlist may not carry it, or its guide may not list it. See [How channels are found](../integrations/sports.md#how-channels-are-found).
 
+## Scores while you watch
+
+*(v1.5.0+)* When the channel you're watching is showing a live game, the player's info card shows both teams, the score, and how far along it is.
+
+Live games with a team you [follow](#follow-your-teams), on your other channels, appear as buttons above the player's controls, up to three at a time. Select one to switch to it. Scores refresh about every 30 seconds while a game is on.
+
 ## Game details
 
 **Game details** shows the score by period, key moments, team stats, top performers, and game info such as the venue and broadcast, as far as the provider has them. **On Your Channels** lists the channels showing it, so you can start one from here too. Live games keep updating while the page is open.

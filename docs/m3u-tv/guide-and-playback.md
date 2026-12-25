@@ -65,7 +65,7 @@ When you stop or leave a stream, the app tells M3U Editor right away so the prox
 Watch up to nine live channels at once. In Live TV, hold OK on a channel and choose **Add to Multiview**, then open **Multiview** from the Live TV screen once it has a channel. *(v1.2.5+)* You can add a game from the [Sports](sports#watch-a-game) screen the same way.
 
 - Only one tile plays sound. Moving between tiles moves the sound with you, and OK makes a tile the sound source.
-- Hold OK on a tile for its menu: **Move** it, **Make Featured** (shown larger, with three channels or fewer), **Picture-in-Picture** (with exactly two), **Open Fullscreen** in the normal player, or **Remove from Multiview**.
+- Hold OK on a tile for its menu: *(v1.5.0+)* **Mute** every tile until you choose **Unmute**, **Move** it, **Make Featured** (shown larger, with three channels or fewer), **Picture-in-Picture** (with exactly two), **Open Fullscreen** in the normal player, or **Remove from Multiview**.
 - **Manage Multiview** removes channels or clears them all.
 - *(v1.4.0+)* The title bar and channel names fade out after 5 seconds, so the tiles get the whole screen. Any button press, tap, or mouse movement brings them back.
 - *(v1.4.0+)* The screen stays awake while Multiview is open, so the screensaver no longer starts over it (this mostly affected Apple TV).
@@ -87,6 +87,12 @@ Multiview works everywhere except the web app. Each tile is a separate stream, s
 | **Stop** *(v1.3.0+)* | Close the player | Close the player |
 
 **Play** only plays and **Pause** only pauses, so pressing one twice never flips playback back. Holding **Play/Pause** toggles once.
+
+### Change channel with Up and Down
+
+*(v1.5.0+ on TV and desktop)* If your remote has no channel buttons, like the Fire TV remote, Up and Down can change channel instead. Choose **Change channel (Up for next)** or **Change channel (Down for next)** under **Settings → Playback → Up and Down on live TV**.
+
+It works on live TV while the controls are hidden. The new channel opens without the controls, and a card shows its name and what's on for a few seconds, so you can keep pressing to move through the list. Any other button brings up the controls as usual.
 
 ### On-screen details
 
@@ -121,9 +127,21 @@ A bar appears across the top while the video keeps playing, so you can see and h
 
 The offset is saved on the device for that channel, movie, or series (every episode shares one), so a stream that's always out of step stays fixed. It works with both of the Android players and with mpv everywhere else, but not in the web app.
 
+### Subtitle style
+
+*(v1.5.0+)* To change how subtitles look, open **Subtitles** in the player and choose **Subtitle style**. A panel opens over the video, so you see each change on the real subtitles. The same panel is under **Settings → Playback**, with a sample to preview on.
+
+You can set the size, text color and opacity, weight, edge (**Outline**, **Drop shadow**, or **None**), background, and how far above the bottom they sit. The position can't be changed in the web app. **Reset** goes back to the player's own look.
+
+The style is saved on the device. It applies to text subtitles; styled ones (ASS) keep their own look and only take the size.
+
 ### Closed captions on over-the-air channels
 
 *(v1.3.1+ on Android TV and Android)* Some over-the-air broadcasters send closed captions in every frame but leave out the marker that tells players they're there, so their channels never offered captions. M3U TV now looks for captions on those MPEG-2 channels anyway, so they show up in the **Subtitles** menu. Channels that already had captions, and H.264 or HEVC streams, aren't affected.
+
+### Audio and subtitle tracks in the web app
+
+*(v1.5.0+)* The web app's player can switch audio and subtitle tracks too. HLS streams offer both, and MKV files offer their audio tracks. Subtitles inside an MKV, and tracks in MPEG-TS streams (most live channels), aren't available in a browser yet.
 
 ### Picture-in-picture and background audio
 

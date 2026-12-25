@@ -74,5 +74,6 @@ Added titles manage their own failover, so stream probing, merging, and failover
 | No catalogs are found | The manifest URL ends in `/manifest.json` and loads in a browser. If you added catalogs in AIOStreams recently, check they were saved there. |
 | A catalog browses but finds no streams | M3U Editor only asks this one AIOStreams instance for streams. Make sure it's set up to find streams for that catalog's content, not just list it. |
 | Streams don't load | Your debrid account is active, and AIOStreams itself returns streams for the title. |
+| Streams on your local network don't play | Only an integration owned by an admin can play streams from private addresses. To allow it for everyone, set [`ALLOW_PRIVATE_STREAM_CHECKS=true`](../advanced/environment-variables.md). |
 | AIOStreams rows are empty in M3U TV, but **Browse Catalog** works | A reverse proxy or auth gateway may be blocking the `/aiostreams/` paths. Update to M3U Editor v0.14.4+ and M3U TV v1.3.1+, which only use the Xtream paths. |
 | An added title is stuck on `failed` or `pending` | Use **Rescan**, or wait for the hourly sweep. |

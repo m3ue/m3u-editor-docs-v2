@@ -39,13 +39,13 @@ The settings use the same names as in the app. See [Settings](settings) for what
 | **Start and Home** | **Default start page**, **Home screen**, **Mobile spotlight** (the app's **Home spotlight**) |
 | **Live TV and Guide** | **Live TV layout**, **Live TV channels column**, **EPG starts at**, **Guide preview playback**, **Preview delay**, **Guide sync progress** |
 | **Sorting** | **Filter Persistence**, the sort for Movies, Series, and Live TV, and **Favorites First** for each |
-| **Playback** | **Movies and series player**, **Match display refresh rate**, **HDR mode**, **Deinterlace video**, **Buffer live streams before playing**, **Show playback diagnostics**, **Hide player overlay on start**, **Back minimizes the player**, **Background audio** |
+| **Playback** | **Movies and series player**, **Match display refresh rate**, **HDR mode**, **Deinterlace video**, **Buffer live streams before playing**, *(M3U Editor v1.0.0+ with M3U TV v1.5.0+)* **Surround sound on Mac (HDMI 5.1)** and **Dolby Digital and DTS passthrough on Mac**, **Show playback diagnostics**, **Hide player overlay on start**, **Back minimizes the player**, **Background audio** |
 | **Interface** | **Navigation sound**, **Color theme** |
 | **Android TV home screen** | **Continue Watching**, **On Now channel**, **Sports channel** |
 
 Settings that depend on the device itself, like **Display size** and **Optimize for**, stay on each device. To lay out **Navigation & Home**, use a [Home Screen](tv-home-screens).
 
-A setting only takes effect where the app shows it. For example, **HDR mode** does nothing on an Apple TV, **Movies and series player** only applies on Android, and **Mobile spotlight** and **Background audio** only apply on phones and tablets. An app version that doesn't know a setting yet ignores it.
+A setting only takes effect where the app shows it. For example, **HDR mode** does nothing on an Apple TV, **Movies and series player** only applies on Android, the surround sound settings only apply on a Mac (other devices send surround sound on their own), and **Mobile spotlight** and **Background audio** only apply on phones and tablets. An app version that doesn't know a setting yet ignores it.
 
 ## When changes reach the TV
 

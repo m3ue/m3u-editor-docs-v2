@@ -70,7 +70,7 @@ See [Editor Configuration](../configuration.md#database) for each setup, [SQLite
 | `PROXY_URL_OVERRIDE`, `PROXY_URL_OVERRIDE_INCLUDE_LOGOS` | None | The proxy's **Override URL**, and whether logos use it. Lock the settings. |
 | `MEDIA_SERVER_PROXY_URL_VERSION` | `1` | Raise it to make every media server stream link generated before stop working. |
 | `ALLOW_PRIVATE_WEBHOOK_URLS` | `false` | Let post-process webhooks call private addresses, like a media server on your LAN. |
-| `ALLOW_PRIVATE_STREAM_CHECKS` | `false` | Let every user's stream checks (availability, probes, and scrubbers) reach private addresses. Admins' checks always can. |
+| `ALLOW_PRIVATE_STREAM_CHECKS` | `false` | Let every user's stream checks (availability, probes, and scrubbers) and AIOStreams playback reach private addresses. Admins' always can. |
 
 The embedded proxy also reads these, which a separate proxy container sets for itself:
 

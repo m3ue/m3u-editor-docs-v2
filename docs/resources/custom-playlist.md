@@ -53,7 +53,7 @@ A rule only ever removes channels that a rule added. *(v0.13.7+)* Channels you a
 Each tab lists the Custom Playlist's items, with your own grouping and order:
 
 - **Add to custom group** (or **Add to custom category** for series) files items under groups that only exist in this playlist. Manage those groups, and their order, on the **Groups** and **Categories** tabs.
-- Drag rows to reorder them, or use **Sort Alpha** and **Renumber Channels** on a selection.
+- Choose **Sort** and drag rows to reorder them (in this playlist only), or use **Sort Alpha** and **Renumber Channels** on a selection.
 - **Detach Selected** removes items from the Custom Playlist. The originals aren't touched.
 
 To re-sort or renumber automatically after each sync, add **Processing Configs** in the **Processing** tab. Each one runs **Sort Alpha** or **Renumber Channels** on all channels, live, or VOD, for all or some groups, in the order you list them.
