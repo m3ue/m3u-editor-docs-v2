@@ -39,14 +39,14 @@ If the provider blocks the default client, set a **User agent**. **Disable SSL v
 </TabItem>
 <TabItem value="m3u" label="M3U URL or file">
 
-Enter the playlist's **URL or Local file path**, or upload the **File**. A local path is read from inside the container, so the file must be in a mounted folder.
+Enter the playlist's **URL or Local file path**, or upload the **File**. A local path is read from inside the container, so the file must be in a mounted folder. Only admins can use a local path, since it reads files on the server. Other users can enter a URL or upload the file.
 
 If the provider blocks the default client, set a **User agent**. **Disable SSL verification** is there for providers with broken certificates.
 
 </TabItem>
 </Tabs>
 
-The wizard then walks through the source's other settings. They can all be changed later, so it's fine to skip ahead and save. The first sync starts right away, and a notification tells you when it's done.
+The wizard then walks through the source's other settings, checking each step before it moves on. They can all be changed later, so it's fine to keep choosing **Next** and save. The first sync starts right away, and a notification tells you when it's done.
 
 :::tip New channels start disabled
 By default, imported channels, movies, and series are **disabled**, so a large provider doesn't flood your players. Enable what you want from **Library → Live TV → Groups** (**Enable group channels**), or turn on **Enable new Live channels** (and the VOD and series equivalents) under **Processing → Auto-Enable Settings** before the first sync.

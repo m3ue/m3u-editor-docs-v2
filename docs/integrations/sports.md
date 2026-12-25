@@ -43,10 +43,12 @@ You can add [TheSportsDB](#choosing-a-provider) as well, or use it instead.
 
 Under **Leagues**, pick the ones you watch in **Limit to Leagues**. M3U Editor then only fetches those leagues, so everything loads faster and your provider gets fewer requests. Leave it empty to use every league.
 
+If you had picked rugby's Nations Championship before, pick it again. It now comes from TheSportsDB, because ESPN doesn't return its games.
+
 </Step>
 <Step title="Save">
 
-The **Sports** page appears under **Playlist** in the sidebar, and the Sports screen appears in M3U TV the next time it signs in.
+The **Sports** page appears under **Library** in the sidebar, and the Sports screen appears in M3U TV the next time it signs in.
 
 </Step>
 </Steps>

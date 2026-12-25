@@ -27,7 +27,7 @@ Go to **Providers → EPGs**, choose **New EPG**, and pick the **EPG type**:
 <Tabs groupId="epg-type" queryString>
 <TabItem value="xmltv" label="File, URL or Path" default>
 
-For an XMLTV guide, enter its **URL or Local file path**, or upload a **File**. Compressed files (`.xml.gz`) work too.
+For an XMLTV guide, enter its **URL or Local file path**, or upload a **File**. Compressed files (`.xml.gz`) work too. Only admins can use a local path, since it reads files on the server.
 
 - **User agent** and **Disable SSL verification** help with sources that block the default client.
 - **Provider Playlist** ties the guide to a playlist from the same provider, so the guide's URL follows that playlist's [DNS failover](xtream-dns-failover).
