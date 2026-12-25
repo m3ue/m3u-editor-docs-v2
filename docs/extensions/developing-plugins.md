@@ -303,6 +303,10 @@ function addYears(epgId, ctx) {
 }
 ```
 
+:::note
+The changes show in the guides M3U Editor serves, not in the DVR. The DVR copies the guide's programmes before `epg.cache.generated` runs, so recording rules match the original titles and new flags.
+:::
+
 ### TMDB
 
 `ctx.tmdb` uses the TMDB API key and language saved in M3U Editor's settings. The plugin never sees the key, and its requests share M3U Editor's rate limit.
