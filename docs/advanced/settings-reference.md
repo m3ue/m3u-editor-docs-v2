@@ -60,7 +60,7 @@ Settings for [M3U TV](../m3u-tv/overview.md): **Get the app**, *(v0.14.6+)* **We
 
 | Section | Setting | Default | What it does |
 |---|---|---|---|
-| **Provider Rate Limiting & Concurrency** | **Max concurrent requests** | 2 | How many requests run at once against providers, including stream probing and channel scrubbing. |
+| **Provider Rate Limiting & Concurrency** | **Max concurrent requests** | 2 | How many requests run at once against each provider, including stream probing and channel scrubbing. Every account and playlist on the same hostname shares the limit. Other providers run in parallel, and a fallback URL on another hostname has its own limit. `1` sends one request at a time to each provider. |
 | | **Enable request delay**, **Request delay** | Off, 500 ms | Wait between provider requests, for providers that block fast clients. |
 | **Sync Invalidation & Retries** | **Enable sync invalidation** and thresholds | Off; 100 channels, 100 series, 50 groups | Cancel a sync that would remove too much. See [Protect against bad syncs](../resources/playlists.md#protect-against-bad-syncs). |
 | | **Failed sync retry cooldown** | 15 minutes | How long a failed playlist or EPG sync waits before it's retried. |
