@@ -55,8 +55,10 @@ It can also run when something happens in M3U Editor:
 | `playlist.synced` | After a playlist syncs |
 | `epg.synced` | After a guide syncs |
 | `epg.cache.generated` | After a guide's cache is rebuilt |
+| `after.epg.map` | After an EPG map finishes |
+| `channels.probed` | After a probe a plugin asked for ends |
 
-`before.epg.map`, `after.epg.map`, `before.epg.output.generate`, and `after.epg.output.generate` are also accepted in manifests, but reserved: M3U Editor doesn't run them yet.
+`before.epg.map`, `before.epg.output.generate`, and `after.epg.output.generate` are also accepted in manifests, but reserved: M3U Editor doesn't run them yet.
 
 ## How plugins are kept safe
 

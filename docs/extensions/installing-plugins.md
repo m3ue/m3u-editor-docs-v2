@@ -30,7 +30,7 @@ For a plugin of your own, or one shared outside the official list:
 4. Click **Trust**. This records a fingerprint of its files.
 5. Fill in its settings and click **Enable**.
 
-A folder built for another plugin API (like a 0.x PHP plugin) isn't listed. Plugins have to be ported to JavaScript to run on 1.x.
+A folder built for another plugin API (like a 0.x PHP plugin) isn't listed. Plugins have to be ported to JavaScript to run on 1.x. A plugin that needs a newer plugin API than your M3U Editor runs is listed, but can't be trusted until you update.
 
 ## Managing installed plugins
 
