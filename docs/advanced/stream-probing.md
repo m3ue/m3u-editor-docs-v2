@@ -47,7 +47,7 @@ If you already run a [Channel Scrubber](channel-scrubbers#save-stream-stats) wit
 
 Every probe opens a connection, like a viewer would.
 
-- **Settings → Sync Options** controls how many requests run at once (**Max concurrent requests**) and adds a pause between them (**Request delay**). Probing follows both.
+- **Settings → Sync Options** controls how many requests run at once against each provider (**Max concurrent requests**) and adds a pause between them (**Request delay**). Probing follows both.
 - With [Provider Profiles](playlist-pooled_providers), probing waits for a free connection on your primary account before each probe, for up to 2 minutes.
 - A failed movie or episode probe is remembered and retried later, rather than every sync.
 

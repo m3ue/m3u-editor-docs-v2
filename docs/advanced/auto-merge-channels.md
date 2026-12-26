@@ -45,7 +45,7 @@ Each toggle works on its own.
 | **Exclude disabled groups from master selection** | Channels in disabled groups can only be failovers. |
 | **Scrubber-aware master selection** | Don't pick channels a [Channel Scrubber](channel-scrubbers) found dead as masters. |
 | **Prioritize by resolution** | Pick the highest resolution as the master. This opens every stream to check it, which can get you rate limited or blocked by providers. |
-| **Force complete re-merge** | Rebuild every failover link from scratch, including ones already set up. |
+| **Force complete re-merge** | Rebuild every failover link from scratch, including ones already set up. With **Merge only new channels** off, it also [removes outdated links](#when-a-provider-changes-its-channels). |
 | **Regex merge patterns** | Group channels whose names match the same pattern, for channels named differently across providers. |
 
 To keep a channel out of merges, select it and use **Disable Merge** from the bulk actions, or turn off **Can merge** when editing it.
@@ -94,6 +94,36 @@ To link series that don't share an ID, or to change the order, edit the series a
 
 Each merge (**Merge Series** or after a sync) resets the links between series it matches by ID, including their order. Links you add between series with different IDs are kept.
 
+## When a provider changes its channels
+
+*(v1.0.0+)* Providers sometimes give a stream ID to a different channel. Channels that were merged by that ID are then linked as failovers even though they no longer show the same thing.
+
+### Remove outdated links automatically
+
+With **Force complete re-merge** on and **Merge only new channels** off, each merge removes the links it made earlier and wouldn't make now. It only cleans up its own links. These always stay:
+
+- failovers you added by hand or through the API
+- failovers made by another playlist's merge
+- failovers for channels that no longer have a master in this merge
+
+Changing a channel's **Failover Channels** yourself makes them yours, so a merge doesn't remove them. 
+:::note Failovers from before this update
+M3U Editor didn't record who made these, so it can't tell yours from a merge's. If a merge would make the same link, it takes the link over and may remove it later. The rest stay, including outdated ones, so check those once with **Review Failovers**. To make one yours, choose **Keep** there if it's listed, or edit the channel's **Failover Channels**.
+:::
+
+### Review failovers
+
+To check them yourself, open a source's actions menu and choose **Review Failovers**. It lists failovers that were made by a merge, or whose origin isn't known, where the two channels no longer have the same stream ID. Live channels and VOD each have a tab.
+
+| Action | What it does |
+|---|---|
+| **Keep** | Keeps the failover and makes it yours, so it's no longer listed and a merge doesn't remove it. |
+| **Remove** | Removes only the link. Both channels stay as they are. |
+
+Select several rows to do the same for all of them. Failovers matched by a regex pattern, and movies with the same TMDB ID, aren't listed, since their stream IDs are expected to differ.
+
+When a merge finds new ones, you get a **Failovers to review** notification. Each failover is only announced once.
+
 ## Merge on demand
 
 To merge without waiting for a sync, use **Merge Same ID** from the **Actions** menu on **Library → Live TV** or **Library → Movies**, or on a single group. It has the same options. **Unmerge Same ID** removes the links again.
@@ -109,6 +139,7 @@ The API can start a merge too: `POST /playlist/{uuid}/merge-channels`, with a to
 | Nothing merges | The duplicates have the same stream ID. If they don't, use name fallback or regex patterns. |
 | The wrong channel is the master | Set a **Preferred Playlist**, or adjust **Advanced Priority Scoring**. |
 | Changes don't apply to channels merged before | Turn on **Force complete re-merge** for one sync, or run **Merge Same ID** with it on. |
+| A failover plays a different channel | The provider may have reused its stream ID. [Review the failovers](#review-failovers), and see [how to remove outdated links automatically](#remove-outdated-links-automatically). |
 | The provider started blocking you | Turn off **Prioritize by resolution**, which opens every stream. |
 | A series doesn't merge | Both copies need the same TMDB or TVDB ID. Disabled series only get IDs when **Auto-lookup scope** includes new items, or after **Fetch TMDB Metadata**. Or link them by hand under **Failover Series**. |
 | A backup series has no episodes to fail over to | Turn on **Fetch metadata** under **Series Processing** for the backup playlist, and let it sync once. |

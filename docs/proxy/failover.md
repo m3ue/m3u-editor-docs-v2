@@ -20,7 +20,7 @@ A channel's backups are other channels carrying the same thing, often from anoth
 
 - **By hand:** edit a channel and add **Failover Channels**, in the order to try them.
 - **In bulk:** select the backup channels and choose **Add as failover** from the bulk actions, then pick the main channel.
-- **Automatically:** [Auto-Merge Channels](../advanced/auto-merge-channels.md) links duplicates across your playlists as failovers after each sync.
+- **Automatically:** [Auto-Merge Channels](../advanced/auto-merge-channels.md) links duplicates across your playlists as failovers after each sync. If your provider reuses its stream IDs, [review the failovers](../advanced/auto-merge-channels.md#review-failovers) now and then.
 
 ## What happens when a stream fails
 

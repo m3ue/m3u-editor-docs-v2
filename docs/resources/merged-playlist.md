@@ -37,7 +37,7 @@ Any playlist can be a source, including a [media server](../integrations/overvie
 *(v0.13.5+)* [Prefer media server sources](playlists#media-server-sources) plays your own copy of titles the provider also has, but titles that are only on your media server aren't added to the provider playlist. To get everything in one lineup, merge the two:
 
 - **Create Merged Playlist with Local Media**, in the provider playlist's actions menu, does it in one step. It creates a Merged Playlist of the provider playlist plus your media server playlists, without listing a title twice. Your existing playlist and its logins are unchanged, so assign your [Playlist Auths](playlist-auth) to the new one to start using it. The action appears once **Prefer media server sources** is on, and needs an Emby, Jellyfin, Plex, or Local Media integration that has synced a playlist.
-- To set it up by hand, attach the media server playlist with **Only items not already provided by another playlist** on (also under **Content Types** on its row). It then adds only the titles no other source in the merge already serves through **Prefer media server sources**. It's off by default, so a media server source normally adds everything.
+- To set it up by hand, attach the media server playlist with **Only items not already provided by another playlist** on (also under **Content Types** on its row). It then adds only what no other source in the merge already provides. For series this works per episode: if the provider has only some episodes of a show, your local copies of the missing ones are still added. It's off by default, so a media server source normally adds everything.
 
 ## Settings
 

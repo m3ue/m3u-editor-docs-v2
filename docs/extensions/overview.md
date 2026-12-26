@@ -23,7 +23,10 @@ Plugins are under **System → Plugins** in the sidebar, for admins.
 | Page | What it's for |
 |---|---|
 | **Plugins** | Every plugin M3U Editor knows about: the official ones you can install, and the ones on disk. **Discover plugins** rescans the plugin folders. |
-| A plugin's page | Its details, **Trust** and **Block**, **Check for File Changes**, **Check for updates**, its settings, its actions, and its run history. |
+| **Overview** | Installed plugins, available updates, recent runs, and anything needing attention, such as an install waiting for review or a plugin whose files changed. |
+| **Installs** | Add a plugin from a zip or a GitHub repository, and review what it may do first. |
+| **Create Plugin** | A wizard that makes the starter files for a plugin of your own. |
+| A plugin's page | Its details, **Trust** and **Block**, **Check for File Changes**, **Check for updates**, **Uninstall**, its settings, its actions, and its run history. |
 | A run's page | One run's log and result, with **Cancel** while it's running. |
 
 ## Official plugins
@@ -55,14 +58,16 @@ It can also run when something happens in M3U Editor:
 | `playlist.synced` | After a playlist syncs |
 | `epg.synced` | After a guide syncs |
 | `epg.cache.generated` | After a guide's cache is rebuilt |
+| `after.epg.map` | After an EPG map finishes |
+| `channels.probed` | After a probe a plugin asked for ends |
 
-`before.epg.map`, `after.epg.map`, `before.epg.output.generate`, and `after.epg.output.generate` are also accepted in manifests, but reserved: M3U Editor doesn't run them yet.
+`before.epg.map`, `before.epg.output.generate`, and `after.epg.output.generate` are also accepted in manifests, but reserved: M3U Editor doesn't run them yet.
 
 ## How plugins are kept safe
 
 1. **Validation.** The manifest is checked before anything runs: its permissions, settings, actions, and schedules.
 2. **Permissions.** Each thing a plugin can reach (reading or changing channels, calling the internet, writing its own files) is a permission it must declare, and the sandbox refuses anything it didn't.
-3. **Trust.** An admin trusts the plugin, which records a fingerprint of its files. Official plugins installed from the M3U Editor team's GitHub releases are trusted for you.
+3. **Trust.** An admin trusts the plugin, which records a fingerprint of its files. Approving an install trusts it. Official plugins installed from the M3U Editor team's GitHub releases are trusted for you.
 4. **Integrity.** Before each run, the files are checked against that fingerprint. A changed file stops the plugin until it's trusted again.
 
 A plugin only runs when it's enabled, valid, trusted, and unchanged.

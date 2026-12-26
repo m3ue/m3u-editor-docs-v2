@@ -171,6 +171,7 @@ The actions menu on a source has more tools:
 | **Duplicate** | Copy the source and its settings. |
 | **Copy Changes** | Copy your channel edits (names, logos, numbers, groups, and more) onto matching channels in another source. |
 | **Migrate Provider** | Move your whole lineup to a new provider's source (below). |
+| **Review Failovers** | *(v1.0.0+)* Check failovers whose channels may no longer be the same. See [Review failovers](../advanced/auto-merge-channels.md#review-failovers). |
 | **Create Merged Playlist with Local Media** | *(v0.13.5+)* With **Prefer media server sources** on, create a [Merged Playlist](merged-playlist#add-your-local-media-to-a-provider-playlist) of this source plus your media server libraries. |
 | **Purge Series** | Delete every series in the source. |
 

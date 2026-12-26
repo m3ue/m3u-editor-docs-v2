@@ -92,7 +92,7 @@ Admins can reorder and hide sidebar entries for everyone in **Settings → Navig
 
 Plugins are now JavaScript, running in a sandbox (plugin API 2). 0.x plugins are PHP and don't run on 1.x: they're left off the list until they're ported. The official plugins (TV Logos, Channels DVR, and YouTubearr) have been, and install from **System → Plugins**. See [Plugins](./extensions/overview.md).
 
-Not ported yet: plugin-owned database tables, plugin API endpoints, and the plugin Overview, Installs, and Create Plugin pages.
+Not ported yet: plugin API endpoints. Gone: the malware scan, installing from a path on the server, and plugin-owned database tables. Plugins keep their records in [`ctx.store`](./extensions/developing-plugins.md#stored-entries) instead.
 
 ### Commands in the container
 
