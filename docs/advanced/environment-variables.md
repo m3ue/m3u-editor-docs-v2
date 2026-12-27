@@ -71,6 +71,7 @@ See [Editor Configuration](../configuration.md#database) for each setup, [SQLite
 | `MEDIA_SERVER_PROXY_URL_VERSION` | `1` | Raise it to make every media server stream link generated before stop working. |
 | `ALLOW_PRIVATE_WEBHOOK_URLS` | `false` | Let post-process webhooks call private addresses, like a media server on your LAN. |
 | `ALLOW_PRIVATE_STREAM_CHECKS` | `false` | Let every user's stream checks (availability, probes, and scrubbers) and AIOStreams playback reach private addresses. Admins' always can. |
+| `ALLOW_PRIVATE_SOURCE_URLS` | `false` | Let every user's playlists, EPGs, and Xtream accounts use private addresses, like Threadfin or a tuner on your LAN. Admins' always can. Without it, other users' sources on private addresses stop syncing. |
 
 The embedded proxy also reads these, which a separate proxy container sets for itself:
 
