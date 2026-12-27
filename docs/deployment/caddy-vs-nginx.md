@@ -100,7 +100,7 @@ server {
 }
 ```
 
-`client_max_body_size` allows large uploads, like M3U and EPG files or backups.
+`client_max_body_size` allows large uploads, like M3U and EPG files or backups. If you raise [`UPLOAD_MAX_MB`](../advanced/environment-variables.md), raise it too.
 
 </TabItem>
 <TabItem value="traefik" label="Traefik">

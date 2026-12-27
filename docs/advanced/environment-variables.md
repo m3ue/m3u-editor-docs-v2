@@ -163,6 +163,7 @@ Only the value `false` turns these off. A blank or any other value leaves them o
 | `SHOW_WAN_DETAILS` | None | Show or hide the WAN address in the menu. Locks the setting. |
 | `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, and other provider keys | | Keys for the [AI Copilot](../ai-copilot/configuration.md#provider-and-model)'s provider. The provider and model are picked in **Settings → AI Copilot**. |
 | `BACKUP_ARCHIVE_PASSWORD` | None | Encrypt backup files with this password. |
+| `UPLOAD_MAX_MB` | `1024` | The largest playlist, EPG or backup file you can upload, in megabytes. A [reverse proxy](../deployment/caddy-vs-nginx.md) in front of M3U Editor may have a lower limit of its own. |
 | `PLUGIN_INSTALL_MODE`, `PLUGIN_DEV_DIRECTORIES` | `normal`, none | `dev` also reads plugins from the comma-separated folders in `PLUGIN_DEV_DIRECTORIES`, for [writing your own](../extensions/developing-plugins.md#testing-locally). |
 | `PLUGIN_AUTO_TRUST_OFFICIAL` | `true` | Trust official plugins as they install from the M3U Editor team's GitHub releases. |
 | `PLUGIN_UPDATE_CHECK_ENABLED`, `PLUGIN_UPDATE_CHECK_FREQUENCY` | `true`, `4` | Check plugins that have a GitHub repository for new releases, every this many hours. |
