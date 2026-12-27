@@ -100,7 +100,7 @@ server {
 }
 ```
 
-`client_max_body_size` allows large uploads, like M3U and EPG files or backups.
+`client_max_body_size` allows large uploads, like M3U and EPG files or backups. If you raise [`UPLOAD_MAX_MB`](/docs/advanced/environment-variables) *(v0.14.15+)*, raise it too.
 
 </TabItem>
 <TabItem value="traefik" label="Traefik">
@@ -135,6 +135,8 @@ A reverse proxy makes M3U Editor reachable from anywhere, so:
 ## The bundled Nginx and Caddy
 
 The [fully external](/docs/deployment/docker-compose#fully-external) compose files include their own web server instead of the one inside the editor container. Their config files, `nginx.conf` and `Caddyfile`, already route the app, the proxy, and websockets, and serve plain HTTP on port `36400`.
+
+*(v0.14.15+)* `nginx.conf` no longer limits upload size, so [`UPLOAD_MAX_MB`](/docs/advanced/environment-variables) decides it. Older copies stop at 100 MB: to upload larger files, download the file again or set its `client_max_body_size` to `0`.
 
 If another reverse proxy sits in front, leave them as they are and point it at port `36400`, as above. To have them serve HTTPS themselves:
 

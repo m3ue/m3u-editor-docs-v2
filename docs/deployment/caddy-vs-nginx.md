@@ -136,6 +136,8 @@ A reverse proxy makes M3U Editor reachable from anywhere, so:
 
 The [fully external](./docker-compose.md#fully-external) compose files put their own web server in front of the editor container. Their config files, `nginx.conf` and `Caddyfile`, already route the app, the proxy, and websockets, and serve plain HTTP on port `36400`.
 
+`nginx.conf` no longer limits upload size, so [`UPLOAD_MAX_MB`](../advanced/environment-variables.md) decides it. Older copies stop at 1024 MB: if you raise the setting, download the file again or set its `client_max_body_size` to `0`.
+
 If another reverse proxy sits in front, leave them as they are and point it at port `36400`, as above. To have them serve HTTPS themselves:
 
 <Tabs groupId="bundled-web-server" queryString>

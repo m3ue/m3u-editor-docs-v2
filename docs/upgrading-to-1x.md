@@ -115,6 +115,8 @@ These 0.x variables are no longer used, and can be removed:
 | `COPILOT_PROVIDER`, `COPILOT_MODEL` | Pick these in **Settings → AI Copilot**. Provider API keys still work. |
 | `LOG_ANONYMIZE`, `REVERB_VERIFY`, `XTREAM_MOVIE_FOLDER`, `XTREAM_SERIES_FOLDER`, `XTREAM_STRM_FOLDER` | No longer read. |
 
+`ALLOW_PRIVATE_SOURCE_URLS` and `UPLOAD_MAX_MB` work the same in both versions, so keep them if you've set them.
+
 If you run the **fully external** setup, update your `nginx.conf` or `Caddyfile` from the repository: they now proxy to the editor's `APP_PORT`, and the shared `app-public` volume is no longer needed.
 
 ## Going back

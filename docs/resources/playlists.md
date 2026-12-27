@@ -39,12 +39,16 @@ If the provider blocks the default client, set a **User agent**. **Disable SSL v
 </TabItem>
 <TabItem value="m3u" label="M3U URL or file">
 
-Enter the playlist's **URL or Local file path**, or upload the **File**. A local path is read from inside the container, so the file must be in a mounted folder. Only admins can use a local path, since it reads files on the server. Other users can enter a URL or upload the file.
+Enter the playlist's **URL or Local file path**, or upload the **File**. A local path is read from inside the container, so the file must be in a mounted folder. Only admins can use a local path, since it reads files on the server. Other users can enter a URL or upload the file. Uploads can be up to 1024 MB, unless you change [`UPLOAD_MAX_MB`](../advanced/environment-variables.md).
 
 If the provider blocks the default client, set a **User agent**. **Disable SSL verification** is there for providers with broken certificates.
 
 </TabItem>
 </Tabs>
+
+:::note Sources on your local network
+Only an admin's sources can use private addresses, like Threadfin or a tuner on your LAN. To allow it for every user, set [`ALLOW_PRIVATE_SOURCE_URLS=true`](../advanced/environment-variables.md).
+:::
 
 The wizard then walks through the source's other settings, checking each step before it moves on. They can all be changed later, so it's fine to keep choosing **Next** and save. The first sync starts right away, and a notification tells you when it's done.
 
@@ -84,7 +88,11 @@ An invalidated sync isn't retried early; it waits for the next scheduled sync. T
 
 **View Sync Runs** on the source lists each sync with its status and timing. With **Enable Sync Logs** on (under **Output → Playlist Output**), **View Sync Logs** shows what each sync added and removed. *(v0.13.3+)* Logs include series, and can be filtered by **Content Type** and by change.
 
-If a sync looks stuck, **Reset Processing State** clears its lock so a new sync can run, and **Reset status** also clears its status and progress. *(v0.14.0+)* Both stop the sync that was running: its remaining steps are skipped, so the sync you start next doesn't run beside it and contact your provider twice. A step that's already underway, such as a download, finishes first.
+A source only runs one import at a time. A sync you start while another is importing is skipped, even with **Sync and Process**.
+
+A bad download doesn't replace your channels. If an M3U source clearly isn't a playlist (an HTML error or login page, for example), the sync fails and the source keeps its channels and their guide mappings. The same goes for an uploaded file or local path.
+
+If a sync looks stuck, **Reset Processing State** clears its lock so a new sync can run, and **Reset status** also clears its status and progress. *(v0.14.0+)* Both stop the sync that was running: its remaining steps are skipped, so the sync you start next doesn't run beside it and contact your provider twice. A download that's already underway may still finish, but nothing from it is saved.
 
 ## Source settings
 

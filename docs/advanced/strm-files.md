@@ -74,8 +74,6 @@ Add the folder as a **Movies** or **TV Shows** library, depending on the type. U
 | **Generate NFO files** | Write `.nfo` files with plot, cast, ratings, and artwork, for Kodi, Jellyfin, and Plex. |
 | **Refresh media server library after sync** | Ask a [media server integration](../integrations/emby_integration_settings.md) to scan its library once files are written. |
 
-The folder names `Movies`, `Series`, and `strm` used in some paths can be changed with the `XTREAM_MOVIE_FOLDER`, `XTREAM_SERIES_FOLDER`, and `XTREAM_STRM_FOLDER` [environment variables](environment-variables#storage).
-
 To run something else when files are written, like a script, use a [post process](admin-tools#post-processing) on **VOD Stream Files Synced** or **Series Stream Files Synced**.
 
 ## Troubleshooting
@@ -83,6 +81,7 @@ To run something else when files are written, like a script, use a [post process
 | Problem | What to check |
 |---|---|
 | No files are written | The setting is enabled and assigned, the items are enabled, and the **Sync Location** is inside a mounted folder M3U Editor can write to. |
+| `STRM File Sync Incomplete` or `STRM File Sync Failed` | Some folders or files couldn't be written. The notification names what failed. Check M3U Editor can write to the **Sync Location** and there's free disk space, then sync again. |
 | Series have no episode files | **Fetch Provider Metadata** has run for them. |
 | The media server shows no items | The library type matches (Movies or TV Shows), and the path is the one the media server sees. |
 | Titles are matched wrong | Add the year and TMDB ID to names, and use [TMDB](../integrations/tmdb_integration.md) metadata. |

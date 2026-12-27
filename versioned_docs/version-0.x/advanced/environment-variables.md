@@ -71,6 +71,8 @@ See [Editor Configuration](/docs/configuration#database) for each setup, [SQLite
 | `PROXY_URL_OVERRIDE`, `PROXY_URL_OVERRIDE_INCLUDE_LOGOS` | None | The proxy's **Override URL**, and whether logos use it. Lock the settings. |
 | `MEDIA_SERVER_PROXY_URL_VERSION` | `1` | Raise it to make every media server stream link generated before stop working. |
 | `ALLOW_PRIVATE_WEBHOOK_URLS` | `false` | Let post-process webhooks call private addresses, like a media server on your LAN. |
+| `ALLOW_PRIVATE_STREAM_CHECKS` | `false` | *(v0.14.10+)* Let every user's stream checks (availability, probes, and scrubbers) reach private addresses, and *(v0.14.13+)* AIOStreams playback too. Admins' always can. |
+| `ALLOW_PRIVATE_SOURCE_URLS` | `false` | *(v0.14.15+)* Let every user's playlists, EPGs, and Xtream accounts use private addresses, like Threadfin or a tuner on your LAN. Admins' always can. Without it, other users' sources on private addresses stop syncing. |
 
 The embedded proxy also reads these, which a separate proxy container sets for itself:
 
@@ -110,7 +112,7 @@ The embedded proxy also reads these, which a separate proxy container sets for i
 | `DEFAULT_EPG_CATCHUP_DAYS` | `7` | Catch-up days reported when a channel has catch-up but no duration. `0` reports none. |
 | `STUCK_PROCESSING_MINUTES` | `240` | After this long, a playlist or EPG stuck in "processing" is reset so it can sync again. |
 | `SYNC_RUN_STALE_MINUTES` | `20` | After this long without progress, a sync run is marked as failed. |
-| `ALLOWED_PLAYLIST_DOMAINS` | None | Only allow playlist URLs from these domains, comma-separated, with wildcards. Locks the setting. |
+| `ALLOWED_PLAYLIST_DOMAINS` | None | Only allow playlist URLs from these domains, comma-separated, with wildcards. *(v0.14.15+)* Also applies to connection tests and the API. Locks the setting. |
 | `TVGID_REGEX` | `/[^a-zA-Z0-9_\-\.]/` | Characters removed from generated `tvg-id` values. |
 
 ## Images
@@ -161,6 +163,7 @@ Only the value `false` turns these off. A blank or any other value leaves them o
 | `SHOW_WAN_DETAILS` | None | Show or hide the WAN address in the menu. Locks the setting. |
 | `COPILOT_PROVIDER`, `COPILOT_MODEL`, and provider keys | | The [AI Copilot](/docs/ai-copilot/configuration#provider-and-model). |
 | `BACKUP_ARCHIVE_PASSWORD` | None | Encrypt backup files with this password. |
+| `UPLOAD_MAX_MB` | `1024` | *(v0.14.15+)* The largest playlist, EPG, or backup file you can upload, in whole megabytes. A [reverse proxy](/docs/deployment/caddy-vs-nginx) in front of M3U Editor may have a lower limit of its own. |
 | `PLUGIN_*` | | [Plugins](/docs/extensions/overview), such as `PLUGIN_INSTALL_MODE` and `PLUGIN_GITHUB_TOKEN`. |
 
 ## Live updates

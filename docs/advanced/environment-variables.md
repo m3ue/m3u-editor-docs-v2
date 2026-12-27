@@ -72,6 +72,7 @@ See [Editor Configuration](../configuration.md#database) for each setup, [SQLite
 | `ALLOW_PRIVATE_WEBHOOK_URLS` | `false` | Let post-process webhooks call private addresses, like a media server on your LAN. |
 | `ALLOW_PRIVATE_STREAM_CHECKS` | `false` | Let every user's stream checks (availability, probes, and scrubbers) and AIOStreams playback reach private addresses. Admins' always can. |
 | `ALLOW_PRIVATE_SOURCE_URLS` | `false` | Let every user's playlists, EPGs, and Xtream accounts use private addresses, like Threadfin or a tuner on your LAN. Admins' always can. Without it, other users' sources on private addresses stop syncing. |
+| `SESSION_SECURE_COOKIE` | Per visitor | Whether login cookies only work over HTTPS. By default that follows how each visitor connects, so you can sign in over both `http://` and `https://`. `true` or `false` decides it for everyone. |
 
 The embedded proxy also reads these, which a separate proxy container sets for itself:
 
@@ -109,7 +110,7 @@ The embedded proxy also reads these, which a separate proxy container sets for i
 | `DEFAULT_EPG_CATCHUP_DAYS` | `7` | Catch-up days reported when a channel has catch-up but no duration. `0` reports none. |
 | `STUCK_PROCESSING_MINUTES` | `240` | After this long, a playlist or EPG stuck in "processing" is reset so it can sync again. |
 | `SYNC_RUN_STALE_MINUTES` | `20` | After this long without progress, a sync run is marked as failed. |
-| `ALLOWED_PLAYLIST_DOMAINS` | None | Only allow playlist URLs from these domains, comma-separated, with wildcards. Locks the setting. |
+| `ALLOWED_PLAYLIST_DOMAINS` | None | Only allow playlist URLs from these domains, comma-separated, with wildcards. Also applies to connection tests and the API. Locks the setting. |
 | `TVGID_REGEX` | `/[^a-zA-Z0-9_\-\.]/` | Characters removed from generated `tvg-id` values. |
 
 ## Images

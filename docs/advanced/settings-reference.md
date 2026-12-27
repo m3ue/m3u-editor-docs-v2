@@ -25,7 +25,7 @@ When an environment variable is set for a setting, the field is locked and shows
 | | **Suppress success notifications** | Hide success and information pop-ups from background tasks. Errors and warnings always show. |
 | **Date & time** | **Application Timezone** | The timezone for every date and time in the app, and for schedules. Overrides `TZ`. |
 | | **Date Format** | How dates are shown, from presets or a custom format. |
-| **Allowed Playlist Domains** | **Allowed domains** | Only allow playlist URLs from these domains (wildcards allowed). Empty allows any. |
+| **Allowed Playlist Domains** | **Allowed domains** | Only allow playlist URLs from these domains (wildcards allowed). Empty allows any. Also applies to connection tests and the API. |
 | **Xtream API Panel Settings** | **Enhanced output enabled** | Extra Xtream API fields that [M3U TV](../m3u-tv/overview.md) needs. On by default; leave it on. |
 | | **HTTP Port**, **HTTPS Port** | The ports your Xtream API tells players to use, when they differ from `APP_PORT` and 443, for example behind a reverse proxy. |
 | | **Xtream API panel message** | A message players can show from the Xtream API. |

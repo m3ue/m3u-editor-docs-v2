@@ -29,6 +29,9 @@ Find your problem below. Most pages in these docs also end with their own troubl
 | The sync finished but there are no channels in my player | New channels are imported **disabled**. Enable the groups you want. See [Sources](./resources/playlists.md#add-a-source). |
 | `cURL error 56: Recv failure: Connection reset by peer` | Your provider closed the connection. Open the playlist URL in a browser on the same network. If that works, copy your browser's user agent into the source's **User agent** field. |
 | `Invalid EXTINF format` | A line in the M3U file is malformed. A normal line looks like `#EXTINF:-1 tvg-id="id" tvg-name="Name" tvg-logo="https://example.com/logo.png" group-title="Group",Title`. |
+| `URL host ... resolves to a private/reserved IP` | Only an admin's sources and EPGs can use addresses on your local network. To allow it for every user, set [`ALLOW_PRIVATE_SOURCE_URLS=true`](./advanced/environment-variables.md). |
+| A playlist, EPG, or backup file is too large to upload | Raise [`UPLOAD_MAX_MB`](./advanced/environment-variables.md). If you use a reverse proxy, [raise its limit](./deployment/caddy-vs-nginx.md) too. |
+| `Invalid playlist file` | M3U Editor couldn't download or read the playlist, or what it got isn't one. Open the URL in a browser: an expired login or blocked request often returns a web page instead. Your existing channels are kept. |
 | Large syncs time out | Turn on **Fetch by category** in the source's **Processing** tab, or raise `PLAYLIST_DOWNLOAD_TIMEOUT`. |
 | A media server sync times out | Raise `MEDIA_SERVER_REQUEST_TIMEOUT` for a slow or remote server, and `MEDIA_SERVER_SYNC_TIMEOUT` for a very large library. See [Environment variables](./advanced/environment-variables.md). |
 | Titles removed from my media server are still listed | *(v0.14.9+)* If any movie or series failed during a sync, that sync keeps the existing movies or series instead of removing ones it didn't see, so a partial sync can't wipe your library. Fix whatever made those items fail (often a timeout, see the row above) and they are removed on the next clean sync. |
@@ -41,6 +44,7 @@ Find your problem below. Most pages in these docs also end with their own troubl
 | Problem | What to check |
 |---|---|
 | A channel won't play | Try it with the **Play** button in M3U Editor. If it fails there too, the provider's stream is down, or you're at your connection limit. |
+| `This stream couldn't be loaded` in the in-app player | The provider's stream is down, or your browser can't play its format. Choose **Retry**. If it keeps failing but plays in other players, see [below](#the-in-app-player-wont-play-a-channel). |
 | "Too many connections" | Your provider's connection limit is reached. Use [Stop oldest stream when limit reached](./proxy/failover.md#connection-limits), or pool accounts with [Provider Profiles](./advanced/playlist-pooled_providers.md). |
 | Streams buffer or loop in Kodi | Turn on [Strict Live TS](./proxy/strict-live-ts.md) for the playlist. |
 | HLS streams loop every few seconds | Turn on [Sticky Sessions](./proxy/sticky-sessions.md) for the playlist. |

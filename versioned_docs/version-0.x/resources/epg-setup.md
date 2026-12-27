@@ -27,7 +27,7 @@ Go to **EPG → EPGs**, choose **New EPG**, and pick the **EPG type**:
 <Tabs groupId="epg-type" queryString>
 <TabItem value="xmltv" label="File, URL or Path" default>
 
-For an XMLTV guide, enter its **URL or Local file path**, or upload a **File**. Compressed files (`.xml.gz`) work too.
+For an XMLTV guide, enter its **URL or Local file path**, or upload a **File**. Compressed files (`.xml.gz`) work too. *(v0.14.13+)* Only admins can use a local path, since it reads files on the server. *(v0.14.15+)* Uploads can be up to 1024 MB, unless you change [`UPLOAD_MAX_MB`](/docs/advanced/environment-variables).
 
 - **User agent** and **Disable SSL verification** help with sources that block the default client.
 - **Provider Playlist** ties the guide to a playlist from the same provider, so the guide's URL follows that playlist's [DNS failover](xtream-dns-failover).
@@ -55,9 +55,13 @@ If you don't use Schedules Direct, [`SCHEDULES_DIRECT_ENABLED=false`](/docs/adva
 </TabItem>
 </Tabs>
 
+:::note Sources on your local network
+*(v0.14.15+)* Only an admin's EPGs can use private addresses, like Threadfin or a tuner on your LAN. To allow it for every user, set [`ALLOW_PRIVATE_SOURCE_URLS=true`](/docs/advanced/environment-variables).
+:::
+
 Each EPG syncs on its own schedule under **Scheduling**. **Auto resync on failure** retries a failed sync, or one that finds no channels, after 1 minute, then 2, then 3, up to **Max retry attempts**.
 
-If a sync looks stuck, **Reset status** clears it so the EPG can sync again. *(v0.14.0+)* It also stops the sync that was running, so the next one doesn't run beside it and download the guide twice.
+If a sync looks stuck, **Reset status** clears it so the EPG can sync again. *(v0.14.0+)* It also stops the sync that was running, so the next one doesn't run beside it and download the guide twice. *(v0.14.15+)* Nothing from the stopped sync is saved, so the EPG keeps its last guide and channel mappings.
 
 *(v0.13.5+)* A bad download doesn't wipe your guide. If a source sends something that isn't XMLTV (an HTML error or login page, for example), or a file that ends partway through, the sync fails with the reason in your notifications and the EPG keeps its last good guide and channel mappings. Schedules Direct works the same way: when the service reports an error or returns no stations, the existing guide is kept.
 

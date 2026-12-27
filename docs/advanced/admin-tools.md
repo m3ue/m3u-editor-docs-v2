@@ -40,7 +40,7 @@ To sign in through an identity provider instead of passwords, see [Single Sign-O
 | Action | What it does |
 |---|---|
 | **Create Backup** | Back up now. **Include Files** adds your uploaded playlist and EPG files. |
-| **Upload Backup** | Add a backup `.zip` from another machine. |
+| **Upload Backup** | Add a backup `.zip` from another machine. Up to 1024 MB, unless you change [`UPLOAD_MAX_MB`](../advanced/environment-variables.md). |
 | **Restore Backup** | Replace everything with a backup. |
 
 Backups are saved in the `m3u-editor-backups` folder inside your `./data` volume, so they survive updates. They're still on the same disk as everything else, so download one from the list now and then, or copy that folder somewhere safe.
