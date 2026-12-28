@@ -28,6 +28,10 @@ Integrations connect M3U Editor to other services: your media servers, TMDB for 
 
 Most integrations need the **Use Integrations** permission on your user account, which admins have.
 
+:::note Servers on your local network
+*(v0.14.16+)* Only an admin's Emby, Jellyfin, Plex, WebDAV, AIOStreams, Sonarr, and Radarr servers can use private addresses. To allow it for every user, turn on **Allow private servers and channels for all users** in [Settings → General](/docs/advanced/settings-reference#general).
+:::
+
 ## How streams flow
 
 Every source, whether an IPTV provider, a media server, or AIOStreams, reaches your players through M3U Editor. The player never sees the source's address or credentials.

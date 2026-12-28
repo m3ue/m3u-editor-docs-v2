@@ -56,7 +56,7 @@ If you don't use Schedules Direct, [`SCHEDULES_DIRECT_ENABLED=false`](/docs/adva
 </Tabs>
 
 :::note Sources on your local network
-*(v0.14.15+)* Only an admin's EPGs can use private addresses, like Threadfin or a tuner on your LAN. To allow it for every user, set [`ALLOW_PRIVATE_SOURCE_URLS=true`](/docs/advanced/environment-variables).
+*(v0.14.15+)* Only an admin's EPGs can use private addresses, like Threadfin or a tuner on your LAN. To allow it for every user, set [`ALLOW_PRIVATE_SOURCE_URLS=true`](/docs/advanced/environment-variables) or *(v0.14.16+)* turn on **Allow private playlist and EPG sources for all users** in [Settings → General](/docs/advanced/settings-reference#general).
 :::
 
 Each EPG syncs on its own schedule under **Scheduling**. **Auto resync on failure** retries a failed sync, or one that finds no channels, after 1 minute, then 2, then 3, up to **Max retry attempts**.

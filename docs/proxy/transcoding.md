@@ -70,6 +70,18 @@ The arguments are an FFmpeg command with placeholders. `{input_url}` is replaced
 
 Write the arguments for software encoding (`libx264`). When the proxy finds a GPU, it switches to hardware encoding on its own. Arguments are checked before they're used, and anything that looks like a shell command is rejected.
 
+### Options a profile can't use
+
+Some options are refused because they could run programs or reach files on the proxy's server. The stream doesn't start, and the error names the option, like `yt-dlp option --exec isn't allowed in a stream profile`.
+
+| Backend | Applies to | What's refused |
+|---|---|---|
+| **yt-dlp** | Every profile, admins' included | Anything outside a list of format, network, retry, and login options |
+| **Streamlink** | Every profile, admins' included | Options that start a player, record or write files, or load plugins, config files, cookies, or certificates |
+| **FFmpeg** | Profiles owned by a user who isn't an admin | Extra inputs, outputs other than the stream, and options or filters that read or write files |
+
+For cookies, use the profile's **Cookies File Path** instead of an option. The default profiles aren't affected.
+
 ## Adaptive profiles
 
 An adaptive profile chooses another profile for each channel when it starts, based on what [stream probing](../advanced/stream-probing.md) found out about it. Assign one adaptive profile to a whole playlist, and let it send HEVC channels one way and everything else another.
@@ -116,4 +128,5 @@ curl -X POST "http://m3u-proxy:38085/transcode" \
 |---|---|
 | The profile doesn't apply | The playlist or channel is proxied, and the profile is assigned where your player gets its streams (the playlist, not the in-app player defaults). |
 | Playback stutters | Open the [Stream Monitor](stream-monitor). If the encoder's speed is below `1.0x`, it can't keep up: use a GPU or a lighter profile. |
+| `... isn't allowed in a stream profile` | Remove the option it names from the profile. See [Options a profile can't use](#options-a-profile-cant-use). |
 | FFmpeg rejects the arguments | `{input_url}` is in the arguments, and bitrates have a unit, like `2500k` or `2M`. |

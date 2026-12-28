@@ -70,8 +70,8 @@ See [Editor Configuration](../configuration.md#database) for each setup, [SQLite
 | `PROXY_URL_OVERRIDE`, `PROXY_URL_OVERRIDE_INCLUDE_LOGOS` | None | The proxy's **Override URL**, and whether logos use it. Lock the settings. |
 | `MEDIA_SERVER_PROXY_URL_VERSION` | `1` | Raise it to make every media server stream link generated before stop working. |
 | `ALLOW_PRIVATE_WEBHOOK_URLS` | `false` | Let post-process webhooks call private addresses, like a media server on your LAN. |
-| `ALLOW_PRIVATE_STREAM_CHECKS` | `false` | Let every user's stream checks (availability, probes, and scrubbers) and AIOStreams playback reach private addresses. Admins' always can. |
-| `ALLOW_PRIVATE_SOURCE_URLS` | `false` | Let every user's playlists, EPGs, and Xtream accounts use private addresses, like Threadfin or a tuner on your LAN. Admins' always can. Without it, other users' sources on private addresses stop syncing. |
+| `ALLOW_PRIVATE_STREAM_CHECKS` | `false` | Let every user's stream checks (availability, probes, and scrubbers) and AIOStreams playback reach private addresses. Admins' always can. **Allow private servers and channels for all users** in **Settings → General** allows this too. |
+| `ALLOW_PRIVATE_SOURCE_URLS` | None | Let every user's playlists, EPGs, and Xtream accounts use private addresses, like Threadfin or a tuner on your LAN. Admins' always can. Overrides **Allow private playlist and EPG sources for all users** in **Settings → General** and locks it, whether it's `true` or `false`. With both off, other users' sources on private addresses don't sync. |
 | `SESSION_SECURE_COOKIE` | Per visitor | Whether login cookies only work over HTTPS. By default that follows how each visitor connects, so you can sign in over both `http://` and `https://`. `true` or `false` decides it for everyone. |
 
 The embedded proxy also reads these, which a separate proxy container sets for itself:

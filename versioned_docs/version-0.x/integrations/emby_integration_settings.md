@@ -17,7 +17,7 @@ A media server integration brings your own movie and TV library into M3U Editor.
 |---|---|---|
 | **Emby**, **Jellyfin** | An Emby or Jellyfin server | [Emby and Jellyfin](emby_integration) |
 | **Plex** | A Plex Media Server, including Live TV & DVR tuner setup | [Plex](plex_integration) |
-| **Local Media** | Video files in a folder mounted into the container | [Local Media](local_media_integration) |
+| **Local Media** | Video files in a folder mounted into the container. *(v0.14.16+)* Admins only | [Local Media](local_media_integration) |
 | **WebDAV** | Files on a NAS, Nextcloud, or a service like TorBox | [WebDAV](webdav_integration) |
 | **AIOStreams** | On-demand debrid catalogs | [AIOStreams](aiostreams_integration) |
 

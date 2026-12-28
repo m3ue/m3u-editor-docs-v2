@@ -47,7 +47,7 @@ If the provider blocks the default client, set a **User agent**. **Disable SSL v
 </Tabs>
 
 :::note Sources on your local network
-Only an admin's sources can use private addresses, like Threadfin or a tuner on your LAN. To allow it for every user, set [`ALLOW_PRIVATE_SOURCE_URLS=true`](../advanced/environment-variables.md).
+Only an admin's sources can use private addresses, like Threadfin or a tuner on your LAN. To allow it for every user, turn on **Allow private playlist and EPG sources for all users** in [Settings → General](../advanced/settings-reference.md#general), or set [`ALLOW_PRIVATE_SOURCE_URLS=true`](../advanced/environment-variables.md).
 :::
 
 The wizard then walks through the source's other settings, checking each step before it moves on. They can all be changed later, so it's fine to keep choosing **Next** and save. The first sync starts right away, and a notification tells you when it's done.

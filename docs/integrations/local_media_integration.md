@@ -14,6 +14,10 @@ import { Steps, Step } from '@site/src/components/Steps';
 
 Local Media serves video files from folders on your server, without a separate media server. M3U Editor scans the folders, works out titles, years, seasons, and episodes from the file and folder names, and can fill in artwork and details from [TMDB](tmdb_integration).
 
+:::note Admins only
+Only admins can use Local Media, since it reads folders on the server. If a user who isn't an admin already has a Local Media integration, it stops scanning and playing. To keep using those folders, add them again from an admin account.
+:::
+
 ## Set it up
 
 <Steps>
@@ -92,6 +96,7 @@ Episode files can be named any of these ways:
 
 | Problem | What to check |
 |---|---|
+| `Only an admin's Local Media can read folders on this server` | The integration belongs to a user who isn't an admin. Add it from an admin account. |
 | The path isn't found | The **Container Path** matches the right-hand side of the volume mount, and you recreated the container after adding it. |
 | Nothing is found | The **Content Type** is right, **Scan Recursively** is on for nested folders, and the file extensions are in the list. |
 | Episodes land in the wrong show | Each show has its own folder with season folders, and episodes use `S01E02` or `1x02`. |

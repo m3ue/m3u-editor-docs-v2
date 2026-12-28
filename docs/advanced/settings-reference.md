@@ -26,9 +26,17 @@ When an environment variable is set for a setting, the field is locked and shows
 | **Date & time** | **Application Timezone** | The timezone for every date and time in the app, and for schedules. Overrides `TZ`. |
 | | **Date Format** | How dates are shown, from presets or a custom format. |
 | **Allowed Playlist Domains** | **Allowed domains** | Only allow playlist URLs from these domains (wildcards allowed). Empty allows any. Also applies to connection tests and the API. |
+| **Private addresses** | **Allow private servers and channels for all users** | Let users who aren't admins use private addresses, the ones on your local network, for Emby, Jellyfin, Plex, WebDAV, AIOStreams, Sonarr, Radarr, and channel URLs. Off by default. Admins always can. |
+| | **Allow private playlist and EPG sources for all users** | The same for their playlists, Xtream accounts, and EPGs, like Threadfin or a tuner. Every user's channels can then use private addresses too. Off by default. Also `ALLOW_PRIVATE_SOURCE_URLS`. |
 | **Xtream API Panel Settings** | **Enhanced output enabled** | Extra Xtream API fields that [M3U TV](../m3u-tv/overview.md) needs. On by default; leave it on. |
 | | **HTTP Port**, **HTTPS Port** | The ports your Xtream API tells players to use, when they differ from `APP_PORT` and 443, for example behind a reverse proxy. |
 | | **Xtream API panel message** | A message players can show from the Xtream API. |
+
+:::warning Private addresses
+Turning on either setting also lets users reach other services on your local network. Only do it if you trust every user.
+
+With both off, one gap remains: FFmpeg, yt-dlp, and Streamlink follow redirects themselves. A public address that redirects to a private one is still reached by transcoded streams and DVR recordings.
+:::
 
 **Test WebSocket** at the top of the page checks that live updates reach your browser. If no pop-up appears, see [Reverse Proxy and HTTPS](../deployment/caddy-vs-nginx.md#what-the-reverse-proxy-needs).
 
