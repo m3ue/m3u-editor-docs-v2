@@ -7,6 +7,10 @@
       "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-android.apk",
       "size": 176056904
     },
+    "ios.ipa": {
+      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-ios.ipa",
+      "size": 30289852
+    },
     "linux-amd64.deb": {
       "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-linux-amd64.deb",
       "size": 59695140
@@ -27,6 +31,14 @@
       "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-linux.zip",
       "size": 81428522
     },
+    "macos.dmg": {
+      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-macos.dmg",
+      "size": 78052558
+    },
+    "tvos.ipa": {
+      "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-tvos.ipa",
+      "size": 30553854
+    },
     "web.json": {
       "url": "https://github.com/m3ue/m3u-tv/releases/download/v1.5.0/m3u-tv-v1.5.0-web.json",
       "size": 260
@@ -44,5 +56,5 @@
       "size": 68752117
     }
   },
-  "fetchedAt": "2026-12-24T22:09:15.394Z"
+  "fetchedAt": "2026-12-29T19:08:11.771Z"
 }

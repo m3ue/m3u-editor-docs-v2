@@ -1,24 +1,40 @@
 {
-  "tag": "v0.14.13",
-  "url": "https://github.com/m3ue/m3u-editor/releases/tag/v0.14.13",
-  "publishedAt": "2026-12-24T19:12:42Z",
-  "features": [],
+  "tag": "v0.14.16",
+  "url": "https://github.com/m3ue/m3u-editor/releases/tag/v0.14.16",
+  "publishedAt": "2026-12-29T19:07:55Z",
+  "features": [
+    {
+      "text": "Add private address settings and tighten access checks",
+      "scope": null,
+      "pr": null
+    }
+  ],
   "fixes": [
     {
-      "text": "Close EPG file read, media server URL forgery, SVG XSS and AIOStreams SSRF",
-      "scope": "security",
+      "text": "Hold recordings, broadcasts and probes to their owner's private-address limit",
+      "scope": null,
       "pr": null
     },
     {
-      "text": "Advance live failover past skipped backups",
-      "scope": "failover",
-      "pr": 1956
+      "text": "Keep series, show and episode ids apart in NFOs, folders and recordings",
+      "scope": null,
+      "pr": 2000
+    },
+    {
+      "text": "Keep an episode's own TMDB and TVDB ids",
+      "scope": null,
+      "pr": 2000
+    },
+    {
+      "text": "Report a Discord alert the webhook rejects",
+      "scope": null,
+      "pr": 2003
     }
   ],
   "counts": {
-    "features": 0,
-    "fixes": 2,
-    "maintenance": 2
+    "features": 1,
+    "fixes": 4,
+    "maintenance": 3
   },
-  "fetchedAt": "2026-12-24T22:09:15.358Z"
+  "fetchedAt": "2026-12-29T19:08:11.665Z"
 }

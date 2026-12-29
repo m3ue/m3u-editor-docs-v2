@@ -4,7 +4,7 @@
       "login": "sparkison",
       "avatar_url": "https://avatars.githubusercontent.com/u/4400104?v=4",
       "html_url": "https://github.com/sparkison",
-      "contributions": 10772
+      "contributions": 10799
     },
     {
       "login": "Grimothy",
@@ -205,9 +205,9 @@
       "contributions": 1
     },
     {
-      "login": "bslatyer",
+      "login": "ajmarqs",
       "avatar_url": "https://avatars.githubusercontent.com/u/64551242?v=4",
-      "html_url": "https://github.com/bslatyer",
+      "html_url": "https://github.com/ajmarqs",
       "contributions": 1
     },
     {
@@ -271,7 +271,7 @@
         "login": "sparkison",
         "avatar_url": "https://avatars.githubusercontent.com/u/4400104?v=4",
         "html_url": "https://github.com/sparkison",
-        "contributions": 8992
+        "contributions": 9006
       },
       {
         "login": "Grimothy",
@@ -442,9 +442,9 @@
         "contributions": 1
       },
       {
-        "login": "bslatyer",
+        "login": "ajmarqs",
         "avatar_url": "https://avatars.githubusercontent.com/u/64551242?v=4",
-        "html_url": "https://github.com/bslatyer",
+        "html_url": "https://github.com/ajmarqs",
         "contributions": 1
       },
       {
@@ -495,7 +495,7 @@
         "login": "sparkison",
         "avatar_url": "https://avatars.githubusercontent.com/u/4400104?v=4",
         "html_url": "https://github.com/sparkison",
-        "contributions": 516
+        "contributions": 521
       },
       {
         "login": "hektyc",
@@ -581,7 +581,7 @@
         "login": "sparkison",
         "avatar_url": "https://avatars.githubusercontent.com/u/4400104?v=4",
         "html_url": "https://github.com/sparkison",
-        "contributions": 296
+        "contributions": 304
       },
       {
         "login": "Grimothy",
@@ -647,5 +647,5 @@
       }
     ]
   },
-  "fetchedAt": "2026-12-24T22:09:16.214Z"
+  "fetchedAt": "2026-12-29T19:08:12.336Z"
 }
