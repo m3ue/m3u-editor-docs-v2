@@ -35,7 +35,9 @@ When an environment variable is set for a setting, the field is locked and shows
 :::warning Private addresses
 Turning on either setting also lets users reach other services on your local network. Only do it if you trust every user.
 
-With both off, one gap remains: FFmpeg, yt-dlp, and Streamlink follow redirects themselves. A public address that redirects to a private one is still reached by transcoded streams and DVR recordings.
+With both off, a public address can't lead to a private one either. Redirects and playlists are checked too, including in transcoded streams and DVR recordings. If the proxy runs in its own container, update it along with M3U Editor.
+
+For these users, a proxy set in a stream profile must be an HTTP one, not SOCKS. In a profile they own, it can't be on a private address.
 :::
 
 **Test WebSocket** at the top of the page checks that live updates reach your browser. If no pop-up appears, see [Reverse Proxy and HTTPS](/docs/deployment/caddy-vs-nginx#what-the-reverse-proxy-needs).
