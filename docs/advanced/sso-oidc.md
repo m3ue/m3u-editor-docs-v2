@@ -205,7 +205,7 @@ These use Sanctum or JWT Bearer tokens, not browser sessions, so they need to be
 - `/playlist/<uuid>/sync`, `/epg/<uuid>/sync` (rate-limited refresh triggers)
 - `/app`, `/apps` (Reverb websocket, if proxied through the same hostname)
 - `/m3u-tv`, `/m3u-tv/*` (the [M3U TV web app](../m3u-tv/overview.md), if installed)
-- `/playlist/v/<uuid>/*` (redirects to the M3U TV web app, which replaced 0.x's guest playlist viewer)
+- `/playlist/v/<uuid>/*` (redirects to the M3U TV web app, which replaced the guest portal in v0.15.0)
 
 </details>
 

@@ -183,7 +183,7 @@ The actions menu on a source has more tools:
 | **Create Merged Playlist with Local Media** | *(v0.13.5+)* With **Prefer media server sources** on, create a [Merged Playlist](merged-playlist#add-your-local-media-to-a-provider-playlist) of this source plus your media server libraries. |
 | **Purge Series** | Delete every series in the source. |
 
-*(v1.0.0+)* 0.x's **Public URL** (the guest portal) is gone: people with a login for the source watch in a browser with the [M3U TV web app](playlist-auth#watching-in-a-browser) instead.
+*(v0.15.0+)* The **Public URL** action (the guest portal) is gone: people with a login for the source watch in a browser with the [M3U TV web app](playlist-auth#watching-in-a-browser) instead.
 
 ### Moving to a new provider
 

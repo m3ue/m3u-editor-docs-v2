@@ -86,7 +86,7 @@ Admins can reorder and hide sidebar entries for everyone in **Settings → Navig
 
 ### Watching in a browser
 
-0.x's guest portal (`/playlist/v/{uuid}`) is replaced by the [M3U TV web app](./m3u-tv/overview.md) at `/m3u-tv/`. Old guest portal links open the web app. Install it from **Settings → TV App**.
+If you're coming from a version before 0.15.0, the guest portal (`/playlist/v/{uuid}`) is gone. The [M3U TV web app](./m3u-tv/overview.md#in-a-browser) at `/m3u-tv/` replaces it, and old guest portal links open the web app. If people use those links, install the web app from **Settings → TV App** before you upgrade (it's there since 0.14.6). Until it's installed, the links only show a message that it isn't.
 
 ### Plugins
 

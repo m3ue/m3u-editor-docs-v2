@@ -51,7 +51,7 @@ Below the login details, each Playlist Auth has switches for the extra features 
 
 Anyone with a login can also watch in a web browser, in the [M3U TV web app](../m3u-tv/overview.md) at `http://your-server:36400/m3u-tv/`, once it's installed in **Settings → TV App**. They sign in with a login for the playlist, like in the M3U TV apps.
 
-*(v1.0.0+)* The web app replaces 0.x's guest portal. Old guest portal links (`/playlist/v/{uuid}`) open the web app instead.
+*(v0.15.0+)* The web app replaces the guest portal, which is gone. Old guest portal links (`/playlist/v/{uuid}`) open the web app instead. If people use those links, install the web app before you update: until then, the links only show a message that it isn't installed.
 
 ## Default login
 
