@@ -55,7 +55,7 @@ Choose **New Profile** and pick a **Stream Backend**:
 | Backend | What it does |
 |---|---|
 | **FFmpeg (transcoding)** | Re-encodes the stream with the FFmpeg arguments you give it. |
-| **Streamlink**, **yt-dlp** | Pull streams from sites like Twitch and YouTube, without re-encoding. A **Cookies File Path** lets them use a logged-in session; mount the cookies file into the proxy container. |
+| **Streamlink**, **yt-dlp** | Pull streams from sites like Twitch and YouTube, without re-encoding. A **Cookies File Path** lets them use a logged-in session; mount the cookies file into the proxy container. Only admins can set it. |
 | **Adaptive (rule-based)** | Picks one of your other profiles for each channel ([below](#adaptive-profiles)). |
 
 **Stream Format** is the output container, like MPEG-TS, HLS, or MP4. For Streamlink and yt-dlp profiles, **Connection Limit** caps how many streams can use the profile at once; at the limit, the oldest one is stopped.
@@ -80,7 +80,7 @@ Some options are refused because they could run programs or reach files on the p
 | **Streamlink** | Every profile, admins' included | Options that start a player, record or write files, or load plugins, config files, cookies, or certificates |
 | **FFmpeg** | Profiles owned by a user who isn't an admin | Extra inputs, outputs other than the stream, and options or filters that read or write files |
 
-For cookies, use the profile's **Cookies File Path** instead of an option. The default profiles aren't affected.
+For cookies, use the profile's **Cookies File Path** instead of an option. Only admins see that field, because it names a file on the proxy's server. A profile an admin shares with **Copy to User** keeps its cookies file. The default profiles aren't affected.
 
 ## Adaptive profiles
 
